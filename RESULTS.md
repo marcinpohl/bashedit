@@ -1,4 +1,4 @@
-# DeepSeek Flash with OMP: recommendations and results
+# DeepSeek Flash with OMP: results and evidence
 
 This file covers OMP 19.8.12 and 19.8.2 runs. Current results in
 [Current results: OMP 19.8.12](#current-results-omp-19812) are from OMP 19.8.12,
@@ -12,53 +12,9 @@ refuses text-emitted tool calls/edits, so `format_deepseek` and `textcalls_off`
 were removed and the configurations were regenerated in
 `results/omp_19_8_12_all/`.
 
-## Recommendations
-
-### Settings
-
-| Use | Evidence | Why it matters |
-|---|---|---|
-| **Native tool calls:** keep `tools.format: auto`; do not use owned DSML dialects on this endpoint | Official DeepSeek API ignores in-band `tools.format` and refuses text-emitted tool calls/edits; `inband_tool_call_ids=0` throughout | In-band arms fail or silently collapse to native behavior on this endpoint |
-| **Thinking level:** keep `defaultThinkingLevel: auto` | Screen: `thinking_max` 8.0 calls/+$0.00070 vs baseline; `thinking_high` +$0.00027; `think_off` 5.5 calls/+$0.00030. `auto`/`thinking_low` are efficient | Higher or disabled effort adds calls/cost with no success gain |
-| **`bashInterceptor`:** keep off | Screen: `interceptor_on` +2.0 calls, +$0.00045/run, +0.9 s, 47% bash-error rate from policy blocks | Policy blocks reject compound commands and force retries |
-| **Edit mode:** keep `sloppy` (`enforceSeenLines: true`, `autoRepair: false`); never emit `@@:repn` without `@@:find` | Screen: `patch` 6.0 calls/+$0.00051; `replace` 6.0/+$0.00013; `edit_hashline_strict` 5.5/+$0.00048 with 10% edit errors; baseline `sloppy` 12.5% but one recoverable parse error | Alternative modes add calls/cost or edit errors; sloppy parse errors are recoverable |
-| **Intent tracing:** keep off | Screen: `intent_on` +0.5 calls, +$0.00042/run | Adds cost/latency without a call win |
-| **Read summaries:** keep on | `read_nosummary` won the screen (3.5 calls/$0.00115) but failed to transfer to hard tasks (5.0 calls, +0.5 vs baseline) | The screen advantage did not hold on hard tasks |
-| **Shell minimizer:** keep on | Screen: `minimizer_off` saved 0.5 calls but cost +$0.00014/run | Disabling it costs more per run |
-| **Lint/format prompts:** keep in test gates, not unconditional prompt instructions | Screen: `lint_script_style` +0.00054/run, +2.1 s; `shell_lint_script_style` +1.3 s; no success gain | Prompt lint instructions add calls and time with no success gain |
-| **Generic prompt discipline:** avoid; use targeted script instructions | Screen: `prompt_discipline` +1.0 call, +$0.00027/run | Generic discipline raises calls and cost |
-| **Default toolset:** leave as is; `toolset_core4` optional only if tool-surface reduction is itself desired | Screen: -1.0 call vs baseline but +$0.00012/run and +0.3 s; no 19.8.12 cost/context win | No 19.8.12 cost/context win |
-| **Deployed settings:** no config change to `omp-deepseek-flash.yml` or `apply-deepseek-flash-config` | No setting beat baseline across both 19.8.12 batches; all config differences were efficiency-level | Settings already match the evidence |
-
-### Editing workflow
-
-1. **Mechanical multi-file work: use one scripted edit call.** On hard tasks,
-   `python_script_style` minimized rounds (3.0 calls vs baseline 4.0) but cost
-   +$0.00016/run; `plain_script_style` matched baseline calls while saving
-   $0.00053 and 2.1 s per run. `shell_script_style` matched the call count but
-   cost +$0.00088/run (+25% vs baseline), so avoid it unless the work is
-   shell-native.
-2. **Choose the script prompt by objective:** `python_script_style` for fewest
-   model round trips; `plain_script_style` for lowest cost/wall time. Do not
-   assume the screen's `read_nosummary` winner will transfer.
-3. **Small targeted edits: use `sloppy` `edit`.** Use `@@:open path`, then
-   `@@:find` + `@@:rep` (one match) or `@@:repn` (all whole-word matches);
-   batch disjoint hunks and repeat `@@:open` for multiple files. Avoid
-   `edit.mode=patch` and `edit_hashline_strict`.
-4. **Keep `bashInterceptor` off unless policy requires it.** When enabled,
-   compound `cat`/`find`/`grep` bash commands are rejected wholesale and force
-   retries.
-
-### Evidence limits
-
-Current evidence: **522 runs** on OMP 19.8.12 — 264-config screen (33 configs ×
-4 tasks × 2 reps), 120-run hard confirmation (5 configs × 6 hard tasks × 4
-reps), and 138-run settings-savings A/B (2 configs × 23 tasks × 3 reps).
-Everything solved (522/522); in-band tool-call IDs were 0. These batches
-therefore support **efficiency conclusions only**, not success-rate claims:
-hard tasks still saturated at 120/120, so success-rate effects require tasks
-that actually fail baseline (partial-state failures, stricter hidden tests,
-real-repo work) with more replicates.
+Setup, recommended settings, and workflow guidance are in
+[README.md](README.md#recommended-settings) and [Why these settings improve
+efficiency](README.md#why-these-settings-improve-efficiency).
 
 ## Evidence at a glance
 
@@ -70,6 +26,17 @@ real-repo work) with more replicates.
 | 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
 | Focus | 19.8.2 | 4 × 6 × 3 | 72 | 72/72 | $0.040 | 6.9 min | `baseline`, `thinking_high`, `toolset_core4`, `minimizer_off` on all six original tasks; no paired call-count difference vs baseline. |
 | Validation/pilot | — | subsets | 35 | used for harness checks only | $0.024 | 2.8 min | — |
+
+## Evidence limits
+
+Current evidence: **522 runs** on OMP 19.8.12 — 264-config screen (33 configs ×
+4 tasks × 2 reps), 120-run hard confirmation (5 configs × 6 hard tasks × 4
+reps), and 138-run settings-savings A/B (2 configs × 23 tasks × 3 reps).
+Everything solved (522/522); in-band tool-call IDs were 0. These batches
+therefore support **efficiency conclusions only**, not success-rate claims:
+hard tasks still saturated at 120/120, so success-rate effects require tasks
+that actually fail baseline (partial-state failures, stricter hidden tests,
+real-repo work) with more replicates.
 
 ## Current results: OMP 19.8.12
 

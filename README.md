@@ -5,6 +5,10 @@ recommended settings, launch with the overlay, and follow the workflow below.
 Evidence, benchmark design, and historical results live in
 [`RESULTS.md`](RESULTS.md).
 
+> **Note:** These settings are tuned to OMP 19.8.12 and
+> `deepseek/deepseek-flash`. OMP and the DeepSeek API are evolving rapidly, so
+> re-check the recommendations after upgrading either.
+
 ## Quick start
 
 Apply the recommended settings globally with the additive installer:
@@ -16,8 +20,6 @@ Apply the recommended settings globally with the additive installer:
 
 It adds the recommended keys with `omp config set`, preserves every other
 setting, backs up `config.yml` first, and leaves model roles untouched.
-Re-validated on OMP 19.8.12 (the 384-run validation solved 384/384): **no
-config key changed**; the updated recommendations are workflow-level.
 
 Options: `--dry-run` previews without writing; `--no-backup` skips the
 timestamped `config.yml` backup. The script compares each desired value with
@@ -42,16 +44,16 @@ The installer and launcher apply these; no hand-editing is needed.
 | Setting | Use | Avoid |
 |---|---|---|
 | Model | `deepseek/deepseek-flash` (via `./omp-deepseek-flash`, `--model`, or `/model`) | using the installer to change model roles |
-| Thinking level | `defaultThinkingLevel: auto` | fixed `high`/`max` or global `off` |
-| Tool calls | native (`tools.format: auto`) | owned DeepSeek/DSML in-band dialects |
-| Edit mode | `sloppy` (`enforceSeenLines: true`, `autoRepair.enabled: false`) | `patch`, `replace`, strict `hashline` |
-| `bashInterceptor` | `enabled: false` | enabled |
-| Read summaries | on (`read.summarize.enabled: true`) | off (`read_nosummary`) |
-| Shell minimizer | on (`shellMinimizer.enabled: true`) | off (`minimizer_off`) |
-| Intent tracing | off (`tools.intentTracing: false`) | on (`intent_on`) |
-| Toolset | default (`bash, edit, read, write, glob, grep`) | `toolset_core4` unless tool-surface reduction is the goal |
+| `defaultThinkingLevel` | `auto` | fixed `high`/`max` or global `off` |
+| `tools.format` | `auto` (native) | owned DeepSeek/DSML in-band dialects |
+| `edit.mode` | `sloppy` (`edit.enforceSeenLines: true`, `edit.autoRepair.enabled: false`) | `patch`, `replace`, strict `hashline` |
+| `bashInterceptor.enabled` | `false` | `true` |
+| `read.summarize.enabled` | `true` | `false` |
+| `shellMinimizer.enabled` | `true` | `false` |
+| `tools.intentTracing` | `false` | `true` |
+| Tools | default (`bash, edit, read, write, glob, grep`) | `toolset_core4` unless tool-surface reduction is the goal |
 
-## Using it well
+## Why these settings improve efficiency
 
 - **Mechanical multi-file work: ask for one scripted call.** Use a Python
   script for the fewest model round trips (hard tasks: 3.0 vs baseline 4.0
@@ -76,32 +78,10 @@ The installer and launcher apply these; no hand-editing is needed.
   shows no 19.8.12 cost/context win. Keep native tool calls,
   `defaultThinkingLevel: auto`, intent tracing off, and the shell minimizer on.
 
-## What this is based on
+## Evidence
 
-The recommendations come from a 23-task deterministic suite. Current evidence
-is 264 screen runs, 120 hard-confirmation runs, and a 138-run settings-savings
-A/B on OMP 19.8.12 — 522/522 solved — so the recommendations are
-efficiency-level (calls, cost, wall time), not success-rate claims. See
-[Evidence at a glance](RESULTS.md#evidence-at-a-glance).
-
-The settings-savings A/B measured the deployed 16-key bundle against OMP
-19.8.12 defaults for the same keys (`stock_defaults`). Only four keys differ,
-deployed vs `stock_defaults`: thinking `auto` vs `high`, intent tracing off vs
-on, text tool calls on vs off, and cache warming off vs idle. The
-`settings_savings` phase ran 2 configs × 23 tasks × 3 reps under the same
-isolated runner and deterministic verifiers; `harness/analyze.py --baseline
-stock_defaults` matched runs by `(task, replicate)` and counted savings only on
-pairs where both runs succeeded, with savings defined as baseline minus
-deployed (positive = saved). Both arms solved 69/69. On average per matched
-pair, deployed saved 0.8 calls, 0.4 model requests, 6,801 tokens, 0.7 s wall
-time, and $0.00078 peak cost; totals over all 69 pairs were 53.0 calls, 28.0
-requests, 469,240 tokens, 47.9 s, and $0.05374. Savings are bundle-level and
-efficiency-only; see [Settings savings](RESULTS.md#settings-savings).
-
-## Learn more
-
-- [Recommendations](RESULTS.md#recommendations)
 - [Evidence at a glance](RESULTS.md#evidence-at-a-glance)
+- [Evidence limits](RESULTS.md#evidence-limits)
 - [Current results: OMP 19.8.12](RESULTS.md#current-results-omp-19812)
 - [Settings savings](RESULTS.md#settings-savings)
 - [Benchmark design](RESULTS.md#benchmark-design)
@@ -111,7 +91,7 @@ efficiency-only; see [Settings savings](RESULTS.md#settings-savings).
 
 ```text
 README.md                    setup, settings, and workflow
-RESULTS.md                   recommendations, evidence, benchmark design, and historical experiments
+RESULTS.md                   evidence, benchmark design, and historical experiments
 omp-deepseek-flash.yml       recommended OMP config overlay
 omp-deepseek-flash           launcher: recommended config + model + thinking auto
 apply-deepseek-flash-config  additive global installer using `omp config set`
