@@ -16,8 +16,8 @@ Apply the recommended settings globally with the additive installer:
 
 It adds the recommended keys with `omp config set`, preserves every other
 setting, backs up `config.yml` first, and leaves model roles untouched.
-Re-validated on OMP 19.8.12 (384/384 runs solved): **no config key changed**;
-the updated recommendations are workflow-level.
+Re-validated on OMP 19.8.12 (the 384-run validation solved 384/384): **no
+config key changed**; the updated recommendations are workflow-level.
 
 Options: `--dry-run` previews without writing; `--no-backup` skips the
 timestamped `config.yml` backup. The script compares each desired value with
@@ -41,7 +41,7 @@ The installer and launcher apply these; no hand-editing is needed.
 
 | Setting | Use | Avoid |
 |---|---|---|
-| Model | `deepseek/deepseek-flash` (via `./omp-deepseek-flash`, `--model`, or `/model`) | expecting the installer to change model roles |
+| Model | `deepseek/deepseek-flash` (via `./omp-deepseek-flash`, `--model`, or `/model`) | using the installer to change model roles |
 | Thinking level | `defaultThinkingLevel: auto` | fixed `high`/`max` or global `off` |
 | Tool calls | native (`tools.format: auto`) | owned DeepSeek/DSML in-band dialects |
 | Edit mode | `sloppy` (`enforceSeenLines: true`, `autoRepair.enabled: false`) | `patch`, `replace`, strict `hashline` |
@@ -72,8 +72,8 @@ The installer and launcher apply these; no hand-editing is needed.
 - **Keep `bashInterceptor` off.** When enabled, policy blocks reject compound
   `cat`/`find`/`grep` commands wholesale and force retries.
 - **Keep read summaries on and use the default toolset.** The screen's
-  `read_nosummary` win did not transfer to hard tasks; `toolset_core4` no
-  longer shows a 19.8.12 cost/context win. Keep native tool calls,
+  `read_nosummary` win did not transfer to hard tasks, and `toolset_core4`
+  shows no 19.8.12 cost/context win. Keep native tool calls,
   `defaultThinkingLevel: auto`, intent tracing off, and the shell minimizer on.
 
 ## What this is based on
@@ -85,17 +85,18 @@ efficiency-level (calls, cost, wall time), not success-rate claims. See
 [Evidence at a glance](RESULTS.md#evidence-at-a-glance).
 
 The settings-savings A/B measured the deployed 16-key bundle against OMP
-19.8.12 defaults for the same keys (`stock_defaults`; the four differing keys
-are thinking `auto` vs `high`, intent tracing off vs on, text tool calls on vs
-off, and cache warming off vs idle). It ran 2 configs × 23 tasks × 3 reps under
-the same isolated runner and deterministic verifiers; `harness/analyze.py
---baseline stock_defaults` matched runs by `(task, replicate)` and counted
-savings only on pairs where both runs succeeded (baseline minus deployed,
-positive = saved). Both arms solved 69/69: deployed saved, on average per
-matched pair, 0.8 calls, 0.4 model requests, 6,801 tokens, 0.7 s wall time,
-and $0.00078 peak cost (53.0 calls, 28.0 requests, 469,240 tokens, 47.9 s, and
-$0.05374 over all 69 pairs). Savings are bundle-level and efficiency-only; see
-[Settings savings](RESULTS.md#settings-savings).
+19.8.12 defaults for the same keys (`stock_defaults`). Only four keys differ,
+deployed vs `stock_defaults`: thinking `auto` vs `high`, intent tracing off vs
+on, text tool calls on vs off, and cache warming off vs idle. The
+`settings_savings` phase ran 2 configs × 23 tasks × 3 reps under the same
+isolated runner and deterministic verifiers; `harness/analyze.py --baseline
+stock_defaults` matched runs by `(task, replicate)` and counted savings only on
+pairs where both runs succeeded, with savings defined as baseline minus
+deployed (positive = saved). Both arms solved 69/69. On average per matched
+pair, deployed saved 0.8 calls, 0.4 model requests, 6,801 tokens, 0.7 s wall
+time, and $0.00078 peak cost; totals over all 69 pairs were 53.0 calls, 28.0
+requests, 469,240 tokens, 47.9 s, and $0.05374. Savings are bundle-level and
+efficiency-only; see [Settings savings](RESULTS.md#settings-savings).
 
 ## Learn more
 

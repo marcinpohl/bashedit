@@ -1,12 +1,12 @@
 # DeepSeek Flash with OMP: recommendations and results
 
-This file covers OMP 19.8.12 and 19.8.2 runs. Current results
-(`## Current results: OMP 19.8.12`) are OMP 19.8.12, `deepseek/deepseek-flash`
-(`--thinking auto`), 2026-12-24. Earlier results
-(`## Earlier results: OMP 19.8.2`) cover the 19.8.2 batches
-(`deepseek/deepseek-flash`, off-peak DeepSeek pricing, 2026-12-18). Full
-per-run data is in each `results/*/runs.jsonl`; generated reports are in each
-`results/*/report.md` (`analysis/report.md` for legacy batches). Under OMP
+This file covers OMP 19.8.12 and 19.8.2 runs. Current results in
+[Current results: OMP 19.8.12](#current-results-omp-19812) are from OMP 19.8.12,
+`deepseek/deepseek-flash` (`--thinking auto`), 2026-12-24. Earlier results in
+[Earlier results: OMP 19.8.2](#earlier-results-omp-1982) cover the 19.8.2
+batches (`deepseek/deepseek-flash`, off-peak DeepSeek pricing, 2026-12-18).
+Full per-run data is in each `results/*/runs.jsonl`; generated reports are in
+each `results/*/report.md` (`analysis/report.md` for legacy batches). Under OMP
 19.8.12, DeepSeek's official API ignores in-band `tools.format` values and
 refuses text-emitted tool calls/edits, so `format_deepseek` and `textcalls_off`
 were removed and the configurations were regenerated in
@@ -68,7 +68,7 @@ real-repo work) with more replicates.
 | 19.8.12 hard confirmation | 19.8.12 | 5 configs × 6 hard tasks × 4 reps | 120 | 120/120 | $0.427 | 23.5 min | `python_script_style` 3.0 calls/$0.00362; `shell_script_style` 3.0/$0.00434; baseline 4.0/$0.00346; `plain_script_style` 4.0/$0.00293; `read_nosummary` 5.0/$0.00343. |
 | 19.8.12 settings savings | 19.8.12 | 2 configs × 23 tasks × 3 reps | 138 | 138/138 | $0.202 | — | `deployed` vs `stock_defaults`: both 69/69; saved 0.8 calls, 0.4 requests, 6,801 tokens, $0.00078 peak cost, 0.7 s per run on average. |
 | 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
-| Focus | 19.8.2 | 4 × 6 × 3 | 72 | 72/72 | $0.040 | 6.9 min | `baseline`, `thinking_high`, `toolset_core4`, `minimizer_off` on all six original tasks; no paired calls difference vs baseline. |
+| Focus | 19.8.2 | 4 × 6 × 3 | 72 | 72/72 | $0.040 | 6.9 min | `baseline`, `thinking_high`, `toolset_core4`, `minimizer_off` on all six original tasks; no paired call-count difference vs baseline. |
 | Validation/pilot | — | subsets | 35 | used for harness checks only | $0.024 | 2.8 min | — |
 
 ## Current results: OMP 19.8.12
@@ -175,22 +175,27 @@ settings bundle against OMP 19.8.12 defaults for the same keys:
   `apply-deepseek-flash-config` (model roles excluded; the harness pins the
   model).
 - `stock_defaults`: OMP 19.8.12 defaults for those keys with the same harness
-  isolation controls. Only four keys differ: `defaultThinkingLevel` (`high` vs
-  deployed `auto`), `tools.intentTracing` (`true` vs `false`),
-  `tools.textToolCalls` (`false` vs `true`), and `providers.cacheWarming`
-  (`idle` vs `off`). The other 12 deployed values already match OMP defaults.
+  isolation controls applied. Only four keys differ (stock default → deployed):
+  `defaultThinkingLevel` (`high` → `auto`), `tools.intentTracing` (`true` →
+  `false`), `tools.textToolCalls` (`false` → `true`), and
+  `providers.cacheWarming` (`idle` → `off`). The other 12 deployed values
+  already match OMP defaults.
 
 Method: `harness/experiment.py` defines the `settings_savings` phase
-(`stock_defaults`, `deployed`) on all 23 tasks × 3 reps. Run with
-`python3 harness/run.py --phase settings_savings --out-dir results/settings_savings --resume`
-(or `make savings`), then analyze with
-`python3 harness/analyze.py results/settings_savings --baseline stock_defaults`.
-`harness/analyze.py` matches runs on `(task, replicate)`, computes success
-delta over all matched pairs, and credits savings only on pairs where both
-succeeded: baseline − config, positive = saved; totals are sums over matched
-pairs and `/run` is total ÷ contributing pairs. Cost savings use
-`cost_peak_cached_usd` (fixed peak list rates with cache discount) rather than
-reported tariff cost.
+(`stock_defaults`, `deployed`) on all 23 tasks × 3 reps. Run it and generate the
+report with:
+
+```bash
+python3 harness/run.py --phase settings_savings --out-dir results/settings_savings --resume
+python3 harness/analyze.py results/settings_savings --baseline stock_defaults
+```
+
+`make savings` runs both commands. The analyzer matches runs on
+`(task, replicate)`, computes success delta over all matched pairs, and credits
+savings only where both runs succeeded. Savings are baseline − config, where
+positive means saved; totals are sums over matched pairs, and `/run` divides by
+contributing pairs. Cost savings use `cost_peak_cached_usd` (fixed peak list
+rates with cache discount), not reported tariff cost.
 
 | config | success | calls median | requests median | tokens median | peak cost/success | wall median | edit errors |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -206,12 +211,13 @@ reported tariff cost.
 | Wall time | 47.9 s | 0.7 s |
 
 Reported cost/run was $0.00127 for `deployed` vs $0.00166 for
-`stock_defaults` ($0.0269 lower total reported cost across the batch); prompt
-cache share was 90.8% vs 90.6%. Both arms solved 69/69, so `deployed` was the
-sole Pareto non-dominated config on efficiency only. The 2.9% edit errors in
-`deployed` were recoverable; median `edit` calls were 0 vs 1. Savings are
-attributable to the four-key deployed-vs-defaults bundle, not individual keys,
-and come from one 3-replicate batch on the 23-task suite
+`stock_defaults`, $0.0269 lower total reported cost across the batch, and
+prompt-cache share was effectively equal (90.8% vs 90.6%). Both arms solved
+69/69; `deployed` was the sole Pareto non-dominated configuration, an
+efficiency-only result. The 2.9% edit errors in `deployed` were recoverable,
+and median `edit` calls were 0 for `deployed` vs 1 for `stock_defaults`.
+Savings are attributable to the four-key deployed-vs-defaults bundle, not
+individual keys, and come from one 3-replicate batch on the 23-task suite
 (`results/settings_savings/report.md`, `savings.csv`).
 
 ## Benchmark design
