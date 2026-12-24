@@ -1,51 +1,34 @@
-# Results: OMP × DeepSeek Flash tool-call experiment
+# DeepSeek Flash with OMP: recommendations and results
 
-This file covers OMP 19.8.12 and 19.8.2 runs. The `19.8.12 regeneration` section is OMP 19.8.12,
-`deepseek/deepseek-flash` (`--thinking auto`), 2026-12-24. The sections after it
-cover the 19.8.2 batches (`deepseek/deepseek-flash`, off-peak DeepSeek pricing,
-2026-12-18). Full per-run data is in each `results/*/runs.jsonl`; generated
-reports are in each `results/*/report.md` (`analysis/report.md` for legacy
-batches). Under OMP 19.8.12, DeepSeek's official API ignores in-band
-`tools.format` values and refuses text-emitted tool calls/edits, so
-`format_deepseek` and `textcalls_off` were removed and the configurations were
-regenerated in `results/omp_19_8_12_all/`.
+This file covers OMP 19.8.12 and 19.8.2 runs. Current results
+(`## Current results: OMP 19.8.12`) are OMP 19.8.12, `deepseek/deepseek-flash`
+(`--thinking auto`), 2026-12-24. Earlier results
+(`## Earlier results: OMP 19.8.2`) cover the 19.8.2 batches
+(`deepseek/deepseek-flash`, off-peak DeepSeek pricing, 2026-12-18). Full
+per-run data is in each `results/*/runs.jsonl`; generated reports are in each
+`results/*/report.md` (`analysis/report.md` for legacy batches). Under OMP
+19.8.12, DeepSeek's official API ignores in-band `tools.format` values and
+refuses text-emitted tool calls/edits, so `format_deepseek` and `textcalls_off`
+were removed and the configurations were regenerated in
+`results/omp_19_8_12_all/`.
 
-## Batch summary
+## Recommendations
 
-| Batch | OMP | Design | Runs | Success | Report cost | Wall | Main result |
-|---|---|---:|---:|---:|---:|---:|---|
-| 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
-| 19.8.12 screen | 19.8.12 | 33 configs × 4 tasks × 2 reps | 264 | 264/264 | $0.392 | 29.9 min | All saturated; Pareto: `python_script_style` 2.0 calls/$0.00139, `plain_script_style` 3.0/$0.00128, `read_nosummary` 3.5/$0.00115. Baseline 4.5/$0.00123. |
-| 19.8.12 hard confirmation | 19.8.12 | 5 configs × 6 hard tasks × 4 reps | 120 | 120/120 | $0.427 | 23.5 min | `python_script_style` 3.0 calls/$0.00362; `shell_script_style` 3.0/$0.00434; baseline 4.0/$0.00346; `plain_script_style` 4.0/$0.00293; `read_nosummary` 5.0/$0.00343. |
+### Settings
 
-Both screens and the hard confirmation are **saturated efficiency comparisons**—all
-runs solved except the known `format_deepseek` failure on 19.8.2. Key takeaway:
-scripted editing reduces calls, but the cheapest hard-task choice is
-`plain_script_style`, while `python_script_style` minimizes calls.
-`read_nosummary` did not transfer from screen to hard tasks.
-
-## Conclusions and recommendations (OMP 19.8.12)
-
-Evidence: **384 runs** on OMP 19.8.12 — 264-config screen (33 configs × 4 tasks
-× 2 reps) plus 120-run hard confirmation (5 configs × 6 hard tasks × 4 reps).
-Everything solved (384/384); in-band tool-call IDs were 0. These batches
-therefore support **efficiency conclusions only**, not success-rate claims.
-
-### Configuration
-
-| Decision | 19.8.12 evidence | Recommendation |
+| Use | Evidence | Why it matters |
 |---|---|---|
-| Native tool calls | Official DeepSeek API ignores in-band `tools.format` and refuses text-emitted tool calls/edits; `inband_tool_call_ids=0` throughout | **Keep `tools.format: auto`**; do not use owned DSML dialects on this endpoint |
-| Thinking level | Screen: `thinking_max` 8.0 calls/+$0.00070 vs baseline; `thinking_high` +$0.00027; `think_off` 5.5 calls/+$0.00030. `auto`/`thinking_low` are efficient | **Keep `defaultThinkingLevel: auto`** |
-| `bashInterceptor` | Screen: `interceptor_on` +2.0 calls, +$0.00045/run, +0.9 s, 47% bash-error rate from policy blocks | **Keep off** |
-| Edit mode | Screen: `patch` 6.0 calls/+$0.00051; `replace` 6.0/+$0.00013; `edit_hashline_strict` 5.5/+$0.00048 with 10% edit errors; baseline `sloppy` 12.5% but one recoverable parse error | **Keep `sloppy`** (`enforceSeenLines: true`, `autoRepair: false`); never emit `@@:repn` without `@@:find` |
-| Intent tracing | Screen: `intent_on` +0.5 calls, +$0.00042/run | **Keep off** |
-| Read summaries | `read_nosummary` won the screen (3.5 calls/$0.00115) but failed to transfer to hard tasks (5.0 calls, +0.5 vs baseline) | **Keep summaries on** |
-| Shell minimizer | Screen: `minimizer_off` saved 0.5 calls but cost +$0.00014/run | **Keep on** |
-| Lint/format prompts | Screen: `lint_script_style` +0.00054/run, +2.1 s; `shell_lint_script_style` +1.3 s; no success gain | **Keep lint/format in test gates**, not unconditional prompt instructions |
-| Generic prompt discipline | Screen: `prompt_discipline` +1.0 call, +$0.00027/run | **Avoid**; use targeted script instructions |
-| `toolset_core4` | Screen: -1.0 call vs baseline but +$0.00012/run and +0.3 s; no 19.8.12 cost/context win | **Leave default toolset**; optional only if tool-surface reduction is itself desired |
-| Deployed settings | No setting beat baseline across both 19.8.12 batches; all config differences were efficiency-level | **No config change to `omp-deepseek-flash.yml` or `apply-deepseek-flash-config`** |
+| **Native tool calls:** keep `tools.format: auto`; do not use owned DSML dialects on this endpoint | Official DeepSeek API ignores in-band `tools.format` and refuses text-emitted tool calls/edits; `inband_tool_call_ids=0` throughout | In-band arms fail or silently collapse to native behavior on this endpoint |
+| **Thinking level:** keep `defaultThinkingLevel: auto` | Screen: `thinking_max` 8.0 calls/+$0.00070 vs baseline; `thinking_high` +$0.00027; `think_off` 5.5 calls/+$0.00030. `auto`/`thinking_low` are efficient | Higher or disabled effort adds calls/cost with no success gain |
+| **`bashInterceptor`:** keep off | Screen: `interceptor_on` +2.0 calls, +$0.00045/run, +0.9 s, 47% bash-error rate from policy blocks | Policy blocks reject compound commands and force retries |
+| **Edit mode:** keep `sloppy` (`enforceSeenLines: true`, `autoRepair: false`); never emit `@@:repn` without `@@:find` | Screen: `patch` 6.0 calls/+$0.00051; `replace` 6.0/+$0.00013; `edit_hashline_strict` 5.5/+$0.00048 with 10% edit errors; baseline `sloppy` 12.5% but one recoverable parse error | Alternative modes add calls/cost or edit errors; sloppy parse errors are recoverable |
+| **Intent tracing:** keep off | Screen: `intent_on` +0.5 calls, +$0.00042/run | Adds cost/latency without a call win |
+| **Read summaries:** keep on | `read_nosummary` won the screen (3.5 calls/$0.00115) but failed to transfer to hard tasks (5.0 calls, +0.5 vs baseline) | The screen advantage did not hold on hard tasks |
+| **Shell minimizer:** keep on | Screen: `minimizer_off` saved 0.5 calls but cost +$0.00014/run | Disabling it costs more per run |
+| **Lint/format prompts:** keep in test gates, not unconditional prompt instructions | Screen: `lint_script_style` +0.00054/run, +2.1 s; `shell_lint_script_style` +1.3 s; no success gain | Prompt lint instructions add calls and time with no success gain |
+| **Generic prompt discipline:** avoid; use targeted script instructions | Screen: `prompt_discipline` +1.0 call, +$0.00027/run | Generic discipline raises calls and cost |
+| **Default toolset:** leave as is; `toolset_core4` optional only if tool-surface reduction is itself desired | Screen: -1.0 call vs baseline but +$0.00012/run and +0.3 s; no 19.8.12 cost/context win | No 19.8.12 cost/context win |
+| **Deployed settings:** no config change to `omp-deepseek-flash.yml` or `apply-deepseek-flash-config` | No setting beat baseline across both 19.8.12 batches; all config differences were efficiency-level | Settings already match the evidence |
 
 ### Editing workflow
 
@@ -65,11 +48,28 @@ therefore support **efficiency conclusions only**, not success-rate claims.
 4. **Keep `bashInterceptor` off unless policy requires it.** When enabled,
    compound `cat`/`find`/`grep` bash commands are rejected wholesale and force
    retries.
-5. **Evidence gap:** hard tasks still saturated at 120/120, so success-rate
-   effects require tasks that actually fail baseline (partial-state failures,
-   stricter hidden tests, real-repo work) with more replicates.
 
-## 19.8.12 regeneration
+### Evidence limits
+
+Current evidence: **384 runs** on OMP 19.8.12 — 264-config screen (33 configs ×
+4 tasks × 2 reps) plus 120-run hard confirmation (5 configs × 6 hard tasks × 4
+reps). Everything solved (384/384); in-band tool-call IDs were 0. These batches
+therefore support **efficiency conclusions only**, not success-rate claims:
+hard tasks still saturated at 120/120, so success-rate effects require tasks
+that actually fail baseline (partial-state failures, stricter hidden tests,
+real-repo work) with more replicates.
+
+## Evidence at a glance
+
+| Batch | OMP | Design | Runs | Success | Report cost | Wall | Main result |
+|---|---|---:|---:|---:|---:|---:|---|
+| 19.8.12 screen | 19.8.12 | 33 configs × 4 tasks × 2 reps | 264 | 264/264 | $0.392 | 29.9 min | All saturated; Pareto: `python_script_style` 2.0 calls/$0.00139, `plain_script_style` 3.0/$0.00128, `read_nosummary` 3.5/$0.00115. Baseline 4.5/$0.00123. |
+| 19.8.12 hard confirmation | 19.8.12 | 5 configs × 6 hard tasks × 4 reps | 120 | 120/120 | $0.427 | 23.5 min | `python_script_style` 3.0 calls/$0.00362; `shell_script_style` 3.0/$0.00434; baseline 4.0/$0.00346; `plain_script_style` 4.0/$0.00293; `read_nosummary` 5.0/$0.00343. |
+| 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
+| Focus | 19.8.2 | 4 × 6 × 3 | 72 | 72/72 | $0.040 | 6.9 min | `baseline`, `thinking_high`, `toolset_core4`, `minimizer_off` on all six original tasks; no paired calls difference vs baseline. |
+| Validation/pilot | — | subsets | 35 | used for harness checks only | $0.024 | 2.8 min | — |
+
+## Current results: OMP 19.8.12
 
 Fresh run on OMP 19.8.12: 33 configs × 4 screen tasks × 2 reps = 264 runs,
 264/264 success, $0.3918 reported cost, 29.9 min wall, `inband_tool_call_ids=0`
@@ -164,27 +164,286 @@ median 1.0 call but cost +$0.00016 and +$0.00088 per run respectively;
 - One `baseline` run (`baseline__hidden_psv__r2`) hit a provider `ECONNRESET`
   and retried successfully; recorded as an aborted request, not a task failure.
 
-The legacy 19.8.2 sections below cover the original screen/focus, scripts,
-lint/format, and Stage 0/1 hard suite. They remain useful for workflow and
-lint evidence but predate the OMP 19.8.12 native-tool policy.
+## Benchmark design
 
-## Runs completed
+### What is measured
 
-| Batch | Configs × tasks × reps | Runs | Reported cost | Wall time | Success |
-|---|---:|---:|---:|---:|---:|
-| 19.8.12 screen | 33 × 4 × 2 | 264 | $0.392 | 29.9 min | 264/264 |
-| 19.8.12 hard confirmation | 5 × 6 × 4 | 120 | $0.427 | 23.5 min | 120/120 |
-| 19.8.2 screen | 20 × 4 × 2 | 160 | $0.108 | 17.1 min | 152/160 (only `format_deepseek` failed) |
-| Focus | 4 × 6 × 3 | 72 | $0.040 | 6.9 min | 72/72 |
-| Validation/pilot | subsets | 35 | $0.024 | 2.8 min | used for harness checks only |
+Every run is a fresh task fixture, one headless OMP process, and a deterministic
+verifier that never trusts the model's self-report.
 
-Focus used `baseline`, `thinking_high`, `toolset_core4`, and `minimizer_off` on
-all six original tasks. One `thinking_high`/`large_pipeline` run hit the 120 s
-OMP deadline after a ~116 s provider stall in reasoning; it was rerun cleanly
-(5 calls, 8.4 s) and the aborted run removed. The metrics now record
-`aborted_requests`/`provider_error_messages` so future stalls are visible.
+| Metric | Definition |
+|---|---|
+| `success` | Verifier passes: protected files unchanged + tests/check/answer satisfied |
+| `requested_tool_calls` | Tool-call blocks in assistant messages (what the model asked for) |
+| `executed_tool_calls` | `tool_execution_end` events |
+| `model_requests` | Assistant messages / provider responses (parallel calls share one request) |
+| `bash_calls`, `edit_calls`, `read_calls`, ... | Per-tool requested counts |
+| `edit_error_rate` | Failed edit executions / executed edit calls (`errorKind` recorded) |
+| `tool_errors_by_name` | Errors by tool (`exitCode != 0`, `isError`, timeout, edit `errorKind`) |
+| `parallel_batches` | Assistant messages containing more than one tool call |
+| `inband_tool_call_ids` | Calls whose id starts `ptc_` (owned in-band dialect) |
+| `thinking_levels` | `thinking_level_changed` events (`configured` / `resolved`) |
+| `input/output/cacheRead/reasoning tokens` | Summed from assistant `usage` |
+| `cost_reported_usd` | OMP-reported cost (includes cache discount and peak/off-peak tariff) |
+| `cost_peak_cached_usd` | Peak list price with cache discount: `input*$0.30 + cacheRead*$0.006 + output*$1.20` / 1M |
+| `cost_peak_uncached_usd` | Peak list price ignoring cache hits (cache-independent work volume) |
+| `wall_sec` | OMP process wall time, spawn to exit |
+| `model_duration_ms`, `bash_wall_ms` | Provider request time and executed bash time |
+| `bash_command_chars/lines`, `bash_compound_calls`, `bash_loop_calls`, `bash_heredoc_calls`, `bash_inline_python_calls` | Size and structure of bash commands, to distinguish one compound/script call from multiple calls |
+| `bash_output_chars` | Characters returned by bash tool results |
+| `bash_temp_script_calls`, `bash_temp_script_rm_calls` | Detect scripts written under `/tmp` and cleanup commands |
+| `lint_invocations`, `lint_errors` | Commands invoking shellcheck/ruff/mypy/flake8/pyright and whether they failed |
+| `test_invocations`, `test_errors` | Commands invoking unittest/pytest and whether they failed |
 
-## Screen: what separated configurations
+Primary decision objectives: maximize `success`, then minimize
+`tool_calls` and `model_requests` on successful runs, `cost per success`, and
+`wall time per success`. The analyzer reports a Pareto frontier rather than
+hiding the trade-off in one weighted score.
+
+### Why these settings matter
+
+DeepSeek Flash (`deepseek/deepseek-flash`, 1M context, effort ladder
+`low/high/max`) runs over OMP's `openai-completions` transport and returns native
+structured tool calls by default. Relevant OMP behavior:
+
+- `tools.format` owned-dialect values (`deepseek`, etc.) and text-emitted tool
+  calls are ignored/refused on DeepSeek's official API by OMP 19.8.12
+  (`native-tool-calls` host policy). The experiment pins `tools.format: auto`
+  (native); in-band dialect arms were dropped in 19.8.12 because they silently
+  collapse to native behavior on this endpoint.
+- `edit.mode` changes the edit wire contract and prompt materially: `sloppy`
+  (`@@:find`/`@@:rep`), `replace` (old/new strings), `patch` (diff entries),
+  `apply_patch` (`*** Begin Patch`), and `hashline` (tags + line blocks). OMP
+  normally falls back from `hashline` to `replace` for DeepSeek unless
+  `PI_STRICT_EDIT_MODE=1`; the `edit_hashline_strict` variant sets that env var.
+- `read.summarize.enabled` outlines files over 100 lines; `read.defaultLimit`
+  is 300 lines. A large-file edit can therefore require a range read or fail.
+- `edit.enforceSeenLines` rejects edits anchored on never-displayed lines.
+- `bashInterceptor` redirects `cat`/`grep`/`find`/`sed -i`/file redirection to
+  dedicated tools; with `core4` (`bash/edit/read/write`) only some rules apply.
+- Tool surface changes prompt size and whether search goes through `glob`/`grep`
+  or `bash`; `todo` adds an extra tool and possible reminder turns.
+- One `@@` or magic edit call may now target only files in the same repository;
+  fixture workspaces are single-root, so this only rejects out-of-workspace edits.
+- `tools.intentTracing` defaults off in print mode; `intent_on` pins it on.
+- `shellMinimizer` compresses verbose shell output; `readLineNumbers` changes
+  read formatting. `tools.textToolCalls` and `edit.recoverInlineEdits` are
+  effectively off on DeepSeek's official API under 19.8.12, which refuses
+  text-emitted calls and inline edit payloads; earlier OMP versions recovered them.
+- `thinking` level changes reasoning tokens, cost, latency, and likely first-pass
+  edit accuracy. Note: in validation, `--thinking auto` resolved to `low` on
+  these prompts; the screen keeps both as a control.
+
+### Task suite
+
+Twenty-three deterministic Python/shell tasks. No network, no package installs.
+
+| Task | What it stresses | Verification |
+|---|---|---|
+| `fix_calc` | simple read → edit → test loop; one bug | tests pass; `test_calc.py` unchanged |
+| `rename_total` | multi-file rename across implementation, callers, tests | no `compute_total` remains; `calculate_total` everywhere; tests pass |
+| `large_pipeline` | ~420-line file, target near the bottom; default read limit + summaries | tests pass; `test_pipeline.py` unchanged |
+| `shell_fix` | bash diagnosis + shell script edit | `bash scripts/check.sh` passes; `check.sh` and `data/` unchanged |
+| `bash_report` | pure shell report path; instruction compliance | exact `errors=7 top_code=E42 warns=4`; a real `bash` call ran `aggregate.py`; no files changed |
+| `add_slugify` | missing-function implementation against edge-case tests | tests pass; `test_textutil.py` unchanged |
+| `hard_multifile` | larger rename across app modules, tests, and docs | no `compute_total` anywhere; `calculate_total` in all required files; tests pass |
+| `hard_spec` | edge-case duration parser implementation | tests pass; `test_durations.py` unchanged |
+| `bulk_fix` | same division bug in 10 modules; heavy multi-edit vs script workload | tests pass; `test_bulk_fix.py` unchanged |
+| `bulk_fix_large` | same bug in 30 modules; forces many edits unless scripted | tests pass; `test_bulk_fix_large.py` unchanged |
+| `config_migration` | semantic JSON migration across 24 config files | tests pass; `test_configs.py` unchanged |
+| `psv_migrate` | quoted pipes/quotes, comments/headers, duplicate ids, amount conversion across 10 PSV batches | tests pass; `test_psv_migrate.py` unchanged |
+| `md_links` | Markdown link rewriting with code fences, inline code, images, escaped links | tests pass; `test_md_links.py` unchanged |
+| `shell_lint_report` | create `scripts/report.sh`; log summary with spaces in filenames | tests pass; `shellcheck scripts/report.sh` clean; data unchanged |
+| `python_lint_report` | create `scripts/report.py`; dedupe/aggregate JSON events | tests pass; `ruff check` and `ruff format --check` clean; records unchanged |
+| `shell_report_nolint` | no-lint control version of `shell_lint_report` | tests pass; `scripts/report.sh` runs correctly; no lint check |
+| `python_report_nolint` | no-lint control version of `python_lint_report` | tests pass; `scripts/report.py` runs correctly; no format check |
+| `hidden_psv` | PSV parser with quoted pipes, doubled quotes, BOM/CRLF, multiline quoted fields, duplicates, negative currency | visible smoke tests + independent full-fixture output check; `scripts/migrate.py` |
+| `broken_py_repair` | repair pre-seeded buggy/lint-dirty `scripts/report.py` with case-insensitive/trimmed id dedupe | visible tests + hidden exact report; Ruff gate in `lint_script_style` arm |
+| `broken_sh_repair` | repair pre-seeded broken `scripts/summarize.sh` (spaces in filenames, quotes) | visible tests + copied-tree extra-file recheck; strict ShellCheck gate in lint arms |
+| `large_config_rewrite` | migrate 40 JSON configs including nested `routing` and `fallback_endpoints`, idempotently | visible sample tests + exact all-40 comparison + fresh-copy script rerun; `scripts/migrate_configs.py` |
+| `flaky_debug` | diagnose/fix first-duplicate and numeric-id ordering bug in `app/ledger.py` | visible failing tests + hidden reconcile input sorts/dedupe/pending/immutability checks |
+| `repo_navigation` | complete `summarize` in a 40-module package, export via `pkg.__all__`, accept generators, preserve integral types | visible tests + hidden direct/package/iterable/type checks |
+
+The initial screen used four tasks (`fix_calc`, `rename_total`,
+`large_pipeline`, `shell_fix`) to cover simple edit, multi-file edit,
+large-file edit, and bash+edit. Those tasks saturated (all non-in-band configs
+passed 8/8), so later batches added stress, script, lint/format, and repair
+tasks. The full suite now has twenty-three tasks: the seventeen original tasks
+plus the six Stage 0 hard tasks.
+
+### Configurations tested
+
+All configurations share fixed controls (see below). One variant at a time is
+compared against `baseline` in the screen. `tools` baseline is
+`bash, edit, read, write, glob, grep`.
+
+| Config | Change vs baseline | Hypothesis |
+|---|---|---|
+| `baseline` | native format, `edit.mode=sloppy`, auto thinking, seen-lines on, summaries on, interceptor off, minimizer on, no intent tracing | reference |
+| `edit_replace` | `edit.mode=replace` | simpler exact-match edits may lower edit errors/calls |
+| `edit_patch` | `edit.mode=patch` | unified diff payloads may cost more tokens |
+| `edit_apply_patch` | `edit.mode=apply_patch` | envelope format may batch multi-hunk edits |
+| `edit_hashline_strict` | `edit.mode=hashline` + `PI_STRICT_EDIT_MODE=1` | tags/ranges may help or hurt DeepSeek |
+| `read_nosummary` | `read.summarize.enabled=false` | verbatim reads cost tokens but avoid unseen-line failures |
+| `seen_false` | `edit.enforceSeenLines=false` | fewer rejection retries, possibly riskier edits |
+| `interceptor_on` | `bashInterceptor.enabled=true` | steers away from shell file editing/search |
+| `thinking_low/high/max` | fixed effort level | higher effort may reduce calls/errors at higher cost/latency |
+| `auto_effort_max` | `providers.autoThinkingMaxEffort=max` | lets auto classifier reach max |
+| `temp_0_6` / `temp_0` | `temperature=0.6` / `0` (thinking unchanged) | lower sampling variance; likely inert if thinking mode ignores sampling params |
+| `think_off` | `--thinking off` | removes reasoning tokens/cost; check whether tool calling still works |
+| `think_off_temp_0_6` / `think_off_temp_0` | thinking off + temperature | tests temperature only where it may be active |
+| `toolset_core4` | only `bash, edit, read, write` | smaller prompt; forces bash for search |
+| `toolset_core7` | baseline tools + `todo` | checks whether todo tracking adds calls/turns |
+| `intent_on` | `tools.intentTracing=true` | explicit per-call intent may improve discipline or cost tokens |
+| `minimizer_off` | `shellMinimizer.enabled=false` | raw shell output may aid diagnosis at higher token cost |
+| `linenos_on` | `readLineNumbers=true` | line numbers may help locate large-file edits |
+| `prompt_discipline` | appended tool-use playbook | explicit "read before edit, batch edits, verify once" instructions |
+| `tool_prefs_ugrep` | appended task-to-tool preference prompt | tells the model to use `ugrep` via bash for search; measures adherence |
+| `script_batch` | appended batching prompt | encourages one bash call with loops/pipelines/scripts instead of multiple calls |
+| `tool_calls_style` | prompt dedicated read/grep/edit tools only | tests multi-call tool use vs scripts |
+| `shell_script_style` | prompt one actual shell script (heredoc/loop) | tests shell scripting vs tool calls |
+| `python_script_style` | prompt one actual Python script (heredoc/pathlib) | tests Python scripting vs tool calls |
+| `shell_tempfile_style` | prompt shell script written to `/tmp`, run with `bash /tmp/...`, removed | tests temp files vs heredocs |
+| `python_tempfile_style` | prompt Python script written to `/tmp`, run with `python3 /tmp/...`, removed | tests temp files vs heredocs |
+| `lint_script_style` | prompt write script file, lint with `shellcheck -x -o all`/`ruff` and format with `ruff format --check`, fix, then run; hard-task verifier enforces Ruff + strict ShellCheck | tests proactive lint/format before execution |
+| `shell_lint_script_style` | prompt strict `shellcheck -x -o all` on shell scripts; hard-task verifier enforces strict ShellCheck | isolates shell lint policy |
+| `plain_script_style` | prompt write script file and run it without linters/formatters | baseline for lint/format ablation |
+
+### Controlled environment
+
+The runner (`harness/run.py`) holds everything else fixed:
+
+- Model pinned to `deepseek/deepseek-flash`; model fallback disabled.
+- `PI_CODING_AGENT_DIR` points to an isolated experiment agent directory under the
+  results folder, so the user's `~/.omp` config, roles, memory, skills, and
+  session state are not read.
+- Environment is reduced to `PATH`, `HOME`, locale, `DEEPSEEK_API_KEY`, and
+  explicit variant env vars; ambient `PI_*`/`OMP_*` variables and other provider
+  keys are removed.
+- CLI: `--no-tools --tools <set>`, `--no-title`, `--no-extensions`, `--no-skills`,
+  `--no-rules`, `--no-context-files`, `--no-lsp`, `--no-pty`, `--no-judge`,
+  `--no-spotlight`, `--offline`, `--approval-mode yolo`, `--mode json -p`.
+- Settings: compaction off, async print wake off, memory/mnemosyne/hindsight off,
+  autolearn/advisor/prewalk/goal off, title/recap off, LSP off, browser/computer/
+  web search/image/eval/AST tools off, cache warming off, judge/spotlight off.
+- Each run has its own fixture workspace and session directory; hard timeout
+  150 s and OMP `--max-cost 0.15` (exit 3 recorded as cost-cap).
+- Run order is shuffled with a fixed seed to balance time-of-day tariff,
+  provider latency, and cache state across configs/tasks/replicates.
+- Protected-file hashes are recorded before the model runs and verified after.
+
+### Experiment phases
+
+1. **Pilot** — `--phase pilot`: 1 run (`baseline`, `fix_calc`). Checks harness
+   plumbing and parser only. Not inferential.
+2. **Screen** — `--phase screen`: 18 configs × 4 tasks × 2 reps = 144 runs on
+   OMP 19.8.12 (the earlier 20-config / 160-run screen was collected on 19.8.2;
+   `format_deepseek` and `textcalls_off` were removed after 19.8.12 made both
+   arms no-ops on DeepSeek's official endpoint).
+   One-factor-at-a-time comparison against baseline. Purpose: rank factor
+   directions and find failure modes, not prove small differences.
+3. **Focus** — choose the top ~3–5 factors/candidates from the screen and test
+  interactions with more replicates on all twenty-three tasks. Important interactions to
+   test explicitly:
+   - `edit.mode` × `read.summarize.enabled` × `edit.enforceSeenLines` on
+     `large_pipeline`;
+   - tool surface × `bashInterceptor.enabled` (does removing `glob`/`grep` make
+     the interceptor irrelevant or harmful?);
+   - `thinking` level × `edit.mode` (does extra reasoning reduce edit failures?);
+   - any winner vs baseline on `bash_report` and `add_slugify` to check transfer.
+   Suggested command shape:
+   ```bash
+   python3 harness/run.py --configs baseline,<winner1>,<winner2>,<winner3> \
+     --tasks all --reps 4 --out-dir results/focus --resume
+   ```
+   A separate `--phase temperature` block tests `baseline`, `temp_0_6`,
+  `temp_0`, `think_off`, `think_off_temp_0_6`, and `think_off_temp_0` on
+  `large_pipeline`, `add_slugify`, and `hard_spec` (54 runs, 3 reps).
+  `--phase script_styles` compares `baseline`, `tool_calls_style`,
+  `shell_script_style`, and `python_script_style` on `fix_calc`,
+  `large_pipeline`, `hard_multifile`, and `bulk_fix` (48 runs, 3 reps).
+  `--phase script_tempfiles` runs `shell_tempfile_style` and
+  `python_tempfile_style` on the same tasks (24 runs, 3 reps); combined
+  analysis is in `results/script_styles_all/`.
+  `--phase complex_script_tests` compares `baseline`, `tool_calls_style`,
+  `shell_script_style`, and `python_script_style` on `bulk_fix_large` and
+  `config_migration` (24 runs, 3 reps).
+  `--phase debug_script_tests` compares the same four configs on `psv_migrate`
+  and `md_links` (24 runs, 3 reps).
+  `--phase lint_script_tests` compares `baseline`, `tool_calls_style`, and
+  `lint_script_style` on `shell_lint_report` and `python_lint_report`
+  (18 runs, 3 reps); the tests invoke `shellcheck` and `ruff check`, plus
+  `ruff format --check` for Python, on the produced script files.
+  `--phase lint_ablation_nolint` compares `baseline`, `tool_calls_style`, and
+  `plain_script_style` on the no-lint controls `shell_report_nolint` and
+  `python_report_nolint` (18 runs, 3 reps).
+  `--phase hard_calibration` runs baseline on the six failure-prone hard tasks
+  (2 reps). `--phase hard_stage1` runs 7 arms (`baseline`, `tool_calls_style`,
+  `plain_script_style`, `lint_script_style`, `shell_lint_script_style`,
+  `toolset_core4`, `think_off`) × 6 hard tasks × 4 reps = 168 runs; hard-task
+  verifiers apply config-aware lint gates (`lint_script_style`: Ruff+format on
+  Python and strict ShellCheck on shell; `shell_lint_script_style`: strict
+  ShellCheck only).
+4. **Confirm** — on fresh replicates not used to pick the winner (and optionally
+  a held-out variant of one task), compare finalists to baseline on all twenty-three
+  tasks with 5+ reps. Choose the Pareto candidate that keeps success rate at
+  least baseline's and minimizes calls/cost/time. Do not pick a configuration
+  for a sub-1-call or sub-cent difference without confirmation.
+
+Rough resource estimate from validation runs: ~5–8 s wall per task run and
+~$0.0005–$0.0015 reported per run (peak-normalized ~2× reported at off-peak).
+The 160-run screen is roughly 15–25 minutes and well under $1 in model cost;
+focus/confirmation figures depend on how many finalists are carried forward.
+
+### Analysis and interpretation
+
+`python3 harness/analyze.py <results-dir-or-runs.jsonl>` writes:
+
+- `report.md` — summary table, Pareto frontier, paired comparison vs baseline;
+- `summary.csv` / `summary.json`;
+- `by_task.csv` — config × task success and median calls/cost/wall;
+- `pairwise.csv` — paired deltas matched on `(task, replicate)`;
+- `pareto.csv` — non-dominated configurations.
+
+Statistical notes:
+
+- Success rates use Wilson 95% intervals; call/cost/wall summaries use medians
+  and IQR (and means where useful). Paired comparisons use same-task/same-rep
+  differences to control task difficulty.
+- Cost comparison should use `cost_peak_cached_usd` (fixed list rates, cache
+  discount included) and `cost_peak_uncached_usd` (cache-independent work
+  volume). `cost_reported_usd` is the actual bill at run time and changes with
+  DeepSeek's peak/off-peak tariff and prompt-cache luck.
+- Prompt cache hits across runs are expected (same system/tool prefix); the
+  randomized order and uncached-normalized cost keep this from favoring a
+  configuration.
+- A screen result on 2 reps is screening evidence only. Final choices need
+  confirmation with fresh reps. Verifier-visible failures are also saved in each
+  run's `workspace/`, `stdout.jsonl`, and `stderr.txt` for diagnosis.
+- Provider stalls can make a run hit `--max-time` (observed once as an
+  `aborted` assistant message with `Deadline exceeded`). `aborted_runs` is
+  reported separately; rerun or exclude aborted runs rather than treating them
+  as task failures.
+
+**Threats to validity handled vs open**
+
+Handled: isolated config/profile, stripped env, fixed model and controls,
+deterministic fixtures/verifiers, protected-file checks, randomized order,
+per-run session/workspace, hard timeout/cost cap, no network tools, no judge or
+other model roles.
+
+Open: DeepSeek provider latency/load and peak/off-peak pricing, stochastic model
+behavior, prompt-cache reuse across runs, sequential (non-parallel) execution
+chosen to keep timing clean, and a synthetic task suite that may not match a
+particular repository. The screen is designed to find directions; the
+confirmation phase is where a choice should be trusted.
+
+## Earlier results: OMP 19.8.2
+
+These results predate the OMP 19.8.12 native-tool policy; they remain useful
+for workflow and lint evidence.
+
+### What separated configurations
 
 The four screen tasks saturated: every non-in-band configuration solved 8/8.
 That means the screen measured **cost and call efficiency**, not
@@ -204,7 +463,7 @@ With 8 runs per config, a 1–1.5-call median shift can be noise. Treat screen
 differences below that as inconclusive; focus (18 runs/config) is the firmer
 evidence.
 
-### Clear screen effects
+#### Clear screen effects
 
 - **`tools.format=deepseek` is broken on this model/endpoint in this setup.**
   0/8 tasks solved. Every run made one request with zero tool calls and emitted
@@ -227,7 +486,7 @@ evidence.
   6.0 calls, $0.00158 peak cost/success, 7.0 s vs baseline 4.5 / $0.00135 / 6.4 s.
   It defaults off in headless mode; leave it off.
 
-### Screen variants without a meaningful win
+#### Screen variants without a meaningful win
 
 `read_nosummary`, `seen_false`, `linenos_on`, `textcalls_off`,
 `toolset_core7`, `prompt_discipline`, `edit_replace`, `edit_apply_patch`, and
@@ -242,7 +501,7 @@ near the noise band above.
 - `toolset_core4` looked expensive in calls on screen (5.5 vs 4.5) but saved
   tokens (24,590 vs 31,026 median) and cost; it was carried into focus.
 
-## Focus: confirmation on all six tasks
+### Focus confirmation
 
 | config | success | calls median (IQR) | peak cost/success | reported cost/run | wall median | tokens median | edit err | paired calls Δ vs baseline |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -275,7 +534,14 @@ Focus findings:
   `@@:find`) on a from-scratch function edit (`add_slugify`); all runs still
   recovered and passed. Higher thinking effort increased these errors in focus.
 
-## Behavioral observations: bash vs edit
+Focus used `baseline`, `thinking_high`, `toolset_core4`, and `minimizer_off` on
+all six original tasks (72 runs, 6.9 min). One `thinking_high`/`large_pipeline`
+run hit the 120 s OMP deadline after a ~116 s provider stall in reasoning; it
+was rerun cleanly (5 calls, 8.4 s) and the aborted run removed. The metrics now
+record `aborted_requests`/`provider_error_messages` so future stalls are
+visible.
+
+### Behavioral observations: bash vs edit
 
 - DeepSeek uses `bash` not only to run tests, but also to inspect and sometimes
   edit files. In the screen, `baseline` solved 2 of 8 edit-task runs with zero
@@ -294,44 +560,107 @@ Focus findings:
   delta, the stream was silent ~116 s until OMP's 120 s deadline aborted the
   turn. This is infrastructure noise, not an edit/setting failure; rerun cleanly.
 
-## 19.8.2 recommendations (evidence-graded, legacy)
+### 19.8.2 synthesis and deployed configuration
 
-*Initial screen/focus recommendations from the 19.8.2 batches; the 19.8.12
-results above supersede them for current OMP behavior. The original synthesis
-is in
-[19.8.2 final synthesis and deployed configuration](#1982-final-synthesis-and-deployed-configuration-legacy).*
+Evidence base: **640 principal runs** across screen (160), focus (72),
+temperature (54), script/tool style and temp-file runs (142 combined),
+complex/fragile tasks (48), lint/format and no-lint controls (36), Stage 0
+calibration (12), and Stage 1 hard suite (168). Additional validation, earlier
+lint-only, incomplete calibration, smoke, and the saved OMP session are
+excluded from the 640.
 
-1. **Use native tool calls** (`tools.format: auto` or `native`). Forcing
-   `deepseek` in-band: reject (0/8, malformed DSML text).
-2. **Leave `bashInterceptor` off** for this model/workload: rejects on calls,
-   cost, wall, and blocked-command retries.
-3. **Keep `edit.mode: sloppy`** unless a harder workload shows otherwise; avoid
-   `patch`; `replace`/`apply_patch`/hashline did not beat it.
-4. **Keep thinking at `auto` (which resolves to `low` here) or explicit `low`.**
-   Do not default to `high`/`max`: no call win, more cost, more edit parse
-   errors with high; max increased calls.
-5. **Leave `tools.intentTracing` off** in headless runs.
-6. **Candidates for a real-repo trial, not yet confirmed as broad wins:**
-   - `toolset_core4` (bash/edit/read/write) for ~10% token/cost savings when
-     bash-based search is acceptable;
-   - `shellMinimizer.enabled=false` for a small call/wall reduction;
-     validate on harder tasks because the screen/focus effect is within noise
-     on paired calls.
- 7. **Do not rely on `textToolCalls`, `read.summarize`, `readLineNumbers`, or
-    `edit.enforceSeenLines` to change this workload**; they had no measurable
-    effect on these tasks.
-8. **For mechanical multi-file work, prefer one actual script call over many
-   direct tool calls.** In the 48-run script-style experiment all arms succeeded
-   12/12, while script arms used 2 calls / 3 requests vs 4/5 for baseline and
-   9.5/5 for `tool_calls_style`; wall time was 6.7–6.9 s vs 8.8 s baseline and
-   9.0 s tool-only, and reported cost/run was $0.00072–$0.00075 vs $0.00087
-   and $0.00095. Shell and Python scripts were effectively tied; use Python
-   when logic/parsing/validation matters, shell for simple loops/replacements
-   and tests, and direct tools for small, exploratory, or review-sensitive
-   edits. This is synthetic-task evidence; local bash time was <200 ms, and the
-   gain came from fewer model round trips.
+#### High-confidence findings
 
-## Temperature and thinking-mode pilot
+| Decision | Evidence | Final recommendation |
+|---|---|---|
+| Tool wire format | `tools.format=deepseek`: **0/8 solved**, malformed text DSML, zero tool calls | **Keep native (`auto`)** |
+| Thinking level | `high`: 21.1% edit errors vs 6.7% baseline; `max`: higher calls/cost; `think_off`: worst Stage 1 cost ($0.00557 vs $0.00333/success) and a 27-call outlier | **Keep `auto`** (resolved `low`); do not set `high`/`max` or global `off` |
+| `bashInterceptor` | +2.5 calls, +$0.00011/run, 7 vs 3 tool errors | **Off** |
+| Edit mode | `patch`: +2 calls and higher cost; strict hashline: edit errors; sloppy parse errors recover | **`sloppy`**, `enforceSeenLines=true`, `autoRepair=false` |
+| Intent tracing | Median 6 vs 4.5 calls, higher cost | **Off** |
+| Read summaries / shell minimizer | Disabling summaries raised cost; disabling minimizer gave inconsistent tokens/calls | **Summaries on, minimizer on** |
+| Cache warming | Experiment baseline used off; user config default idle | **`off`** |
+| `toolset_core4` | ~10% fewer tokens in focus; 0 edit errors; Stage 1 near-best cost/success ($0.00303) | **Optional cost/context optimization** |
+| Generic discipline prompt | Raised calls/cost | **Avoid**; use targeted script/lint instructions |
+
+#### Script, tool, and lint policy
+
+- **Use actual script calls for mechanical multi-file work.** Complex tasks:
+  Python script **$0.00085/run, 5.7 s, 2 calls** vs direct tools **$0.00323/run,
+  11.4 s, 28 calls**. Fragile parsing: Python **$0.00162, 9.4 s** vs shell
+  **$0.00411, 16.6 s** (Perl-heavy shell).
+- **Prefer Python for structured parsing/JSON/text logic; Bash for shell-native
+  orchestration and tests.** Direct tools are still right for small,
+  exploratory, or review-sensitive changes.
+- **Heredocs are cheapest for ephemeral scripts; repo script files are for
+  deliverables.** No-lint scripts passed behavior, but post-hoc checks found
+  5/27 static defects (4 strict ShellCheck `SC2292`, 1 Ruff format).
+- **When scripts are deliverables, enforce lint/format in tests**:
+  `ruff check` + `ruff format --check` for Python, `shellcheck -x -o all` for
+  shell. It costs roughly one extra call and $0.0001–$0.0007/run; lint runtime
+  itself is ~10–20 ms. Avoid Flake8 on Python 3.14; mypy/pyright only for
+  longer typed deliverables.
+- **Stage 1 efficiency leaders:** `plain_script_style` ($0.00287 peak
+  cost/success, 4 median calls, 10.6 s), `toolset_core4` ($0.00303, 10.5 s),
+  `tool_calls_style` ($0.00297, 10.3 s); baseline $0.00333, 10.9 s.
+  `lint_script_style` ($0.00402, 13.0 s) and `think_off` ($0.00557) cost more
+  with no success gain.
+
+#### Deployed OMP configuration
+
+The recommended settings were integrated into the user-wide config at
+`/home/marcin/.omp/agent/config.yml` (backup:
+`config.yml.bak-before-deepseek-flash`), preserving existing roles, theme,
+disabled extensions, and provider fetch settings:
+
+```yaml
+defaultThinkingLevel: auto
+tools:
+  format: auto
+  intentTracing: false
+  textToolCalls: true
+edit:
+  mode: sloppy
+  enforceSeenLines: true
+  fuzzyMatch: true
+  recoverInlineEdits: true
+  autoRepair:
+    enabled: false
+read:
+  summarize:
+    enabled: true
+  defaultLimit: 300
+readLineNumbers: false
+bashInterceptor:
+  enabled: false
+shellMinimizer:
+  enabled: true
+providers:
+  cacheWarming: "off"
+  autoThinkingMaxEffort: xhigh
+```
+
+Project-local equivalents are `omp-deepseek-flash.yml` and the executable
+`omp-deepseek-flash` launcher. Verification performed:
+
+- Live global-config OMP run exited 0 and reported
+  `thinking_level_changed: configured=auto, resolved=low`.
+- Saved smoke session `results/omp_session_test/2026-12-18T19-33-50-629Z_01a28aa5-7ba5-75a8-8712-da3391747574.jsonl`
+  created `mathops.py` and `test_mathops.py`; `python3 -m unittest -q` passed
+  2 tests with exit 0.
+- `omp config get` confirmed all new keys resolve to the values above.
+
+#### Open evidence gap
+
+The Stage 1 hard suite still solved **168/168**, including 24/24 lint-gated runs
+per lint arm, and had zero final lint/test failures or edit errors. Therefore
+the success-rate benefit of scripts and lint enforcement remains unmeasured;
+the proven advantages are fewer calls/round trips, lower cost/tokens/wall time,
+and cleaner deliverable scripts. The next useful experiment is tasks that
+actually fail baseline (partial-state failures, stricter hidden tests, or
+real-repo work), with more replicates and paired confidence intervals.
+
+### Temperature and thinking-mode pilot
 
 A follow-up 54-run pilot (`results/temperature/analysis/report.md`) tested the
 temperature question directly on `large_pipeline`, `add_slugify`, and
@@ -364,7 +693,7 @@ Interpretation:
   remain mostly calls/cost/error/variance effects on this suite; use the new
   stress tasks and 5+ reps for confirmation.
 
-## Tool-preference prompt smoke
+### Tool-preference prompt smoke
 
 `tool_prefs_ugrep` appends a system-prompt preference telling DeepSeek to use
 `ugrep` via bash for file-content search. A 2-run smoke on `large_pipeline` and
@@ -381,7 +710,7 @@ embedded shell provides `grep`, `rg`, `sed`, `sd`, etc. as in-process utilities
 ahead of `PATH`; an explicit `ugrep` command resolves `/usr/bin/ugrep`, while
 shell aliases for `grep` will not override OMP's builtin.
 
-## Script/compound-bash pilot
+### Script/compound-bash pilot
 
 Current accounting: one `bash` call containing a loop, pipeline, or script is
 still **one requested tool call** and **one model request**. Internal commands
@@ -413,7 +742,7 @@ prediction that batching reduces round trips and cost, but a true
 script-based Python task and more reps are needed to separate prompt adherence
 from task effects.
 
-## Actual shell/Python scripts vs direct tool calls
+### Actual shell/Python scripts vs direct tool calls
 
 A 48-run experiment (`results/script_styles/analysis/report.md`: 4 configs × 4
 tasks × 3 reps) tested actual scripts against dedicated tool calls. Tasks:
@@ -459,7 +788,7 @@ Adherence and behavior:
    explicitly asked for heredoc scripts; without that, `baseline` mostly used
    mixed chained shell commands (the earlier `script_batch` pilot) rather than
    Python/shell script files.
-### Temp-file follow-up: shell/Python `/tmp` scripts vs heredocs
+#### Temp-file follow-up: shell/Python `/tmp` scripts vs heredocs
 
 A 24-run follow-up (`results/script_tempfiles/`: 2 configs × 4 tasks × 3 reps)
 added `shell_tempfile_style` and `python_tempfile_style`. Combined analysis of
@@ -510,7 +839,7 @@ Practical rule:
   understood: shell arm output averaged ~3.6k chars vs ~0.5k for direct tools,
   and debugging a failed script costs another model round trip.
 
-## Complex tasks where scripts should help
+### Complex tasks where scripts should help
 
 A 24-run experiment (`results/complex_script_tests/`: 4 configs × 2 tasks × 3
 reps) used two larger tasks:
@@ -553,7 +882,7 @@ Caveat: 2 tasks, 3 reps, and still 100% success. These tasks show clear
 efficiency advantages for scripts under large mechanical workloads; harder
 debug/repair tasks are still needed to compare robustness.
 
-## Fragile parsing/rewriting tasks where scripts need care
+### Fragile parsing/rewriting tasks where scripts need care
 
 A 24-run experiment (`results/debug_script_tests/`: 4 configs × 2 tasks × 3
 reps) added tasks designed to break naive one-shot scripts:
@@ -607,7 +936,7 @@ What happened:
   partially hidden tests or provide a broken existing script that must be
   diagnosed instead of an inspectable reference fixture.
 
-## Script files with shellcheck/ruff lint and format checks
+### Script files with shellcheck/ruff lint and format checks
 
 An 18-run experiment (`results/lint_format_tests/`: 3 configs × 2 tasks × 3
 reps) used tasks whose deliverable is a script file, run with `bash
@@ -659,7 +988,7 @@ Lint/format behavior:
   pre-seeded script with known lint/format violations would be needed to
   measure bug-catch effectiveness.
 
-## Lint/format vs no-lint ablation
+### Lint/format vs no-lint ablation
 
 An 18-run control (`results/lint_ablation_nolint/`: 3 configs × 2 tasks × 3
 reps) used behavior-only versions of the same report tasks:
@@ -707,7 +1036,7 @@ about one extra call and ~$0.0001–0.0002/run while eliminating latent formatti
 (and stricter-lint) findings. To get the stronger shell guarantees, the test
 should use `shellcheck -x -o all` rather than plain `shellcheck`.
 
-## Stage 0/1 hard-task suite and lint-gate experiment
+### Stage 0/1 hard-task suite and lint-gate experiment
 
 Added six failure-prone tasks in `harness/hard_tasks_{a,b}.py`:
 
@@ -733,7 +1062,7 @@ inconsistencies that were fixed (config visible-test mismatch, hidden-output
 marker truncation, and the final `shell_lint_script_style` Python-lint scoping
 bug fixed before Stage 1).
 
-### Stage 1 randomized batch
+#### Stage 1 randomized batch
 
 `--phase hard_stage1`: 7 arms × 6 hard tasks × 4 reps = **168 runs** in
 `results/hard_stage1/`. Config-aware verifiers enforced lint gates only for
@@ -767,7 +1096,7 @@ cost/success, driven by `hidden_psv` runs with 6/14/27/13 calls (the 27-call
 run took 88 s, 639k tokens, $0.0167); no reasoning-mode benefit survived the
 harder script/repair tasks.
 
-### Interpretation
+#### Interpretation
 
 - **Hard-task behavior still demands harder failure injection**, not just
   edge-case breadth: the model solved every task, and lint gates found no
@@ -781,106 +1110,6 @@ harder script/repair tasks.
   effects because the suite saturated. A confirmation batch needs tasks that
   actually fail baseline (e.g. stricter hidden tests, partial-state failures,
   or real-repo work) and more replicates/paired bootstrap intervals.
-
-## 19.8.2 final synthesis and deployed configuration (legacy)
-
-Evidence base: **640 principal runs** across screen (160), focus (72),
-temperature (54), script/tool style and temp-file runs (142 combined),
-complex/fragile tasks (48), lint/format and no-lint controls (36), Stage 0
-calibration (12), and Stage 1 hard suite (168). Additional validation, earlier
-lint-only, incomplete calibration, smoke, and the saved OMP session are
-excluded from the 640.
-
-### High-confidence findings
-
-| Decision | Evidence | Final recommendation |
-|---|---|---|
-| Tool wire format | `tools.format=deepseek`: **0/8 solved**, malformed text DSML, zero tool calls | **Keep native (`auto`)** |
-| Thinking level | `high`: 21.1% edit errors vs 6.7% baseline; `max`: higher calls/cost; `think_off`: worst Stage 1 cost ($0.00557 vs $0.00333/success) and a 27-call outlier | **Keep `auto`** (resolved `low`); do not set `high`/`max` or global `off` |
-| `bashInterceptor` | +2.5 calls, +$0.00011/run, 7 vs 3 tool errors | **Off** |
-| Edit mode | `patch`: +2 calls and higher cost; strict hashline: edit errors; sloppy parse errors recover | **`sloppy`**, `enforceSeenLines=true`, `autoRepair=false` |
-| Intent tracing | Median 6 vs 4.5 calls, higher cost | **Off** |
-| Read summaries / shell minimizer | Disabling summaries raised cost; disabling minimizer gave inconsistent tokens/calls | **Summaries on, minimizer on** |
-| Cache warming | Experiment baseline used off; user config default idle | **`off`** |
-| `toolset_core4` | ~10% fewer tokens in focus; 0 edit errors; Stage 1 near-best cost/success ($0.00303) | **Optional cost/context optimization** |
-| Generic discipline prompt | Raised calls/cost | **Avoid**; use targeted script/lint instructions |
-
-### Script, tool, and lint policy
-
-- **Use actual script calls for mechanical multi-file work.** Complex tasks:
-  Python script **$0.00085/run, 5.7 s, 2 calls** vs direct tools **$0.00323/run,
-  11.4 s, 28 calls**. Fragile parsing: Python **$0.00162, 9.4 s** vs shell
-  **$0.00411, 16.6 s** (Perl-heavy shell).
-- **Prefer Python for structured parsing/JSON/text logic; Bash for shell-native
-  orchestration and tests.** Direct tools are still right for small,
-  exploratory, or review-sensitive changes.
-- **Heredocs are cheapest for ephemeral scripts; repo script files are for
-  deliverables.** No-lint scripts passed behavior, but post-hoc checks found
-  5/27 static defects (4 strict ShellCheck `SC2292`, 1 Ruff format).
-- **When scripts are deliverables, enforce lint/format in tests**:
-  `ruff check` + `ruff format --check` for Python, `shellcheck -x -o all` for
-  shell. It costs roughly one extra call and $0.0001–$0.0007/run; lint runtime
-  itself is ~10–20 ms. Avoid Flake8 on Python 3.14; mypy/pyright only for
-  longer typed deliverables.
-- **Stage 1 efficiency leaders:** `plain_script_style` ($0.00287 peak
-  cost/success, 4 median calls, 10.6 s), `toolset_core4` ($0.00303, 10.5 s),
-  `tool_calls_style` ($0.00297, 10.3 s); baseline $0.00333, 10.9 s.
-  `lint_script_style` ($0.00402, 13.0 s) and `think_off` ($0.00557) cost more
-  with no success gain.
-
-### Deployed OMP configuration
-
-The recommended settings were integrated into the user-wide config at
-`/home/marcin/.omp/agent/config.yml` (backup:
-`config.yml.bak-before-deepseek-flash`), preserving existing roles, theme,
-disabled extensions, and provider fetch settings:
-
-```yaml
-defaultThinkingLevel: auto
-tools:
-  format: auto
-  intentTracing: false
-  textToolCalls: true
-edit:
-  mode: sloppy
-  enforceSeenLines: true
-  fuzzyMatch: true
-  recoverInlineEdits: true
-  autoRepair:
-    enabled: false
-read:
-  summarize:
-    enabled: true
-  defaultLimit: 300
-readLineNumbers: false
-bashInterceptor:
-  enabled: false
-shellMinimizer:
-  enabled: true
-providers:
-  cacheWarming: "off"
-  autoThinkingMaxEffort: xhigh
-```
-
-Project-local equivalents are `omp-deepseek-flash.yml` and the executable
-`omp-deepseek-flash` launcher. Verification performed:
-
-- Live global-config OMP run exited 0 and reported
-  `thinking_level_changed: configured=auto, resolved=low`.
-- Saved smoke session `results/omp_session_test/2026-12-18T19-33-50-629Z_01a28aa5-7ba5-75a8-8712-da3391747574.jsonl`
-  created `mathops.py` and `test_mathops.py`; `python3 -m unittest -q` passed
-  2 tests with exit 0.
-- `omp config get` confirmed all new keys resolve to the values above.
-
-### Open evidence gap
-
-The Stage 1 hard suite still solved **168/168**, including 24/24 lint-gated runs
-per lint arm, and had zero final lint/test failures or edit errors. Therefore
-the success-rate benefit of scripts and lint enforcement remains unmeasured;
-the proven advantages are fewer calls/round trips, lower cost/tokens/wall time,
-and cleaner deliverable scripts. The next useful experiment is tasks that
-actually fail baseline (partial-state failures, stricter hidden tests, or
-real-repo work), with more replicates and paired confidence intervals.
 
 ## Limitations and next step
 
