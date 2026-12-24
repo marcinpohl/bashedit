@@ -51,9 +51,10 @@ were removed and the configurations were regenerated in
 
 ### Evidence limits
 
-Current evidence: **384 runs** on OMP 19.8.12 — 264-config screen (33 configs ×
-4 tasks × 2 reps) plus 120-run hard confirmation (5 configs × 6 hard tasks × 4
-reps). Everything solved (384/384); in-band tool-call IDs were 0. These batches
+Current evidence: **522 runs** on OMP 19.8.12 — 264-config screen (33 configs ×
+4 tasks × 2 reps), 120-run hard confirmation (5 configs × 6 hard tasks × 4
+reps), and 138-run settings-savings A/B (2 configs × 23 tasks × 3 reps).
+Everything solved (522/522); in-band tool-call IDs were 0. These batches
 therefore support **efficiency conclusions only**, not success-rate claims:
 hard tasks still saturated at 120/120, so success-rate effects require tasks
 that actually fail baseline (partial-state failures, stricter hidden tests,
@@ -65,6 +66,7 @@ real-repo work) with more replicates.
 |---|---|---:|---:|---:|---:|---:|---|
 | 19.8.12 screen | 19.8.12 | 33 configs × 4 tasks × 2 reps | 264 | 264/264 | $0.392 | 29.9 min | All saturated; Pareto: `python_script_style` 2.0 calls/$0.00139, `plain_script_style` 3.0/$0.00128, `read_nosummary` 3.5/$0.00115. Baseline 4.5/$0.00123. |
 | 19.8.12 hard confirmation | 19.8.12 | 5 configs × 6 hard tasks × 4 reps | 120 | 120/120 | $0.427 | 23.5 min | `python_script_style` 3.0 calls/$0.00362; `shell_script_style` 3.0/$0.00434; baseline 4.0/$0.00346; `plain_script_style` 4.0/$0.00293; `read_nosummary` 5.0/$0.00343. |
+| 19.8.12 settings savings | 19.8.12 | 2 configs × 23 tasks × 3 reps | 138 | 138/138 | $0.202 | — | `deployed` vs `stock_defaults`: both 69/69; saved 0.8 calls, 0.4 requests, 6,801 tokens, $0.00078 peak cost, 0.7 s per run on average. |
 | 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
 | Focus | 19.8.2 | 4 × 6 × 3 | 72 | 72/72 | $0.040 | 6.9 min | `baseline`, `thinking_high`, `toolset_core4`, `minimizer_off` on all six original tasks; no paired calls difference vs baseline. |
 | Validation/pilot | — | subsets | 35 | used for harness checks only | $0.024 | 2.8 min | — |
@@ -163,6 +165,54 @@ median 1.0 call but cost +$0.00016 and +$0.00088 per run respectively;
   syntax ranking itself.
 - One `baseline` run (`baseline__hidden_psv__r2`) hit a provider `ECONNRESET`
   and retried successfully; recorded as an aborted request, not a task failure.
+
+### Settings savings
+
+A separate 138-run A/B (`results/settings_savings/`) measured the deployed
+settings bundle against OMP 19.8.12 defaults for the same keys:
+
+- `deployed`: all 16 settings from `omp-deepseek-flash.yml` /
+  `apply-deepseek-flash-config` (model roles excluded; the harness pins the
+  model).
+- `stock_defaults`: OMP 19.8.12 defaults for those keys with the same harness
+  isolation controls. Only four keys differ: `defaultThinkingLevel` (`high` vs
+  deployed `auto`), `tools.intentTracing` (`true` vs `false`),
+  `tools.textToolCalls` (`false` vs `true`), and `providers.cacheWarming`
+  (`idle` vs `off`). The other 12 deployed values already match OMP defaults.
+
+Method: `harness/experiment.py` defines the `settings_savings` phase
+(`stock_defaults`, `deployed`) on all 23 tasks × 3 reps. Run with
+`python3 harness/run.py --phase settings_savings --out-dir results/settings_savings --resume`
+(or `make savings`), then analyze with
+`python3 harness/analyze.py results/settings_savings --baseline stock_defaults`.
+`harness/analyze.py` matches runs on `(task, replicate)`, computes success
+delta over all matched pairs, and credits savings only on pairs where both
+succeeded: baseline − config, positive = saved; totals are sums over matched
+pairs and `/run` is total ÷ contributing pairs. Cost savings use
+`cost_peak_cached_usd` (fixed peak list rates with cache discount) rather than
+reported tariff cost.
+
+| config | success | calls median | requests median | tokens median | peak cost/success | wall median | edit errors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `deployed` | 69/69 | 4.0 | 4.0 | 30,715 | $0.00253 | 6.9 s | 2.9% |
+| `stock_defaults` | 69/69 | 5.0 | 5.0 | 35,221 | $0.00331 | 7.2 s | 0% |
+
+| Savings (baseline − deployed) | Total over 69 pairs | Per run |
+|---|---:|---:|
+| Calls | 53.0 | 0.8 |
+| Model requests | 28.0 | 0.4 |
+| Tokens | 469,240 | 6,801 |
+| Peak cached cost | $0.05374 | $0.00078 |
+| Wall time | 47.9 s | 0.7 s |
+
+Reported cost/run was $0.00127 for `deployed` vs $0.00166 for
+`stock_defaults` ($0.0269 lower total reported cost across the batch); prompt
+cache share was 90.8% vs 90.6%. Both arms solved 69/69, so `deployed` was the
+sole Pareto non-dominated config on efficiency only. The 2.9% edit errors in
+`deployed` were recoverable; median `edit` calls were 0 vs 1. Savings are
+attributable to the four-key deployed-vs-defaults bundle, not individual keys,
+and come from one 3-replicate batch on the 23-task suite
+(`results/settings_savings/report.md`, `savings.csv`).
 
 ## Benchmark design
 

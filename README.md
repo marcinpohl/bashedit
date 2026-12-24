@@ -79,16 +79,30 @@ The installer and launcher apply these; no hand-editing is needed.
 ## What this is based on
 
 The recommendations come from a 23-task deterministic suite. Current evidence
-is 264 screen runs plus 120 hard-confirmation runs on OMP 19.8.12 — 384/384
-solved — so the recommendations are efficiency-level (calls, cost, wall time),
-not success-rate claims. See [Evidence at a
-glance](RESULTS.md#evidence-at-a-glance).
+is 264 screen runs, 120 hard-confirmation runs, and a 138-run settings-savings
+A/B on OMP 19.8.12 — 522/522 solved — so the recommendations are
+efficiency-level (calls, cost, wall time), not success-rate claims. See
+[Evidence at a glance](RESULTS.md#evidence-at-a-glance).
+
+The settings-savings A/B measured the deployed 16-key bundle against OMP
+19.8.12 defaults for the same keys (`stock_defaults`; the four differing keys
+are thinking `auto` vs `high`, intent tracing off vs on, text tool calls on vs
+off, and cache warming off vs idle). It ran 2 configs × 23 tasks × 3 reps under
+the same isolated runner and deterministic verifiers; `harness/analyze.py
+--baseline stock_defaults` matched runs by `(task, replicate)` and counted
+savings only on pairs where both runs succeeded (baseline minus deployed,
+positive = saved). Both arms solved 69/69: deployed saved, on average per
+matched pair, 0.8 calls, 0.4 model requests, 6,801 tokens, 0.7 s wall time,
+and $0.00078 peak cost (53.0 calls, 28.0 requests, 469,240 tokens, 47.9 s, and
+$0.05374 over all 69 pairs). Savings are bundle-level and efficiency-only; see
+[Settings savings](RESULTS.md#settings-savings).
 
 ## Learn more
 
 - [Recommendations](RESULTS.md#recommendations)
 - [Evidence at a glance](RESULTS.md#evidence-at-a-glance)
 - [Current results: OMP 19.8.12](RESULTS.md#current-results-omp-19812)
+- [Settings savings](RESULTS.md#settings-savings)
 - [Benchmark design](RESULTS.md#benchmark-design)
 - [Earlier results: OMP 19.8.2](RESULTS.md#earlier-results-omp-1982)
 
