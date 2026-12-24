@@ -1,0 +1,113 @@
+{
+  "run_id": "plain_script_style__flaky_debug__r4",
+  "order": 34,
+  "config": "plain_script_style",
+  "task": "flaky_debug",
+  "replicate": 4,
+  "started_at": "2026-12-24T02:47:33.774061+00:00",
+  "ended_at": "2026-12-24T02:47:42.300411+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.526,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- **Deduplication** now keeps the last posted occurrence per `(account, id)` (previously kept the first), and pending entries are skipped before deduplication so they can't override posted entries.\n- **Sorting** now implements the numeric-id rule: non-empty ASCII-digit ids sort first by integer value with lexicographic tie-breaking, followed by non-numeric ids lexicographically.\n- Input list and dicts are not mutated.\n\nVerification: `python3 -m unittest -q` \u2192 3 tests OK; edge-case script covering numeric/leading-zero/empty/non-numeric ids and pending collision passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 3
+    },
+    "executed_by_name": {
+      "bash": 3
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 188.5,
+    "model_duration_ms": 7017.0,
+    "ttft_ms": 3011.4,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2549,
+    "output_tokens": 1290,
+    "cache_read_tokens": 25472,
+    "cache_write_tokens": 0,
+    "total_tokens": 29311,
+    "reasoning_tokens": 246,
+    "prompt_tokens_total": 28021,
+    "cost_reported_usd": 0.00246553,
+    "cost_peak_cached_usd": 0.00246553,
+    "cost_peak_uncached_usd": 0.0099543,
+    "bash_commands": [
+      "cd /home/marcin/bashedit/results/hard_confirm_19_8_12/runs/plain_script_style__flaky_debug__r4/workspace && ls -R && cat app/ledger.py && cat app/test_ledger.py",
+      "cd /home/marcin/bashedit/results/hard_confirm_19_8_12/runs/plain_script_style__flaky_debug__r4/workspace && cat > app/ledger.py <<'EOF'\n\"\"\"Ledger reconciliation helpers.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef _is_numeric_id(value):\n    return bool(value) and value.isascii() and value.isdigit()",
+      "cd /home/marcin/bashedit/results/hard_confirm_19_8_12/runs/plain_script_style__flaky_debug__r4/workspace && python3 - <<'EOF'\nfrom app.ledger import reconcile\ne=[\n {\"account\":\"a\",\"id\":\"10\",\"amount_cents\":1,\"status\":\"posted\"},\n {\"account\":\"a\",\"id\":\"2\",\"amount_cents\":2,\"status\":\"posted\"},\n {\"account\":"
+    ],
+    "bash_command_chars": 2890,
+    "bash_command_lines": 69,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 3262,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/plain_script_style__flaky_debug__r4/workspace"
+}

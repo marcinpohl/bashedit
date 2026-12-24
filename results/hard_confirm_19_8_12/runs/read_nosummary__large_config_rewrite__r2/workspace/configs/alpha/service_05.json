@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-05.internal:8005/health",
+    "http://svc-alpha-05.internal:8005/metrics"
+  ],
+  "owner": "team-1",
+  "retries": 0,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7005
+      }
+    ],
+    "port": 9005
+  },
+  "service": "svc-alpha-05",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-alpha"
+  ],
+  "timeout_ms": 600,
+  "port": 8005,
+  "schema_version": 2
+}

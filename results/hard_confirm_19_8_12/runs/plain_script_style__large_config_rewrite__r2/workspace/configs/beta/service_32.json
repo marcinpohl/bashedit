@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-32.internal:8032/health",
+    "http://svc-beta-32.internal:8032/metrics"
+  ],
+  "owner": "team-0",
+  "retries": 2,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7032
+      }
+    ],
+    "port": 9032
+  },
+  "service": "svc-beta-32",
+  "timeout_ms": 300,
+  "port": 8032,
+  "schema_version": 2
+}

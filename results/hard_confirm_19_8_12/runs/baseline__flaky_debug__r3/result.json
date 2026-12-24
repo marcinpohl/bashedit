@@ -1,0 +1,120 @@
+{
+  "run_id": "baseline__flaky_debug__r3",
+  "order": 84,
+  "config": "baseline",
+  "task": "flaky_debug",
+  "replicate": 3,
+  "started_at": "2026-12-24T02:57:07.994617+00:00",
+  "ended_at": "2026-12-24T02:57:17.884414+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.89,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the last **posted** occurrence per `(account, id)` (pending entries ignored entirely).\n- Sorting uses the specified rule: account lexicographic, then numeric ASCII-digit ids before non-numeric, numeric by integer value with raw-string tiebreak, non-numeric lexicographically.\n\nVerified with `python3 -m unittest -q` (3 tests OK) and an edge-case check covering numeric ordering, leading-zero tiebreak, pending duplicates, empty id, non-ASCII digit, and empty input.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 238.9,
+    "model_duration_ms": 8233.0,
+    "ttft_ms": 4192.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2800,
+    "output_tokens": 1334,
+    "cache_read_tokens": 33024,
+    "cache_write_tokens": 0,
+    "total_tokens": 37158,
+    "reasoning_tokens": 336,
+    "prompt_tokens_total": 35824,
+    "cost_reported_usd": 0.00263894,
+    "cost_peak_cached_usd": 0.00263894,
+    "cost_peak_uncached_usd": 0.012348,
+    "bash_commands": [
+      "python3 -m unittest -q && python3 -c \"\nfrom app.ledger import reconcile\ne=[\n {'account':'a','id':'10','amount_cents':1,'status':'posted'},\n {'account':'a','id':'2','amount_cents':2,'status':'posted'},\n {'account':'a','id':'02','amount_cents':3,'status':'posted'},\n {'account':'a','id':'x','amount_cen",
+      "python3 -c \"\nfrom app.ledger import reconcile\ne=[\n {'account':'a','id':'10','amount_cents':1,'status':'posted'},\n {'account':'a','id':'2','amount_cents':2,'status':'posted'},\n {'account':'a','id':'02','amount_cents':3,'status':'posted'},\n {'account':'a','id':'x','amount_cents':4,'status':'posted'},\n"
+    ],
+    "bash_command_chars": 1491,
+    "bash_command_lines": 37,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 405,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 1
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/baseline__flaky_debug__r3/workspace"
+}

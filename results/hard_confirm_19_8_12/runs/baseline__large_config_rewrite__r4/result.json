@@ -1,0 +1,123 @@
+{
+  "run_id": "baseline__large_config_rewrite__r4",
+  "order": 70,
+  "config": "baseline",
+  "task": "large_config_rewrite",
+  "replicate": 4,
+  "started_at": "2026-12-24T02:54:41.759120+00:00",
+  "ended_at": "2026-12-24T02:54:51.712154+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.953,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/migrate_configs.py` and ran it to migrate all 40 `configs/**/*.json` files in place.\n\nVerified:\n- Re-running the script produces identical files (idempotent).\n- All top-level, `routing`, and fallback endpoint objects have `legacy_port`\u2192`port`, boolean `enabled`, no `deprecated`; top-level `schema_version` is integer 2 and not added to nested objects.\n- `python3 -m unittest -q` passes (2 tests, OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+    "migrated_configs_ok": true,
+    "migrated_configs_detail": "all 40 configs match expected migration",
+    "script_behaves_ok": true,
+    "script_behaves_detail": "script migrated a fresh fixture and was idempotent on rerun",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_2": 1
+    },
+    "bash_wall_ms": 377.2,
+    "model_duration_ms": 8321.6,
+    "ttft_ms": 4209.8,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3729,
+    "output_tokens": 1646,
+    "cache_read_tokens": 42752,
+    "cache_write_tokens": 0,
+    "total_tokens": 48127,
+    "reasoning_tokens": 193,
+    "prompt_tokens_total": 46481,
+    "cost_reported_usd": 0.00335041,
+    "cost_peak_cached_usd": 0.00335041,
+    "cost_peak_uncached_usd": 0.0159195,
+    "bash_commands": [
+      "ls -la; echo ---; find . -name '*.json' | head -50; echo ---; cat test_configs_visible.py 2>/dev/null; echo ---; ls scripts 2>/dev/null",
+      "cat configs/alpha/service_01.json; echo ---; cat configs/beta/service_34.json; echo ---; python3 - <<'EOF'\nimport json,glob,collections\nkeys=collections.Counter(); vals=collections.Counter()\nfor f in glob.glob('configs/**/*.json',recursive=True):\n d=json.load(open(f))\n keys.update(d.keys())\n vals[re",
+      "python3 scripts/migrate_configs.py && cp -r configs /tmp/cfg_snap && python3 scripts/migrate_configs.py && diff -r configs /tmp/cfg_snap && rm -rf /tmp/cfg_snap && python3 -m unittest -q",
+      "python3 - <<'EOF'\nimport json,glob\nbad=[]\nfor f in glob.glob('configs/**/*.json',recursive=True):\n d=json.load(open(f))\n def chk(o,top=False):\n  if 'legacy_port' in o or 'deprecated' in o or o.get('enabled') not in (True,False):\n   bad.append((f,o))\n  if top and (d.get('schema_version')!=2 or not is"
+    ],
+    "bash_command_chars": 1491,
+    "bash_command_lines": 36,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 1,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 4376,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/baseline__large_config_rewrite__r4/workspace"
+}

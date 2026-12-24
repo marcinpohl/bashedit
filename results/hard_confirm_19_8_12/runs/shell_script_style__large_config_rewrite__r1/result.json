@@ -1,0 +1,122 @@
+{
+  "run_id": "shell_script_style__large_config_rewrite__r1",
+  "order": 28,
+  "config": "shell_script_style",
+  "task": "large_config_rewrite",
+  "replicate": 1,
+  "started_at": "2026-12-24T02:46:29.651031+00:00",
+  "ended_at": "2026-12-24T02:46:40.630914+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.98,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/migrate_configs.py` and ran it from the repo root to migrate all 40 `configs/**/*.json` files in place.\n\nVerified after the final edit:\n- Re-running the script produced a byte-identical tree (diff clean), confirming idempotence.\n- `python3 -m unittest -q` \u2192 2 tests passed.\n\nThe script renames `legacy_port` to `port`, converts string `\"yes\"`/`\"no\"` `enabled` to booleans, removes `deprecated`, sets top-level `schema_version` to 2, and applies the nested transform to `routing` and its `fallback_endpoints` without adding `schema_version` there, preserving unrelated fields (including literal strings like `\"legacy_port\"` in `tags`).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+    "migrated_configs_ok": true,
+    "migrated_configs_detail": "all 40 configs match expected migration",
+    "script_behaves_ok": true,
+    "script_behaves_detail": "script migrated a fresh fixture and was idempotent on rerun",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 5
+    },
+    "executed_by_name": {
+      "bash": 5
+    },
+    "bash_calls": 5,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_2": 1
+    },
+    "bash_wall_ms": 429.0,
+    "model_duration_ms": 9372.4,
+    "ttft_ms": 4451.3,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 4743,
+    "output_tokens": 1767,
+    "cache_read_tokens": 43776,
+    "cache_write_tokens": 0,
+    "total_tokens": 50286,
+    "reasoning_tokens": 283,
+    "prompt_tokens_total": 48519,
+    "cost_reported_usd": 0.00380596,
+    "cost_peak_cached_usd": 0.00380596,
+    "cost_peak_uncached_usd": 0.0166761,
+    "bash_commands": [
+      "find . -maxdepth 3 -not -path './.git/*' | sort; echo ---; cat test_configs_visible.py 2>/dev/null; echo ---; ls scripts 2>/dev/null",
+      "for f in configs/alpha/service_01.json configs/alpha/service_02.json configs/beta/service_40.json; do echo \"== $f\"; cat \"$f\"; echo; done; echo ===; grep -rl 'schema_version' configs | head; echo ===; grep -rl 'legacy_port' configs | wc -l; grep -rl '\"deprecated\"' configs | wc -l",
+      "for f in configs/alpha/service_07.json configs/beta/service_23.json configs/beta/service_39.json; do echo \"== $f\"; cat \"$f\"; done; echo ===; grep -L '\"routing\"' configs/**/*.json",
+      "bash -s <<'SH'\nset -e\nmkdir -p scripts\ncat > scripts/migrate_configs.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Migrate configs/**/*.json files in place (idempotent).\"\"\"\n\nimport json\nfrom pathlib import Path\n\n\ndef transform_nested(obj):\n    if \"legacy_port\" in obj:\n        obj[\"port\"] = obj.pop(\"legacy_por",
+      "bash -s <<'SH'\nset -e\nsed -i '/if False else None/d' scripts/migrate_configs.py\ncp -r configs /tmp/configs_snapshot_$$\npython3 scripts/migrate_configs.py\ndiff -r /tmp/configs_snapshot_$$ configs\nrm -rf /tmp/configs_snapshot_$$\npython3 -m unittest -q\nSH"
+    ],
+    "bash_command_chars": 2452,
+    "bash_command_lines": 71,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 3,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 2,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 6650,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/shell_script_style__large_config_rewrite__r1/workspace"
+}

@@ -1,0 +1,117 @@
+{
+  "run_id": "shell_script_style__broken_sh_repair__r4",
+  "order": 109,
+  "config": "shell_script_style",
+  "task": "broken_sh_repair",
+  "replicate": 4,
+  "started_at": "2026-12-24T03:03:00.064303+00:00",
+  "ended_at": "2026-12-24T03:03:06.348633+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.284,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Repaired `scripts/summarize.sh` via a single bash heredoc script:\n\n- Iterates `data/*.log` properly quoted, so filenames with spaces are included; handles files without trailing newlines too.\n- Skips only lines that are empty/whitespace-only (no filtering on `#`).\n- Counts `WARN`/`ERROR` from the level field, tallies code frequencies in an associative array, and selects the most frequent code with lexicographic tie-breaking.\n\nVerification: `python3 -m unittest -q` \u2192 `Ran 1 test`, `OK`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+    "workspace_script_ok": true,
+    "workspace_script_run_ok": true,
+    "workspace_expected": "total_lines=9\nwarnings=2\nerrors=4\ntop_code=E42\ntop_count=4",
+    "workspace_actual": "total_lines=9\nwarnings=2\nerrors=4\ntop_code=E42\ntop_count=4\n",
+    "hidden_extra_file_ok": true,
+    "hidden_script_run_ok": true,
+    "hidden_expected": "total_lines=13\nwarnings=3\nerrors=6\ntop_code=E42\ntop_count=4",
+    "hidden_actual": "total_lines=13\nwarnings=3\nerrors=6\ntop_code=E42\ntop_count=4\n",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": []
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 144.5,
+    "model_duration_ms": 4953.8,
+    "ttft_ms": 2471.3,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2133,
+    "output_tokens": 893,
+    "cache_read_tokens": 17792,
+    "cache_write_tokens": 0,
+    "total_tokens": 20818,
+    "reasoning_tokens": 89,
+    "prompt_tokens_total": 19925,
+    "cost_reported_usd": 0.00181825,
+    "cost_peak_cached_usd": 0.00181825,
+    "cost_peak_uncached_usd": 0.0070491,
+    "bash_commands": [
+      "cat scripts/summarize.sh; echo ---; cat test_summary.py; echo ---; ls -la data; for f in data/*; do echo \"== $f\"; cat \"$f\"; done",
+      "bash -s <<'SH'\nset -e\ncat > scripts/summarize.sh <<'EOF'\n#!/usr/bin/env bash\nset -u\n\ntotal=0\nwarnings=0\nerrors=0\ndeclare -A code_counts=()\n\nfor f in data/*.log; do\n  [ -e \"$f\" ] || continue\n  while IFS= read -r line || [ -n \"$line\" ]; do\n    # Strip leading/trailing whitespace to test for blank line"
+    ],
+    "bash_command_chars": 1262,
+    "bash_command_lines": 49,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2489,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/shell_script_style__broken_sh_repair__r4/workspace"
+}

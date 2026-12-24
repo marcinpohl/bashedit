@@ -1,0 +1,115 @@
+{
+  "run_id": "baseline__flaky_debug__r1",
+  "order": 98,
+  "config": "baseline",
+  "task": "flaky_debug",
+  "replicate": 1,
+  "started_at": "2026-12-24T03:00:33.231186+00:00",
+  "ended_at": "2026-12-24T03:00:41.098535+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.867,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- **Deduplication** now keeps the **last** posted occurrence per `(account, id)` instead of the first; pending entries are skipped before dedup so they never affect posted entries.\n- **Sorting** now uses a custom key: numeric ids (non-empty ASCII-digit strings) sort first by integer value, ties broken by raw lexicographic order, then non-numeric ids lexicographically, after sorting by `account`.\n\nInput list/dicts are untouched. Verified with `python3 -m unittest -q` (3 tests OK) plus edge-case checks (empty input, pending/last-posted, leading-zero numeric ties, non-ASCII digit, empty id).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 145.0,
+    "model_duration_ms": 6452.8,
+    "ttft_ms": 2937.2,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2551,
+    "output_tokens": 1076,
+    "cache_read_tokens": 24960,
+    "cache_write_tokens": 0,
+    "total_tokens": 28587,
+    "reasoning_tokens": 211,
+    "prompt_tokens_total": 27511,
+    "cost_reported_usd": 0.00220626,
+    "cost_peak_cached_usd": 0.00220626,
+    "cost_peak_uncached_usd": 0.0095445,
+    "bash_commands": [
+      "python3 -m unittest -q && python3 - <<'EOF'\nimport copy\nfrom app.ledger import reconcile\nassert reconcile([]) == []\ne = [\n {\"account\":\"a\",\"id\":\"2\",\"amount_cents\":1,\"status\":\"posted\"},\n {\"account\":\"a\",\"id\":\"2\",\"amount_cents\":9,\"status\":\"pending\"},\n {\"account\":\"a\",\"id\":\"10\",\"amount_cents\":2,\"status\":\""
+    ],
+    "bash_command_chars": 1107,
+    "bash_command_lines": 25,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 100,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/baseline__flaky_debug__r1/workspace"
+}

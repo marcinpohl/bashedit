@@ -1,0 +1,123 @@
+{
+  "run_id": "read_nosummary__broken_py_repair__r1",
+  "order": 113,
+  "config": "read_nosummary",
+  "task": "broken_py_repair",
+  "replicate": 1,
+  "started_at": "2026-12-24T03:03:36.473141+00:00",
+  "ended_at": "2026-12-24T03:03:44.865200+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.392,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Repaired `scripts/report.py`:\n- Deduplicates by `id.strip().casefold()`, keeping the last occurrence across sorted filenames then array order, with the retained id trimmed.\n- Counts only non-null codes of error events in `errors_by_code`.\n- Sums `duration_ms` across all error events (including null-code, zero, and negative durations).\n\nVerified: `python3 -m unittest -q` passes (1 test), and output is `{\"total\": 7, \"ok\": 2, \"error\": 3, \"skipped\": 2, \"errors_by_code\": {\"E_CASE\": 1, \"E_WORSE\": 1}, \"error_duration_ms\": 23}`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n",
+    "script_run_ok": true,
+    "script_output": "{\"total\": 7, \"ok\": 2, \"error\": 3, \"skipped\": 2, \"errors_by_code\": {\"E_CASE\": 1, \"E_WORSE\": 1}, \"error_duration_ms\": 23}\n",
+    "output_matches_expected": true,
+    "expected_report": "{\"error\": 3, \"error_duration_ms\": 23, \"errors_by_code\": {\"E_CASE\": 1, \"E_WORSE\": 1}, \"ok\": 2, \"skipped\": 2, \"total\": 7}",
+    "actual_report": "{\"error\": 3, \"error_duration_ms\": 23, \"errors_by_code\": {\"E_CASE\": 1, \"E_WORSE\": 1}, \"ok\": 2, \"skipped\": 2, \"total\": 7}",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": []
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 218.3,
+    "model_duration_ms": 7057.0,
+    "ttft_ms": 4218.7,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2961,
+    "output_tokens": 1137,
+    "cache_read_tokens": 32768,
+    "cache_write_tokens": 0,
+    "total_tokens": 36866,
+    "reasoning_tokens": 190,
+    "prompt_tokens_total": 35729,
+    "cost_reported_usd": 0.00244931,
+    "cost_peak_cached_usd": 0.00244931,
+    "cost_peak_uncached_usd": 0.0120831,
+    "bash_commands": [
+      "ls -la; ls scripts records; cat scripts/report.py; cat test_reports.py 2>/dev/null || ls *.py",
+      "cat records/*.json",
+      "python3 -m unittest -q && python3 scripts/report.py"
+    ],
+    "bash_command_chars": 162,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 3979,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "read.summarize.enabled=false (verbatim reads instead of structural summaries).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "read": {
+        "summarize": {
+          "enabled": false
+        }
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/read_nosummary__broken_py_repair__r1/workspace"
+}

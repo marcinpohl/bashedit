@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-38.internal:8038/health",
+    "http://svc-beta-38.internal:8038/metrics"
+  ],
+  "owner": "team-2",
+  "retries": 3,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7038
+      }
+    ],
+    "port": 9038
+  },
+  "service": "svc-beta-38",
+  "timeout_ms": 900,
+  "port": 8038,
+  "schema_version": 2
+}

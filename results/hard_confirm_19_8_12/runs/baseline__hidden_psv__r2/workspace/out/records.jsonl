@@ -1,0 +1,13 @@
+{"id": "#india", "name": "  Padded Name  ", "note": "  padded note  ", "amount_cents": 1234, "tags": ["a", "b"]}
+{"id": "acme", "name": "Acme Corp", "note": "basic row", "amount_cents": 123456, "tags": ["hardware", "tools"]}
+{"id": "beta", "name": "Beta | Labs", "note": "Has \"quotes\" inside", "amount_cents": -5000, "tags": ["a", "b"]}
+{"id": "delta", "name": "Delta", "note": "", "amount_cents": 0, "tags": []}
+{"id": "dup", "name": "Second Dup", "note": "final version", "amount_cents": 250, "tags": ["two"]}
+{"id": "echo", "name": "Echo", "note": "Line with | pipe", "amount_cents": 9990, "tags": ["c"]}
+{"id": "foxtrot", "name": "Foxtrot", "note": "", "amount_cents": -5, "tags": ["x"]}
+{"id": "gamma", "name": "Gamma LLC", "note": "spaced note", "amount_cents": 120000, "tags": ["alpha", "zeta"]}
+{"id": "golf", "name": "Golf", "note": "semi;colon, comma", "amount_cents": -100000, "tags": ["p", "q"]}
+{"id": "hotel", "name": "Hotel", "note": "note, with comma", "amount_cents": 1000, "tags": ["a", "b"]}
+{"id": "juliet", "name": "  Juliet  ", "note": "", "amount_cents": 25, "tags": []}
+{"id": "kilo", "name": "Kilo", "note": "# hash note", "amount_cents": 700, "tags": ["c"]}
+{"id": "lima", "name": "Lima", "note": "first line | with pipe\nsecond line \"quoted\"\nthird line", "amount_cents": 350, "tags": ["m", "n"]}

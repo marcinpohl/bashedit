@@ -1,0 +1,127 @@
+{
+  "run_id": "read_nosummary__large_config_rewrite__r4",
+  "order": 97,
+  "config": "read_nosummary",
+  "task": "large_config_rewrite",
+  "replicate": 4,
+  "started_at": "2026-12-24T03:00:19.110123+00:00",
+  "ended_at": "2026-12-24T03:00:33.031177+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 13.921,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/migrate_configs.py` and ran it from the repository root, migrating all 40 `configs/**/*.json` files in place.\n\nChecks run after the final edit:\n- `python3 scripts/migrate_configs.py` succeeded.\n- `python3 -m unittest -q`: 2 tests passed.\n- Re-ran the script on migrated files and diffed against a snapshot: byte-identical (idempotent).\n- Verified all configs have `schema_version: 2`, boolean `enabled`, no `legacy_port`/`deprecated`, and `routing`/fallback entries retain no `schema_version`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+    "migrated_configs_ok": true,
+    "migrated_configs_detail": "all 40 configs match expected migration",
+    "script_behaves_ok": true,
+    "script_behaves_detail": "script migrated a fresh fixture and was idempotent on rerun",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 1,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 1980.8,
+    "model_duration_ms": 10606.5,
+    "ttft_ms": 6025.5,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 8534,
+    "output_tokens": 1734,
+    "cache_read_tokens": 52224,
+    "cache_write_tokens": 0,
+    "total_tokens": 62492,
+    "reasoning_tokens": 128,
+    "prompt_tokens_total": 60758,
+    "cost_reported_usd": 0.00495434,
+    "cost_peak_cached_usd": 0.00495434,
+    "cost_peak_uncached_usd": 0.0203082,
+    "bash_commands": [
+      "ls -la; find . -maxdepth 3 -type f | head -100",
+      "cat configs/alpha/service_01.json; echo ---; cat configs/beta/service_21.json; echo ---; for f in configs/*/*.json; do python3 -c \"import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], sorted(d.keys()))\" \"$f\"; done | head -50",
+      "cat configs/alpha/service_07.json; echo ===; cat configs/beta/service_23.json; echo ===; cat configs/beta/service_39.json; echo ===; python3 - <<'EOF'\nimport json, glob\nfor f in sorted(glob.glob('configs/**/*.json', recursive=True)):\n    d=json.load(open(f))\n    print(f, repr(d.get('enabled')), d.ge",
+      "python3 scripts/migrate_configs.py && python3 -m unittest -q && cp -r configs /tmp/cfgs_snapshot && python3 scripts/migrate_configs.py && diff -r /tmp/cfgs_snapshot configs && rm -rf /tmp/cfgs_snapshot && cat configs/alpha/service_01.json && python3 - <<'EOF'\nimport json, glob\nfor f in glob.glob('co"
+    ],
+    "bash_command_chars": 1830,
+    "bash_command_lines": 27,
+    "bash_compound_calls": 4,
+    "bash_loop_calls": 3,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 1,
+    "bash_inline_python_calls": 3,
+    "bash_output_chars": 17105,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "read.summarize.enabled=false (verbatim reads instead of structural summaries).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "read": {
+        "summarize": {
+          "enabled": false
+        }
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/read_nosummary__large_config_rewrite__r4/workspace"
+}

@@ -1,12 +1,28 @@
 # Results: OMP × DeepSeek Flash tool-call experiment
 
-Environment: OMP 19.8.2, `deepseek/deepseek-flash` (`--thinking auto` unless
-noted), off-peak DeepSeek pricing, 2026-12-18. Full per-run data is in each
-`results/*/runs.jsonl`; generated reports are in `results/*/analysis/report.md`.
-This file covers the 19.8.2 batches only. Under OMP 19.8.12, DeepSeek's
-official API ignores in-band `tools.format` values and refuses text-emitted
-tool calls/edits, so `format_deepseek` and `textcalls_off` were removed and the
-configurations were regenerated in `results/omp_19_8_12_all/`.
+This file covers OMP 19.8.12 and 19.8.2 runs. The `19.8.12 regeneration` section is OMP 19.8.12,
+`deepseek/deepseek-flash` (`--thinking auto`), 2026-12-24. The sections after it
+cover the 19.8.2 batches (`deepseek/deepseek-flash`, off-peak DeepSeek pricing,
+2026-12-18). Full per-run data is in each `results/*/runs.jsonl`; generated
+reports are in each `results/*/report.md` (`analysis/report.md` for legacy
+batches). Under OMP 19.8.12, DeepSeek's official API ignores in-band
+`tools.format` values and refuses text-emitted tool calls/edits, so
+`format_deepseek` and `textcalls_off` were removed and the configurations were
+regenerated in `results/omp_19_8_12_all/`.
+
+## Batch summary
+
+| Batch | OMP | Design | Runs | Success | Report cost | Wall | Main result |
+|---|---|---:|---:|---:|---:|---:|---|
+| 19.8.2 screen | 19.8.2 | 20 configs × 4 tasks × 2 reps | 160 | 152/160 (`format_deepseek` 0/8; all others 8/8) | $0.108 | 17.1 min | Baseline 4.5 calls, $0.00135 peak cost/success; `thinking_high` 3.5 calls best; in-band `format_deepseek` failed. |
+| 19.8.12 screen | 19.8.12 | 33 configs × 4 tasks × 2 reps | 264 | 264/264 | $0.392 | 29.9 min | All saturated; Pareto: `python_script_style` 2.0 calls/$0.00139, `plain_script_style` 3.0/$0.00128, `read_nosummary` 3.5/$0.00115. Baseline 4.5/$0.00123. |
+| 19.8.12 hard confirmation | 19.8.12 | 5 configs × 6 hard tasks × 4 reps | 120 | 120/120 | $0.427 | 23.5 min | `python_script_style` 3.0 calls/$0.00362; `shell_script_style` 3.0/$0.00434; baseline 4.0/$0.00346; `plain_script_style` 4.0/$0.00293; `read_nosummary` 5.0/$0.00343. |
+
+Both screens and the hard confirmation are **saturated efficiency comparisons**—all
+runs solved except the known `format_deepseek` failure on 19.8.2. Key takeaway:
+scripted editing reduces calls, but the cheapest hard-task choice is
+`plain_script_style`, while `python_script_style` minimizes calls.
+`read_nosummary` did not transfer from screen to hard tasks.
 
 ## 19.8.12 regeneration
 
@@ -14,6 +30,94 @@ Fresh run on OMP 19.8.12: 33 configs × 4 screen tasks × 2 reps = 264 runs,
 264/264 success, $0.3918 reported cost, 29.9 min wall, `inband_tool_call_ids=0`
 throughout. Report: `results/omp_19_8_12_all/report.md`; raw data:
 `results/omp_19_8_12_all/runs.jsonl`.
+
+### Screen efficiency
+
+All 33 configurations solved 8/8 on the saturated screen tasks; the batch
+measures call and cost efficiency, not effectiveness. Pareto frontier:
+
+| config | calls (ok, median) | peak cost/success | wall (median) |
+|---|---:|---:|---:|
+| `python_script_style` | 2.0 | $0.00139 | 5.3 s |
+| `plain_script_style` | 3.0 | $0.00128 | 5.6 s |
+| `read_nosummary` | 3.5 | $0.00115 | 5.0 s |
+
+`baseline`: 4.5 calls, $0.00123, 6.7 s, 12.5% edit error. Worst call
+efficiency: `thinking_max` 8.0, `interceptor_on` 7.5, `tool_calls_style` 6.5.
+Small-sample caveat: 2 reps on four saturated tasks are screening evidence only.
+
+### Tool failures
+
+61 tool-error events occurred in 57/264 runs; every one was recovered and no run
+failed the task.
+
+| Event | Count | Explanation |
+|---|---:|---|
+| `bash:exit_1` | 47 | 31 from `scripts/check.sh`, 15 from unittest invocations, 1 inline script — the expected failing-check-then-fix loop |
+| `bash` blocked by interceptor | 7 | all in `interceptor_on`; compound commands containing `cat`/`find`/`grep` are rejected wholesale |
+| `edit:parse` | 2 | `@@:repn` emitted without a preceding `@@:find` (`baseline`, `toolset_core7`) |
+| `read:error` | 2 | invalid read selectors `pipeline.py:-40-` and `pipeline.py:-90-raw` |
+| `edit:unknown_tag` | 1 | `edit_hashline_strict`: stale hash `#A1B2` vs current `#C3CD` |
+| `bash:exit_5` | 1 | tempfile script ran `cd "$(dirname "$0")"` (`/tmp`) then looked for workspace files there |
+| `bash:exit_127` | 1 | `interceptor_on`: `xxd` not installed |
+
+Aggregate edit error rate is **3/217 = 1.4%**; per-config rates such as
+baseline's 12.5% are 1/8 and noisy. `interceptor_on` error runs had median 8
+calls vs 5 clean (policy blocks force retries). The two sloppy `@@:repn` parse
+errors are a repeatable grammar trap, not random flake.
+
+### Most efficient way to edit lines
+
+- **Fewest requests:** one `bash` call that discovers, edits, and tests in a
+  script (`python3 - <<'PY'` with `pathlib`/`re`, or a shell heredoc). Prompted
+  `python_script_style` and `shell_script_style` both had 2.0 median calls,
+  8/8 success; on `rename_total` 1.5 calls vs baseline 5.0, on
+  `large_pipeline` 2.5–3.0 vs 5.5, on `shell_fix` 2.5–3.0 vs 4.5. DeepSeek also
+  chose `sed -i` for pure identifier renames on its own (2 calls total).
+- **If using the `edit` tool:** keep `edit.mode: sloppy`. Use `@@:open path`,
+  then `@@:find` literal context and `@@:rep` (one match) or `@@:repn` (all
+  whole-word matches); use `@@:before`/`@@:after` for inserts. Batch disjoint
+  hunks per file and repeat `@@:open` for multiple files (same repository only).
+  Never emit `@@:repn` without its `@@:find` block.
+- **Avoid:** `edit.mode=patch` (6.0 calls, 4 edits on `rename_total`, highest
+  cost) and `edit_hashline_strict` (5.5 calls, stale-tag error, 8.5 calls on
+  `large_pipeline`). `replace` and `apply_patch` did not beat sloppy.
+- Caveat: these rankings are from the saturated 4-task screen; confirmed on
+  the hard task suite below.
+
+### Hard-task confirmation
+
+Run on OMP 19.8.12: 5 configs × 6 hard tasks × 4 reps = 120 runs, **120/120
+success**, $0.4267 reported cost, 23.5 min wall. Results:
+`results/hard_confirm_19_8_12/`.
+
+| config | success | calls median | peak cost/success | reported cost/run | wall median | edit errors |
+|---|---:|---:|---:|---:|---:|---:|
+| `python_script_style` | 24/24 | 3.0 | $0.00362 | $0.00362 | 9.2 s | 0% |
+| `shell_script_style` | 24/24 | 3.0 | $0.00434 | $0.00434 | 10.6 s | 0% |
+| `baseline` | 24/24 | 4.0 | $0.00346 | $0.00346 | 11.1 s | 0% |
+| `plain_script_style` | 24/24 | 4.0 | $0.00293 | $0.00293 | 8.5 s | 0% |
+| `read_nosummary` | 24/24 | 5.0 | $0.00343 | $0.00343 | 9.7 s | 0% |
+
+Paired vs baseline: `python_script_style` and `shell_script_style` saved a
+median 1.0 call but cost +$0.00016 and +$0.00088 per run respectively;
+`plain_script_style` matched calls while saving $0.00053 and 2.1 s per run;
+`read_nosummary` did not confirm its screen advantage (+0.5 calls).
+
+- **Hard tasks were also saturated** (120/120), so this confirms call/cost
+  efficiency only.
+- **Scripted editing still reduces calls, but the cheapest hard-task config is
+  `plain_script_style`, not `python_script_style`.** `python_script_style` is
+  the call-minimizer (Pareto: 3.0 calls, $0.00362); `plain_script_style` is the
+  cost/wall-minimizer (4.0 calls, $0.00293, 8.5 s). `shell_script_style`'s
+  extra cost (+25% vs baseline) makes it the weakest scripted choice.
+- **The `edit` tool was rarely used on hard tasks:** baseline made only 6 edit
+  calls in 24 runs (0 errors), and the scripted styles prompted away or used
+  bash scripts. The hard suite therefore confirms the *workflow* result
+  (scripted one-call edits beat per-line `edit` round trips), not the `sloppy`
+  syntax ranking itself.
+- One `baseline` run (`baseline__hidden_psv__r2`) hit a provider `ECONNRESET`
+  and retried successfully; recorded as an aborted request, not a task failure.
 The `screen` and `focus` sections below cover the initial configuration screen;
 later sections cover scripts, lint/format, and the Stage 0/1 hard suite.
 

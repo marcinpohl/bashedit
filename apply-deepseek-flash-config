@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Apply the recommended DeepSeek Flash OMP settings without removing existing ones.
+
+Each value is written with `omp config set`, so unrelated keys are preserved.
+Model roles are not changed; launch with `./omp-deepseek-flash` or pick
+deepseek/deepseek-flash via `/model` if you want it as your default.
+
+Usage: ./apply-deepseek-flash-config [--dry-run] [--no-backup]
+
+Respects OMP_PROFILE and PI_CODING_AGENT_DIR.
+EOF
+}
+
+# Options are additive only: never reset or replace unrelated config keys.
+dry_run=0
+do_backup=1
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) dry_run=1 ;;
+    --no-backup) do_backup=0 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "unknown option: $arg" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+if ! command -v omp >/dev/null 2>&1; then
+  echo "omp not found on PATH" >&2
+  exit 1
+fi
+
+# Resolve the active profile/agent dir (honors OMP_PROFILE and PI_CODING_AGENT_DIR).
+agent_dir="$(omp config path)"
+echo "OMP agent dir: $agent_dir"
+
+# Back up the existing global config before the first write; skip when absent.
+if (( ! dry_run && do_backup )); then
+  for config in "$agent_dir/config.yml" "$agent_dir/config.yaml"; do
+    if [[ -f "$config" ]]; then
+      backup_path="${config}.bak-before-deepseek-flash-$(date +%Y%m%d-%H%M%S)"
+      cp -p "$config" "$backup_path"
+      echo "Backup: $backup_path"
+      break
+    fi
+  done
+fi
+
+# Each key goes through `omp config set`, which preserves all other settings.
+apply() {
+  local key="$1" value="$2"
+  if (( dry_run )); then
+    printf '+ omp config set %q %q\n' "$key" "$value"
+  else
+    omp config set "$key" "$value"
+  fi
+}
+
+apply defaultThinkingLevel auto
+apply tools.format auto
+apply tools.intentTracing false
+apply tools.textToolCalls true
+apply edit.mode sloppy
+apply edit.enforceSeenLines true
+apply edit.fuzzyMatch true
+apply edit.recoverInlineEdits true
+apply edit.autoRepair.enabled false
+apply read.summarize.enabled true
+apply read.defaultLimit 300
+apply readLineNumbers false
+apply bashInterceptor.enabled false
+apply shellMinimizer.enabled true
+apply providers.cacheWarming off
+apply providers.autoThinkingMaxEffort xhigh
+
+echo "Done. Unrelated settings were not modified."

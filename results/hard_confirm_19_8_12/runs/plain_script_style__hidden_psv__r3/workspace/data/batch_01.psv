@@ -1,0 +1,9 @@
+# first batch
+id | name | note | amount | tags
+
+acme | Acme Corp | basic row | 1234.56 | tools, hardware
+"beta" | "Beta | Labs" | "Has ""quotes"" inside" | -$50.00 | b, a, b
+  gamma  |  Gamma LLC  |   spaced note   | $1,200.00 | zeta, alpha, zeta
+hotel | Hotel | "note, with comma" | 10.00 | a,b
+dup | First Dup | first version | 1.00 | one
+delta | Delta |  | 0.00 | 

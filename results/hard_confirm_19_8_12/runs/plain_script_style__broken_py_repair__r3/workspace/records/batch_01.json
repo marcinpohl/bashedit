@@ -1,0 +1,34 @@
+[
+  {
+    "id": "a1",
+    "status": "ok",
+    "code": null,
+    "duration_ms": 100,
+    "tags": [
+      "x"
+    ]
+  },
+  {
+    "id": "a2",
+    "status": "error",
+    "code": "E_BAD",
+    "duration_ms": 50,
+    "tags": []
+  },
+  {
+    "id": "dup",
+    "status": "error",
+    "code": "E_FIRST",
+    "duration_ms": 999,
+    "tags": [
+      "old"
+    ]
+  },
+  {
+    "id": "a3",
+    "status": "skipped",
+    "code": "NOPE",
+    "duration_ms": 0,
+    "tags": []
+  }
+]

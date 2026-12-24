@@ -1,0 +1,114 @@
+{
+  "run_id": "shell_script_style__flaky_debug__r3",
+  "order": 1,
+  "config": "shell_script_style",
+  "task": "flaky_debug",
+  "replicate": 3,
+  "started_at": "2026-12-24T02:41:51.418368+00:00",
+  "ended_at": "2026-12-24T02:41:58.332930+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.915,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the last posted entry per `(account, id)`.\n- Pending entries are excluded before deduplication, so they cannot affect posted entries.\n- Sorting now applies the required ID rule: numeric ASCII-digit IDs first by integer value (tie-broken lexicographically), then non-numeric IDs lexicographically.\n- Input remains unmodified.\n\nVerification: `python3 -m unittest -q` passed all 3 tests, and additional edge-case checks covered numeric ordering, leading zeros, duplicate posted entries, pending duplicates, input immutability, and empty input.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 184.6,
+    "model_duration_ms": 5548.3,
+    "ttft_ms": 2159.9,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2636,
+    "output_tokens": 1147,
+    "cache_read_tokens": 18176,
+    "cache_write_tokens": 0,
+    "total_tokens": 21959,
+    "reasoning_tokens": 129,
+    "prompt_tokens_total": 20812,
+    "cost_reported_usd": 0.00227626,
+    "cost_peak_cached_usd": 0.00227626,
+    "cost_peak_uncached_usd": 0.00762,
+    "bash_commands": [
+      "ls -la && ls -la app",
+      "bash -s <<'SH'\nset -e\ncat > app/ledger.py <<'PY'\n\"\"\"Ledger reconciliation helpers.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef _id_sort_key(raw_id):\n    if raw_id and raw_id.isascii() and raw_id.isdigit():\n        return (0, int(raw_id), raw_id)\n    return (1, 0, raw_id)\n\n\ndef reconcile(entries):\n "
+    ],
+    "bash_command_chars": 2685,
+    "bash_command_lines": 72,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 541,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_confirm_19_8_12/runs/shell_script_style__flaky_debug__r3/workspace"
+}

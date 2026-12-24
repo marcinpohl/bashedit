@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-16.internal:8016/health",
+    "http://svc-alpha-16.internal:8016/metrics"
+  ],
+  "owner": "team-0",
+  "port": 8016,
+  "retries": 1,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7016
+      }
+    ],
+    "port": 9016
+  },
+  "schema_version": 2,
+  "service": "svc-alpha-16",
+  "timeout_ms": 700
+}

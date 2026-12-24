@@ -1,0 +1,5 @@
+"""Auxiliary module 06."""
+
+
+def helper_06(value):
+    return value + 6

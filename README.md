@@ -289,8 +289,9 @@ confirmation phase is where a choice should be trusted.
 ```text
 README.md                  this design and run guide
 RESULTS.md                 completed results, analysis, and final recommendations
-omp-deepseek-flash.yml     project-local recommended OMP config overlay
+omp-deepseek-flash.yml     recommended OMP config overlay
 omp-deepseek-flash         launcher: recommended config + model + thinking auto
+apply-deepseek-flash-config  additive global installer using `omp config set`
 harness/experiment.py      tasks, fixtures, verifiers, configs, phases
 harness/hard_common.py     shared fixture/hash/lint-gate helpers for hard tasks
 harness/hard_tasks.py      aggregator for the six failure-prone hard tasks
@@ -302,11 +303,27 @@ results/                   generated artifacts (safe to delete/re-run)
 ```
 
 `omp-deepseek-flash` starts an interactive session with the recommended
-project overlay:
+overlay:
 
 ```bash
 ./omp-deepseek-flash
 ```
+
+### Apply the recommended settings globally
+
+**TL;DR:** run `./apply-deepseek-flash-config`. It adds the recommended keys
+with `omp config set`, preserves every other setting, backs up `config.yml`
+first, and leaves model roles untouched.
+
+```bash
+./apply-deepseek-flash-config --dry-run   # preview the 16 omp config set calls
+./apply-deepseek-flash-config             # back up config.yml, then apply
+```
+
+Options: `--dry-run` previews without writing; `--no-backup` skips the
+timestamped `config.yml` backup. The script respects `OMP_PROFILE` and
+`PI_CODING_AGENT_DIR`. Use `./omp-deepseek-flash`, `--model`, or `/model` to
+select `deepseek/deepseek-flash` as the active model.
 
 ## Completed runs and results
 
@@ -317,7 +334,10 @@ final synthesis and deployed configuration. Raw data and generated reports are
 under `results/*/`. Results regenerated on OMP 19.8.12 live in a fresh out-dir
 (`results/omp_19_8_12_all/`): 33 configs × 4 screen tasks × 2 reps = 264 runs,
 all solved, $0.392 reported cost, 29.9 min wall; analysis in
-`results/omp_19_8_12_all/report.md`. They must not be mixed with the 19.8.2 files.
+`results/omp_19_8_12_all/report.md`. A hard-task confirmation on 19.8.12
+(`results/hard_confirm_19_8_12/`: 5 configs × 6 hard tasks × 4 reps = 120 runs,
+all solved, $0.427 reported cost) followed. They must not be mixed with the
+19.8.2 files.
 
 Key run-status notes:
 

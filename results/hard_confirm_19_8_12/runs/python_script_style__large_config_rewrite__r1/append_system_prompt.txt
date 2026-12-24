@@ -1,0 +1,1 @@
+Solve this task with an actual Python script executed in one bash call: use `python3 - <<'PY' ... PY` (or an equivalent /tmp .py script) that performs discovery, file changes with pathlib/re, and verification with subprocess. Do not use edit/write tools for file changes, do not use a shell-only script for edits, and do not leave script files in the repository.

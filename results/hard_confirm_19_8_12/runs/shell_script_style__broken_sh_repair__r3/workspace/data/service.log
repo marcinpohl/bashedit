@@ -1,0 +1,5 @@
+2026-01-01T00:01:00 INFO E42 "startup complete"
+2026-01-01T00:02:00 WARN W17 "disk usage 91%"
+2026-01-01T00:03:00 ERROR E42 "request failed: timeout"
+2026-01-01T00:04:00 ERROR E09 "cannot open file"
+   

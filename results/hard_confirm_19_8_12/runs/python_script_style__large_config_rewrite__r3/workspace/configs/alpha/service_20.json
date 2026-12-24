@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-20.internal:8020/health",
+    "http://svc-alpha-20.internal:8020/metrics"
+  ],
+  "owner": "team-0",
+  "port": 8020,
+  "retries": 0,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7020
+      }
+    ],
+    "port": 9020
+  },
+  "schema_version": 2,
+  "service": "svc-alpha-20",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-alpha"
+  ],
+  "timeout_ms": 100
+}

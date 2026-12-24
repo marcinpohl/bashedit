@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-26.internal:8026/health",
+    "http://svc-beta-26.internal:8026/metrics"
+  ],
+  "owner": "team-2",
+  "port": 8026,
+  "retries": 1,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7026
+      }
+    ],
+    "port": 9026
+  },
+  "schema_version": 2,
+  "service": "svc-beta-26",
+  "timeout_ms": 700
+}
