@@ -316,12 +316,15 @@ with `omp config set`, preserves every other setting, backs up `config.yml`
 first, and leaves model roles untouched.
 
 ```bash
-./apply-deepseek-flash-config --dry-run   # preview the 16 omp config set calls
-./apply-deepseek-flash-config             # back up config.yml, then apply
+./apply-deepseek-flash-config --dry-run   # preview changes vs current settings
+./apply-deepseek-flash-config             # back up config.yml, then apply changes
 ```
 
 Options: `--dry-run` previews without writing; `--no-backup` skips the
-timestamped `config.yml` backup. The script respects `OMP_PROFILE` and
+timestamped `config.yml` backup. The script compares each desired value with
+the current effective value: unchanged settings are printed with an indent,
+changed settings are marked `+` and shown as `old -> new`, and only changed
+settings are written. The script respects `OMP_PROFILE` and
 `PI_CODING_AGENT_DIR`. Use `./omp-deepseek-flash`, `--model`, or `/model` to
 select `deepseek/deepseek-flash` as the active model.
 

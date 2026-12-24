@@ -5,6 +5,12 @@ usage() {
   cat <<'EOF'
 Apply the recommended DeepSeek Flash OMP settings without removing existing ones.
 
+Settings were re-validated on OMP 19.8.12 (384/384 runs solved); no config key
+changed, so these values are unchanged. The 19.8.12 conclusions changed the
+editing workflow, not the settings: prefer a plain or Python script for
+mechanical multi-file work, keep read summaries on, keep the default toolset,
+keep edit.mode=sloppy for targeted edits, and keep bashInterceptor off.
+
 Each value is written with `omp config set`, so unrelated keys are preserved.
 Model roles are not changed; launch with `./omp-deepseek-flash` or pick
 deepseek/deepseek-flash via `/model` if you want it as your default.
@@ -19,11 +25,11 @@ EOF
 dry_run=0
 do_backup=1
 for arg in "$@"; do
-  case "$arg" in
+  case "${arg}" in
     --dry-run) dry_run=1 ;;
     --no-backup) do_backup=0 ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "unknown option: $arg" >&2; usage >&2; exit 2 ;;
+    *) echo "unknown option: ${arg}" >&2; usage >&2; exit 2 ;;
   esac
 done
 
@@ -34,27 +40,55 @@ fi
 
 # Resolve the active profile/agent dir (honors OMP_PROFILE and PI_CODING_AGENT_DIR).
 agent_dir="$(omp config path)"
-echo "OMP agent dir: $agent_dir"
+echo "OMP agent dir: ${agent_dir}"
 
-# Back up the existing global config before the first write; skip when absent.
-if (( ! dry_run && do_backup )); then
-  for config in "$agent_dir/config.yml" "$agent_dir/config.yaml"; do
-    if [[ -f "$config" ]]; then
+# Back up the existing global config before the first write; skip when absent
+# or when every setting already matches.
+backup_done=0
+backup_config() {
+  (( backup_done || ! do_backup )) && return 0
+  backup_done=1
+  for config in "${agent_dir}/config.yml" "${agent_dir}/config.yaml"; do
+    if [[ -f "${config}" ]]; then
       backup_path="${config}.bak-before-deepseek-flash-$(date +%Y%m%d-%H%M%S)"
-      cp -p "$config" "$backup_path"
-      echo "Backup: $backup_path"
+      cp -p "${config}" "${backup_path}"
+      echo "Backup: ${backup_path}"
       break
     fi
   done
-fi
+}
 
 # Each key goes through `omp config set`, which preserves all other settings.
+# Re-validated on OMP 19.8.12: both the 264-run screen and 120-run hard
+# confirmation solved 100%, and no setting beat baseline on cost and calls
+# across both batches. These keys therefore remain unchanged; see RESULTS.md
+# for the workflow recommendations that did change (script-style choice,
+# read summaries, default toolset).
+changed=0
+unchanged=0
 apply() {
-  local key="$1" value="$2"
-  if (( dry_run )); then
-    printf '+ omp config set %q %q\n' "$key" "$value"
+  local key="$1" value="$2" current
+  if current="$(omp config get "${key}" 2>/dev/null)"; then
+    current="${current%$'\n'}"
   else
-    omp config set "$key" "$value"
+    current="(unset)"
+  fi
+  if [[ "${current}" == "${value}" ]]; then
+    unchanged=$((unchanged + 1))
+    printf '  %s = %s (unchanged)\n' "${key}" "${value}"
+    return 0
+  fi
+  changed=$((changed + 1))
+  if (( dry_run )); then
+    printf '+ %s: %s -> %s\n' "${key}" "${current}" "${value}"
+    return 0
+  fi
+  printf '+ %s: %s -> %s\n' "${key}" "${current}" "${value}"
+  backup_config
+  local out
+  if ! out="$(omp config set "${key}" "${value}" 2>&1)"; then
+    printf '%s\n' "${out}" >&2
+    return 1
   fi
 }
 
@@ -75,4 +109,5 @@ apply shellMinimizer.enabled true
 apply providers.cacheWarming off
 apply providers.autoThinkingMaxEffort xhigh
 
-echo "Done. Unrelated settings were not modified."
+printf 'Done. %d changed, %d unchanged. Unrelated settings were not modified.\n' "${changed}" "${unchanged}"
+echo "Workflow (OMP 19.8.12): python_script_style minimizes calls; plain_script_style minimizes cost/wall on hard tasks; keep read summaries on; leave the default toolset; avoid shell_script_style unless the work is shell-native."
