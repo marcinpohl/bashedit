@@ -313,7 +313,9 @@ overlay:
 
 **TL;DR:** run `./apply-deepseek-flash-config`. It adds the recommended keys
 with `omp config set`, preserves every other setting, backs up `config.yml`
-first, and leaves model roles untouched.
+first, and leaves model roles untouched. Re-validated on OMP 19.8.12 (384/384
+runs solved): **no config key changed**; the updated recommendations are
+workflow-level (see below).
 
 ```bash
 ./apply-deepseek-flash-config --dry-run   # preview changes vs current settings
@@ -328,19 +330,44 @@ settings are written. The script respects `OMP_PROFILE` and
 `PI_CODING_AGENT_DIR`. Use `./omp-deepseek-flash`, `--model`, or `/model` to
 select `deepseek/deepseek-flash` as the active model.
 
+### Recommended workflow (OMP 19.8.12)
+
+The 19.8.12 screen (264 runs) and hard confirmation (120 runs) both solved
+100%, so these recommendations are efficiency-only, not success-rate claims.
+
+- **Mechanical multi-file work: use one scripted call.** `python_script_style`
+  minimizes calls (3.0 vs baseline 4.0 on hard tasks) but costs +$0.00016/run;
+  `plain_script_style` minimizes cost and wall on hard tasks ($0.00293 vs
+  baseline $0.00346, 8.5 s vs 11.1 s). Avoid `shell_script_style` unless the
+  work is shell-native (+$0.00088/run, +25% vs baseline).
+- **Small targeted edits: keep `edit.mode: sloppy`.** Use `@@:open` →
+  `@@:find` + `@@:rep` / `@@:repn`; avoid `edit.mode=patch` and strict
+  hashline. Never emit `@@:repn` without `@@:find`.
+- **Settings that stay as configured:** summaries on (`read_nosummary`'s screen
+  win did not transfer to hard tasks), default toolset (`toolset_core4` no
+  longer shows a 19.8.12 cost/context win), native tool calls,
+  `defaultThinkingLevel: auto`, intent tracing off, shell minimizer on.
+- **Keep `bashInterceptor` off:** policy blocks reject compound
+  `cat`/`find`/`grep` commands wholesale and force retries.
+- **Lint/format belongs in test gates, not unconditional prompts:** prompt lint
+  instructions added calls/cost with no success gain; enforced lint/format
+  checks produce cleaner deliverable scripts.
+- **Open gap:** hard tasks still saturated, so failure-repair and
+  success-rate differences need tasks baseline actually fails.
+
 ## Completed runs and results
 
-See [`RESULTS.md`](RESULTS.md) for the 19.8.2 batches—including the original
-screen (160 runs, 20 configs × 4 tasks × 2 reps), focus confirmation (72 runs),
-script and lint experiments, and the Stage 0/1 hard suite (180 runs)—plus the
-final synthesis and deployed configuration. Raw data and generated reports are
-under `results/*/`. Results regenerated on OMP 19.8.12 live in a fresh out-dir
-(`results/omp_19_8_12_all/`): 33 configs × 4 screen tasks × 2 reps = 264 runs,
+See [`RESULTS.md`](RESULTS.md) for the current **OMP 19.8.12 conclusions and
+recommendations** plus the legacy 19.8.2 batches—including the original screen
+(160 runs, 20 configs × 4 tasks × 2 reps), focus confirmation (72 runs), script
+and lint experiments, the Stage 0/1 hard suite (180 runs), and the 19.8.2 final
+synthesis. Raw data and generated reports are under `results/*/`. Results
+regenerated on OMP 19.8.12 live in fresh out-dirs
+(`results/omp_19_8_12_all/`: 33 configs × 4 screen tasks × 2 reps = 264 runs,
 all solved, $0.392 reported cost, 29.9 min wall; analysis in
-`results/omp_19_8_12_all/report.md`. A hard-task confirmation on 19.8.12
-(`results/hard_confirm_19_8_12/`: 5 configs × 6 hard tasks × 4 reps = 120 runs,
-all solved, $0.427 reported cost) followed. They must not be mixed with the
-19.8.2 files.
+`results/omp_19_8_12_all/report.md`; and `results/hard_confirm_19_8_12/`:
+5 configs × 6 hard tasks × 4 reps = 120 runs, all solved, $0.427 reported cost).
+They must not be mixed with the 19.8.2 files.
 
 Key run-status notes:
 
@@ -432,4 +459,4 @@ Key run-status notes:
   (`results/omp_session_test/`) created `mathops.py` and `test_mathops.py`; both
   unit tests passed and the process exited 0. A live global-config check also
   confirmed `thinking_level_changed: configured=auto, resolved=low`. See
-  `RESULTS.md` for the deployed configuration and final synthesis.
+  `RESULTS.md` for the deployed configuration and legacy 19.8.2 synthesis.

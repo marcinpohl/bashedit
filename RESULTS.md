@@ -24,6 +24,51 @@ scripted editing reduces calls, but the cheapest hard-task choice is
 `plain_script_style`, while `python_script_style` minimizes calls.
 `read_nosummary` did not transfer from screen to hard tasks.
 
+## Conclusions and recommendations (OMP 19.8.12)
+
+Evidence: **384 runs** on OMP 19.8.12 — 264-config screen (33 configs × 4 tasks
+× 2 reps) plus 120-run hard confirmation (5 configs × 6 hard tasks × 4 reps).
+Everything solved (384/384); in-band tool-call IDs were 0. These batches
+therefore support **efficiency conclusions only**, not success-rate claims.
+
+### Configuration
+
+| Decision | 19.8.12 evidence | Recommendation |
+|---|---|---|
+| Native tool calls | Official DeepSeek API ignores in-band `tools.format` and refuses text-emitted tool calls/edits; `inband_tool_call_ids=0` throughout | **Keep `tools.format: auto`**; do not use owned DSML dialects on this endpoint |
+| Thinking level | Screen: `thinking_max` 8.0 calls/+$0.00070 vs baseline; `thinking_high` +$0.00027; `think_off` 5.5 calls/+$0.00030. `auto`/`thinking_low` are efficient | **Keep `defaultThinkingLevel: auto`** |
+| `bashInterceptor` | Screen: `interceptor_on` +2.0 calls, +$0.00045/run, +0.9 s, 47% bash-error rate from policy blocks | **Keep off** |
+| Edit mode | Screen: `patch` 6.0 calls/+$0.00051; `replace` 6.0/+$0.00013; `edit_hashline_strict` 5.5/+$0.00048 with 10% edit errors; baseline `sloppy` 12.5% but one recoverable parse error | **Keep `sloppy`** (`enforceSeenLines: true`, `autoRepair: false`); never emit `@@:repn` without `@@:find` |
+| Intent tracing | Screen: `intent_on` +0.5 calls, +$0.00042/run | **Keep off** |
+| Read summaries | `read_nosummary` won the screen (3.5 calls/$0.00115) but failed to transfer to hard tasks (5.0 calls, +0.5 vs baseline) | **Keep summaries on** |
+| Shell minimizer | Screen: `minimizer_off` saved 0.5 calls but cost +$0.00014/run | **Keep on** |
+| Lint/format prompts | Screen: `lint_script_style` +0.00054/run, +2.1 s; `shell_lint_script_style` +1.3 s; no success gain | **Keep lint/format in test gates**, not unconditional prompt instructions |
+| Generic prompt discipline | Screen: `prompt_discipline` +1.0 call, +$0.00027/run | **Avoid**; use targeted script instructions |
+| `toolset_core4` | Screen: -1.0 call vs baseline but +$0.00012/run and +0.3 s; no 19.8.12 cost/context win | **Leave default toolset**; optional only if tool-surface reduction is itself desired |
+| Deployed settings | No setting beat baseline across both 19.8.12 batches; all config differences were efficiency-level | **No config change to `omp-deepseek-flash.yml` or `apply-deepseek-flash-config`** |
+
+### Editing workflow
+
+1. **Mechanical multi-file work: use one scripted edit call.** On hard tasks,
+   `python_script_style` minimized rounds (3.0 calls vs baseline 4.0) but cost
+   +$0.00016/run; `plain_script_style` matched baseline calls while saving
+   $0.00053 and 2.1 s per run. `shell_script_style` matched the call count but
+   cost +$0.00088/run (+25% vs baseline), so avoid it unless the work is
+   shell-native.
+2. **Choose the script prompt by objective:** `python_script_style` for fewest
+   model round trips; `plain_script_style` for lowest cost/wall time. Do not
+   assume the screen's `read_nosummary` winner will transfer.
+3. **Small targeted edits: use `sloppy` `edit`.** Use `@@:open path`, then
+   `@@:find` + `@@:rep` (one match) or `@@:repn` (all whole-word matches);
+   batch disjoint hunks and repeat `@@:open` for multiple files. Avoid
+   `edit.mode=patch` and `edit_hashline_strict`.
+4. **Keep `bashInterceptor` off unless policy requires it.** When enabled,
+   compound `cat`/`find`/`grep` bash commands are rejected wholesale and force
+   retries.
+5. **Evidence gap:** hard tasks still saturated at 120/120, so success-rate
+   effects require tasks that actually fail baseline (partial-state failures,
+   stricter hidden tests, real-repo work) with more replicates.
+
 ## 19.8.12 regeneration
 
 Fresh run on OMP 19.8.12: 33 configs × 4 screen tasks × 2 reps = 264 runs,
@@ -118,14 +163,18 @@ median 1.0 call but cost +$0.00016 and +$0.00088 per run respectively;
   syntax ranking itself.
 - One `baseline` run (`baseline__hidden_psv__r2`) hit a provider `ECONNRESET`
   and retried successfully; recorded as an aborted request, not a task failure.
-The `screen` and `focus` sections below cover the initial configuration screen;
-later sections cover scripts, lint/format, and the Stage 0/1 hard suite.
+
+The legacy 19.8.2 sections below cover the original screen/focus, scripts,
+lint/format, and Stage 0/1 hard suite. They remain useful for workflow and
+lint evidence but predate the OMP 19.8.12 native-tool policy.
 
 ## Runs completed
 
 | Batch | Configs × tasks × reps | Runs | Reported cost | Wall time | Success |
 |---|---:|---:|---:|---:|---:|
-| Screen | 20 × 4 × 2 | 160 | $0.108 | 17.1 min | 152/160 (only `format_deepseek` failed) |
+| 19.8.12 screen | 33 × 4 × 2 | 264 | $0.392 | 29.9 min | 264/264 |
+| 19.8.12 hard confirmation | 5 × 6 × 4 | 120 | $0.427 | 23.5 min | 120/120 |
+| 19.8.2 screen | 20 × 4 × 2 | 160 | $0.108 | 17.1 min | 152/160 (only `format_deepseek` failed) |
 | Focus | 4 × 6 × 3 | 72 | $0.040 | 6.9 min | 72/72 |
 | Validation/pilot | subsets | 35 | $0.024 | 2.8 min | used for harness checks only |
 
@@ -245,11 +294,12 @@ Focus findings:
   delta, the stream was silent ~116 s until OMP's 120 s deadline aborted the
   turn. This is infrastructure noise, not an edit/setting failure; rerun cleanly.
 
-## Current recommendations (evidence-graded)
+## 19.8.2 recommendations (evidence-graded, legacy)
 
-*Initial screen/focus recommendations; later batches refine these—see
-[Final synthesis and deployed configuration](#final-synthesis-and-deployed-configuration)
-for the complete evidence.*
+*Initial screen/focus recommendations from the 19.8.2 batches; the 19.8.12
+results above supersede them for current OMP behavior. The original synthesis
+is in
+[19.8.2 final synthesis and deployed configuration](#1982-final-synthesis-and-deployed-configuration-legacy).*
 
 1. **Use native tool calls** (`tools.format: auto` or `native`). Forcing
    `deepseek` in-band: reject (0/8, malformed DSML text).
@@ -732,7 +782,7 @@ harder script/repair tasks.
   actually fail baseline (e.g. stricter hidden tests, partial-state failures,
   or real-repo work) and more replicates/paired bootstrap intervals.
 
-## Final synthesis and deployed configuration
+## 19.8.2 final synthesis and deployed configuration (legacy)
 
 Evidence base: **640 principal runs** across screen (160), focus (72),
 temperature (54), script/tool style and temp-file runs (142 combined),
