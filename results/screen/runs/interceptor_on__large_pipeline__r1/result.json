@@ -1,0 +1,105 @@
+{
+  "run_id": "interceptor_on__large_pipeline__r1",
+  "order": 44,
+  "config": "interceptor_on",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:02:53.009132+00:00",
+  "ended_at": "2026-12-18T16:03:01.912384+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.903,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in `pipeline.py`: switched cents conversion from floor division (`// 100`) to true division (`/ 100`) so fractional amounts are preserved. `python3 -m unittest -q` now passes all 3 tests.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 7,
+    "requested_tool_calls": 11,
+    "executed_tool_calls": 11,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "read": 6,
+      "grep": 1,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "read": 6,
+      "grep": 1,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 6,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 1,
+    "todo_calls": 0,
+    "parallel_batches": 3,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:error": 1
+    },
+    "bash_wall_ms": 246.5,
+    "model_duration_ms": 7160.5,
+    "ttft_ms": 5208.5,
+    "stop_reasons": {
+      "toolUse": 6,
+      "stop": 1
+    },
+    "input_tokens": 3692,
+    "output_tokens": 903,
+    "cache_read_tokens": 47744,
+    "cache_write_tokens": 0,
+    "total_tokens": 52339,
+    "reasoning_tokens": 64,
+    "prompt_tokens_total": 51436,
+    "cost_reported_usd": 0.00123883,
+    "cost_peak_cached_usd": 0.00247766,
+    "cost_peak_uncached_usd": 0.0165144,
+    "bash_commands": [
+      "ls -la; echo ---; cat pipeline.py; echo ---; cat test_pipeline.py",
+      "python3 -m unittest -q 2>&1 | head -50",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "bashInterceptor.enabled=true (route cat/grep/find/sed -i/redirection to dedicated tools).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "bashInterceptor": {
+        "enabled": true
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/interceptor_on__large_pipeline__r1/workspace"
+}

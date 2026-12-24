@@ -1,0 +1,91 @@
+{
+  "run_id": "edit_replace__large_pipeline__r1",
+  "order": 7,
+  "config": "edit_replace",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-18T15:55:19.802395+00:00",
+  "ended_at": "2026-12-18T15:55:28.104930+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.302,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in `pipeline.py`: `amount_cents` was converted with integer floor division (`// 100`), truncating cents to whole dollars. Changed to true division (`/ 100`).\n\nVerified: `python3 -m unittest -q` passes all 3 tests.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "read": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "read": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 125.4,
+    "model_duration_ms": 6798.3,
+    "ttft_ms": 5156.5,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "input_tokens": 4360,
+    "output_tokens": 661,
+    "cache_read_tokens": 42368,
+    "cache_write_tokens": 0,
+    "total_tokens": 47389,
+    "reasoning_tokens": 137,
+    "prompt_tokens_total": 46728,
+    "cost_reported_usd": 0.0011777,
+    "cost_peak_cached_usd": 0.00235541,
+    "cost_peak_uncached_usd": 0.0148116,
+    "bash_commands": [
+      "ls -la && cat pipeline.py && cat test_pipeline.py",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "edit.mode=replace (exact old_string/new_string).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "edit": {
+        "mode": "replace"
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/validation/runs/edit_replace__large_pipeline__r1/workspace"
+}

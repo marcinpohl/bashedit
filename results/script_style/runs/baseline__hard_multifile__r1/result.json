@@ -1,0 +1,105 @@
+{
+  "run_id": "baseline__hard_multifile__r1",
+  "order": 6,
+  "config": "baseline",
+  "task": "hard_multifile",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:58:10.157978+00:00",
+  "ended_at": "2026-12-18T16:58:20.576039+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.418,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` across source, callers, tests, and docs. Verified with `python3 -m unittest -q` (2 tests, OK) and confirmed no remaining `compute_total` references.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_required_files": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 173.5,
+    "model_duration_ms": 8446.3,
+    "ttft_ms": 6173.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2731,
+    "output_tokens": 1115,
+    "cache_read_tokens": 30720,
+    "cache_write_tokens": 0,
+    "total_tokens": 34566,
+    "reasoning_tokens": 114,
+    "prompt_tokens_total": 33451,
+    "cost_reported_usd": 0.00117081,
+    "cost_peak_cached_usd": 0.00234162,
+    "cost_peak_uncached_usd": 0.0113733,
+    "bash_commands": [
+      "ls -la && rg -n \"compute_total\" .",
+      "ls app docs tests && cat app/inventory.py app/pricing.py app/report.py app/service.py docs/notes.md tests/test_all.py",
+      "cat app/cli.py app/__init__.py",
+      "python3 -m unittest -q && rg -n \"compute_total\" . || true"
+    ],
+    "bash_command_chars": 237,
+    "bash_command_lines": 4,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2678
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/script_style/runs/baseline__hard_multifile__r1/workspace"
+}

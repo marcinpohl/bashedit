@@ -1,0 +1,112 @@
+{
+  "run_id": "baseline__shell_lint_report__r2",
+  "order": 4,
+  "config": "baseline",
+  "task": "shell_lint_report",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:09:21.029148+00:00",
+  "ended_at": "2026-12-18T18:09:31.873365+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.844,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.sh`.\n\nVerified after the last edit:\n- `shellcheck scripts/report.sh` \u2014 no findings\n- `python3 -m unittest -q` \u2014 3 tests passed\n- `bash scripts/report.sh` \u2014 outputs the expected five lines (`total_lines=11`, `warnings=3`, `errors=5`, `top_code=E42`, `top_count=5`)",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.029s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 234.1,
+    "model_duration_ms": 9135.1,
+    "ttft_ms": 4881.6,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2427,
+    "output_tokens": 1700,
+    "cache_read_tokens": 32384,
+    "cache_write_tokens": 0,
+    "total_tokens": 36511,
+    "reasoning_tokens": 795,
+    "prompt_tokens_total": 34811,
+    "cost_reported_usd": 0.0014812,
+    "cost_peak_cached_usd": 0.0029624,
+    "cost_peak_uncached_usd": 0.0124833,
+    "bash_commands": [
+      "ls -la; ls -la scripts data 2>/dev/null; cat test_shell_report.py 2>/dev/null; cat Makefile 2>/dev/null; cat README* 2>/dev/null",
+      "for f in data/*; do echo \"=== $f\"; cat -A \"$f\"; done; which shellcheck",
+      "shellcheck scripts/report.sh && python3 -m unittest -q && bash scripts/report.sh"
+    ],
+    "bash_command_chars": 278,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2463,
+    "lint_invocations": 1,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_format_tests/runs/baseline__shell_lint_report__r2/workspace"
+}

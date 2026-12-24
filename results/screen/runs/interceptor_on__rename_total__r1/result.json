@@ -1,0 +1,103 @@
+{
+  "run_id": "interceptor_on__rename_total__r1",
+  "order": 31,
+  "config": "interceptor_on",
+  "task": "rename_total",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:01:29.345022+00:00",
+  "ended_at": "2026-12-18T16:01:36.839321+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.494,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` in `inventory.py`, `report.py`, `service.py`, and `test_inventory.py`.\n\nVerified with `python3 -m unittest -q`: 2 tests ran, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_original_files": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 8,
+    "executed_tool_calls": 8,
+    "tool_calls_by_name": {
+      "grep": 1,
+      "glob": 1,
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "glob": 1,
+      "grep": 1,
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 1,
+    "grep_calls": 1,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 4,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 134.2,
+    "model_duration_ms": 5963.5,
+    "ttft_ms": 4327.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 1819,
+    "output_tokens": 743,
+    "cache_read_tokens": 29312,
+    "cache_write_tokens": 0,
+    "total_tokens": 31874,
+    "reasoning_tokens": 45,
+    "prompt_tokens_total": 31131,
+    "cost_reported_usd": 0.00080659,
+    "cost_peak_cached_usd": 0.00161317,
+    "cost_peak_uncached_usd": 0.0102309,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "bashInterceptor.enabled=true (route cat/grep/find/sed -i/redirection to dedicated tools).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "bashInterceptor": {
+        "enabled": true
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/interceptor_on__rename_total__r1/workspace"
+}

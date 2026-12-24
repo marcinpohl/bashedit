@@ -1,0 +1,7 @@
+config,task,n,successes,success_rate,tool_calls_median_success,model_requests_median_success,cost_peak_cached_mean_all,wall_sec_median_success
+baseline,python_report_nolint,3,3,1.0,3.0,4.0,0.0014676133333333334,7.437
+baseline,shell_report_nolint,3,3,1.0,4.0,4.0,0.0022920666666666665,10.561
+plain_script_style,python_report_nolint,3,3,1.0,3.0,4.0,0.00186566,7.441
+plain_script_style,shell_report_nolint,3,3,1.0,3.0,4.0,0.00164948,7.757
+tool_calls_style,python_report_nolint,3,3,1.0,3.0,4.0,0.0016427166666666668,6.05
+tool_calls_style,shell_report_nolint,3,3,1.0,3.0,4.0,0.0019188766666666664,9.489

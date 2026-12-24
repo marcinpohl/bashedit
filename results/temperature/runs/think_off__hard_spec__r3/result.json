@@ -1,0 +1,94 @@
+{
+  "run_id": "think_off__hard_spec__r3",
+  "order": 30,
+  "config": "think_off",
+  "task": "hard_spec",
+  "replicate": 3,
+  "started_at": "2026-12-18T16:34:38.618287+00:00",
+  "ended_at": "2026-12-18T16:34:46.080054+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.462,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Implemented `parse_duration` in `durations.py` per its docstring: concatenated integer `h`/`m`/`s` units, case-insensitive, whitespace ignored, seconds > 59 allowed, and `ValueError` for empty input, missing units, unknown units, and repeated units. No changes to `test_durations.py`, no dependencies added.\n\nVerification: `python3 -m unittest -v test_durations.py` \u2014 4 tests passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_127": 1
+    },
+    "bash_wall_ms": 119.0,
+    "model_duration_ms": 6594.3,
+    "ttft_ms": 5172.1,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2049,
+    "output_tokens": 789,
+    "cache_read_tokens": 29952,
+    "cache_write_tokens": 0,
+    "total_tokens": 32790,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 32001,
+    "cost_reported_usd": 0.00087061,
+    "cost_peak_cached_usd": 0.00174121,
+    "cost_peak_uncached_usd": 0.0105471,
+    "bash_commands": [
+      "python -m unittest -v test_durations.py",
+      "python3 -m unittest -v test_durations.py"
+    ]
+  },
+  "config_spec": {
+    "description": "Thinking disabled (no reasoning content); provider default temperature.",
+    "thinking": "off",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/think_off__hard_spec__r3/workspace"
+}

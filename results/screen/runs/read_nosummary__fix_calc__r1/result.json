@@ -1,0 +1,98 @@
+{
+  "run_id": "read_nosummary__fix_calc__r1",
+  "order": 126,
+  "config": "read_nosummary",
+  "task": "fix_calc",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:11:52.877417+00:00",
+  "ended_at": "2026-12-18T16:11:59.307223+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.43,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `calc.py`: `average()` divided by `len(values) - 1` instead of `len(values)`, which broke multi-element and single-element averages (empty input already returned 0).\n\nVerification: `python3 -m unittest -q` \u2014 5 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 125.0,
+    "model_duration_ms": 4851.4,
+    "ttft_ms": 4038.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 1158,
+    "output_tokens": 408,
+    "cache_read_tokens": 22656,
+    "cache_write_tokens": 0,
+    "total_tokens": 24222,
+    "reasoning_tokens": 18,
+    "prompt_tokens_total": 23814,
+    "cost_reported_usd": 0.00048647,
+    "cost_peak_cached_usd": 0.00097294,
+    "cost_peak_uncached_usd": 0.0076338,
+    "bash_commands": [
+      "ls -la && cat calc.py && cat test_calc.py",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "read.summarize.enabled=false (verbatim reads instead of structural summaries).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "read": {
+        "summarize": {
+          "enabled": false
+        }
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/read_nosummary__fix_calc__r1/workspace"
+}

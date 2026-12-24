@@ -1,0 +1,119 @@
+{
+  "run_id": "shell_lint_script_style__flaky_debug__r3",
+  "order": 161,
+  "config": "shell_lint_script_style",
+  "task": "flaky_debug",
+  "replicate": 3,
+  "started_at": "2026-12-18T19:27:47.068676+00:00",
+  "ended_at": "2026-12-18T19:27:57.227815+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.159,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Only posted entries are considered; deduplication now keeps the last posted occurrence per `(account, id)`, so pending entries cannot override posted ones.\n- Sorting now uses the required rule: account ascending; numeric non-empty ASCII-digit IDs before non-numeric IDs, ordered by integer value with raw-string tie-breaking; non-numeric IDs lexicographically.\n- Input list and dicts remain unmutated.\n\nVerification: `python3 -m unittest -q` passed (3 tests), plus edge cases covering numeric ties, non-numeric IDs, pending duplicates, and empty input passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": true,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 435.2,
+    "model_duration_ms": 7866.4,
+    "ttft_ms": 3868.1,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3389,
+    "output_tokens": 1563,
+    "cache_read_tokens": 33408,
+    "cache_write_tokens": 0,
+    "total_tokens": 38360,
+    "reasoning_tokens": 226,
+    "prompt_tokens_total": 36797,
+    "cost_reported_usd": 0.00154637,
+    "cost_peak_cached_usd": 0.00309275,
+    "cost_peak_uncached_usd": 0.0129147,
+    "bash_commands": [
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__flaky_debug__r3/workspace && ls -la && cat app/ledger.py && printf '\\n---TEST---\\n' && cat app/test_ledger.py",
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__flaky_debug__r3/workspace && python3 -m unittest -q && python3 - <<'PY'\nfrom app.ledger import reconcile\nentries = [\n    {\"account\":\"a\",\"id\":\"10\",\"amount_cents\":1,\"status\":\"posted\"},\n    {\"account\":\"a\",\"id\":\"2\",\"amount_cents\"",
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__flaky_debug__r3/workspace && python3 - <<'PY'\nfrom app.ledger import reconcile\nentries = [\n    {\"account\":\"a\",\"id\":\"10\",\"amount_cents\":1,\"status\":\"posted\"},\n    {\"account\":\"a\",\"id\":\"2\",\"amount_cents\":2,\"status\":\"posted\"},\n   "
+    ],
+    "bash_command_chars": 1846,
+    "bash_command_lines": 33,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 3852,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 1
+  },
+  "config_spec": {
+    "description": "Prompt strict shellcheck -x -o all on shell script files before running.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__flaky_debug__r3/workspace"
+}

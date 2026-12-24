@@ -1,0 +1,1 @@
+Solve this task with an actual shell script executed in one bash call: use a heredoc such as `bash -s <<'SH' ... SH` (or an equivalent /tmp script) containing variables and a loop over files, performing discovery, edits, and verification inside that script. Do not use edit/write tools for file changes, do not use a Python script, and do not leave script files in the repository.

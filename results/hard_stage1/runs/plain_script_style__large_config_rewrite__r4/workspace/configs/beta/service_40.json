@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-40.internal:8040/health",
+    "http://svc-beta-40.internal:8040/metrics"
+  ],
+  "owner": "team-0",
+  "retries": 0,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7040
+      }
+    ],
+    "port": 9040
+  },
+  "service": "svc-beta-40",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-beta"
+  ],
+  "timeout_ms": 100,
+  "port": 8040,
+  "schema_version": 2
+}

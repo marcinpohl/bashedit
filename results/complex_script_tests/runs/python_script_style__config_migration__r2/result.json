@@ -1,0 +1,102 @@
+{
+  "run_id": "python_script_style__config_migration__r2",
+  "order": 8,
+  "config": "python_script_style",
+  "task": "config_migration",
+  "replicate": 2,
+  "started_at": "2026-12-18T17:22:59.371577+00:00",
+  "ended_at": "2026-12-18T17:23:05.392588+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.021,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Migrated all 24 JSON files under `configs/` to schema v2:\n- Renamed `legacy_port` to `port`\n- Added `schema_version: 2`\n- Converted `enabled` from `\"yes\"`/`\"no\"` to JSON booleans\n- Removed `deprecated`\n- Preserved all other fields\n\nVerified with `python3 -m unittest -q`: 1 test ran, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 3
+    },
+    "executed_by_name": {
+      "bash": 3
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 259.2,
+    "model_duration_ms": 4472.8,
+    "ttft_ms": 2279.3,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1816,
+    "output_tokens": 939,
+    "cache_read_tokens": 23808,
+    "cache_write_tokens": 0,
+    "total_tokens": 26563,
+    "reasoning_tokens": 102,
+    "prompt_tokens_total": 25624,
+    "cost_reported_usd": 0.00090722,
+    "cost_peak_cached_usd": 0.00181445,
+    "cost_peak_uncached_usd": 0.008814,
+    "bash_commands": [
+      "python3 - <<'PY'\nfrom pathlib import Path\nimport subprocess\nroot = Path.cwd()\nfor p in sorted(root.rglob('*')):\n    print(p.relative_to(root))\nPY",
+      "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nroot = Path.cwd()\nprint((root/'test_configs.py').read_text())\nfor p in sorted((root/'configs').glob('*.json'))[:3]:\n    print('---', p.name, '---')\n    print(p.read_text())\nPY",
+      "python3 - <<'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nroot = Path.cwd()\nfiles = sorted((root / \"configs\").rglob(\"*.json\"))\nassert files, \"no config files found\"\nfor path in files:\n    data = json.loads(path.read_text())\n    migrated = {}\n    for key, value in data.items():\n       "
+    ],
+    "bash_command_chars": 1491,
+    "bash_command_lines": 51,
+    "bash_compound_calls": 0,
+    "bash_loop_calls": 3,
+    "bash_heredoc_calls": 3,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 3,
+    "bash_output_chars": 2087
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a Python script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/complex_script_tests/runs/python_script_style__config_migration__r2/workspace"
+}

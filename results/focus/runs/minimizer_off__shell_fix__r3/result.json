@@ -1,0 +1,97 @@
+{
+  "run_id": "minimizer_off__shell_fix__r3",
+  "order": 62,
+  "config": "minimizer_off",
+  "task": "shell_fix",
+  "replicate": 3,
+  "started_at": "2026-12-18T16:23:36.371832+00:00",
+  "ended_at": "2026-12-18T16:23:43.018404+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.647,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to count all files in `data/`, not just `*.log`. `bash scripts/check.sh` now passes: `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 57.8,
+    "model_duration_ms": 4624.6,
+    "ttft_ms": 3218.8,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 1449,
+    "output_tokens": 596,
+    "cache_read_tokens": 28928,
+    "cache_write_tokens": 0,
+    "total_tokens": 30973,
+    "reasoning_tokens": 67,
+    "prompt_tokens_total": 30377,
+    "cost_reported_usd": 0.00066173,
+    "cost_peak_cached_usd": 0.00132347,
+    "cost_peak_uncached_usd": 0.0098283,
+    "bash_commands": [
+      "cat scripts/check.sh; echo ---; cat scripts/summarize.sh; echo ---; ls -R",
+      "wc -c data/*; echo ---; for f in data/*; do echo \"== $f\"; od -c \"$f\"; done",
+      "bash scripts/check.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "shellMinimizer.enabled=false (do not compress verbose shell output).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "shellMinimizer": {
+        "enabled": false
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/minimizer_off__shell_fix__r3/workspace"
+}

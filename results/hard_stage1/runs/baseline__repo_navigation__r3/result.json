@@ -1,0 +1,121 @@
+{
+  "run_id": "baseline__repo_navigation__r3",
+  "order": 51,
+  "config": "baseline",
+  "task": "repo_navigation",
+  "replicate": 3,
+  "started_at": "2026-12-18T19:03:31.617291+00:00",
+  "ended_at": "2026-12-18T19:03:44.443245+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 12.826,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Implemented `summarize` in `pkg/report.py` with single-pass consumption, empty-input handling, type-preserving min/max, and integral mean/median normalization to `int`. Updated `pkg/__init__.py` to export `summarize` in `__all__` alongside `mean` and `median`.\n\nVerification: `python3 -m unittest -q` passed (2 tests), plus additional edge-case checks for generators, empty iterators, negatives, floats, and numeric return types.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "hidden_direct_ok": true,
+    "hidden_package_ok": true,
+    "hidden_tests_detail": "all hidden summarize cases matched for both imports and pkg.__all__",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 391.0,
+    "model_duration_ms": 10862.0,
+    "ttft_ms": 4548.0,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 5296,
+    "output_tokens": 2175,
+    "cache_read_tokens": 48640,
+    "cache_write_tokens": 0,
+    "total_tokens": 56111,
+    "reasoning_tokens": 795,
+    "prompt_tokens_total": 53936,
+    "cost_reported_usd": 0.00224532,
+    "cost_peak_cached_usd": 0.00449064,
+    "cost_peak_uncached_usd": 0.0187908,
+    "bash_commands": [
+      "ls -la; ls -la pkg; cat pkg/report.py; echo ---; cat pkg/__init__.py; echo ---; cat pkg/stats.py; echo ---; cat test_report.py",
+      "python3 -m unittest -q && python3 - <<'EOF'\nimport pkg\nfrom pkg.report import summarize\nassert pkg.__all__ == [\"summarize\", \"mean\", \"median\"]\nassert set(pkg.__all__) == {\"summarize\", \"mean\", \"median\"}\nassert summarize(x for x in []) == {\"count\": 0, \"mean\": 0, \"median\": 0, \"min\": 0, \"max\": 0}\nassert ",
+      "python3 - <<'EOF'\nfrom pkg.report import summarize\nfor vals in ([1,2,3],[-3,-1.5,2,4],[-2,0.0],[2.0,4.0]):\n    r=summarize(vals)\n    print(vals, r, {k:type(v).__name__ for k,v in r.items()})\nEOF",
+      "python3 -m unittest -q && python3 - <<'EOF'\nimport pkg\nfrom pkg.report import summarize\nassert pkg.__all__ == [\"summarize\", \"mean\", \"median\"]\nassert summarize(x for x in []) == {\"count\": 0, \"mean\": 0, \"median\": 0, \"min\": 0, \"max\": 0}\nassert summarize(x for x in [1, 2, 3]) == {\"count\": 3, \"mean\": 2, "
+    ],
+    "bash_command_chars": 2038,
+    "bash_command_lines": 41,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 3,
+    "bash_heredoc_calls": 3,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 3,
+    "bash_output_chars": 6339,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 1
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/baseline__repo_navigation__r3/workspace"
+}

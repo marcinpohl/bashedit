@@ -1,0 +1,117 @@
+{
+  "run_id": "edit_replace__rename_total__r2",
+  "order": 149,
+  "config": "edit_replace",
+  "task": "rename_total",
+  "replicate": 2,
+  "started_at": "2026-12-24T02:10:42.991300+00:00",
+  "ended_at": "2026-12-24T02:10:49.208568+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.217,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` in `inventory.py`, `report.py`, `service.py`, and `test_inventory.py`. No remaining occurrences.\n\nVerified with `python3 -m unittest -q`: 2 tests passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_required_files": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 8,
+    "executed_tool_calls": 8,
+    "tool_calls_by_name": {
+      "glob": 1,
+      "grep": 1,
+      "read": 4,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "glob": 1,
+      "grep": 1,
+      "read": 4,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 1,
+    "grep_calls": 1,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 4,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 147.1,
+    "model_duration_ms": 4935.5,
+    "ttft_ms": 3527.1,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1557,
+    "output_tokens": 679,
+    "cache_read_tokens": 28544,
+    "cache_write_tokens": 0,
+    "total_tokens": 30780,
+    "reasoning_tokens": 43,
+    "prompt_tokens_total": 30101,
+    "cost_reported_usd": 0.00145316,
+    "cost_peak_cached_usd": 0.00145316,
+    "cost_peak_uncached_usd": 0.0098451,
+    "bash_commands": [
+      "sed -E -i 's/\\bcompute_total\\b/calculate_total/g' inventory.py report.py service.py test_inventory.py && grep -rn compute_total . || true",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 159,
+    "bash_command_lines": 2,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 121,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "edit.mode=replace (exact old_string/new_string).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "edit": {
+        "mode": "replace"
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/edit_replace__rename_total__r2/workspace"
+}

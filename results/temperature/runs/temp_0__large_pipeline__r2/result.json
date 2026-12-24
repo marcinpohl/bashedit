@@ -1,0 +1,97 @@
+{
+  "run_id": "temp_0__large_pipeline__r2",
+  "order": 34,
+  "config": "temp_0",
+  "task": "large_pipeline",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:35:11.604720+00:00",
+  "ended_at": "2026-12-18T16:35:21.109802+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.505,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in pipeline.py: it used integer floor division (`// 100`), truncating amounts to whole units. Changed to true division (`/ 100`) so `amount_cents` converts to the expected decimal amount.\n\nVerification: `python3 -m unittest -q` \u2014 3 tests ran, all passed (OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "read": 5,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 5,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 5,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 119.6,
+    "model_duration_ms": 8120.0,
+    "ttft_ms": 6386.4,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3117,
+    "output_tokens": 644,
+    "cache_read_tokens": 40832,
+    "cache_write_tokens": 0,
+    "total_tokens": 44593,
+    "reasoning_tokens": 175,
+    "prompt_tokens_total": 43949,
+    "cost_reported_usd": 0.00097645,
+    "cost_peak_cached_usd": 0.00195289,
+    "cost_peak_uncached_usd": 0.0139575,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "Sampling temperature=0 with the default auto thinking mode.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "temperature": 0
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/temp_0__large_pipeline__r2/workspace"
+}

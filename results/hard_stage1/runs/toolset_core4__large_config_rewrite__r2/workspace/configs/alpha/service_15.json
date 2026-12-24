@@ -1,0 +1,28 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-alpha-15.internal:8015/health",
+    "http://svc-alpha-15.internal:8015/metrics"
+  ],
+  "owner": "team-3",
+  "retries": 0,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7015
+      }
+    ],
+    "port": 9015
+  },
+  "service": "svc-alpha-15",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-alpha"
+  ],
+  "timeout_ms": 600,
+  "schema_version": 2,
+  "port": 8015
+}

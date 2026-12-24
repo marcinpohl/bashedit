@@ -1,0 +1,12 @@
+{
+  "service": "svc_14",
+  "port": 8014,
+  "enabled": false,
+  "retries": 4,
+  "endpoints": [
+    "http://svc_14-a",
+    "http://svc_14-b"
+  ],
+  "schema_version": 2
+}
+

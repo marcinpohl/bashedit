@@ -1,0 +1,11 @@
+{
+  "service": "svc_08",
+  "enabled": false,
+  "retries": 4,
+  "endpoints": [
+    "http://svc_08-a",
+    "http://svc_08-b"
+  ],
+  "port": 8008,
+  "schema_version": 2
+}

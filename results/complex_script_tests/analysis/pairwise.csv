@@ -1,0 +1,4 @@
+config,pairs,success_wins_vs_baseline,success_losses_vs_baseline,success_delta_pp,both_success_pairs,calls_delta_median_both_success,cost_delta_mean_all_usd,wall_delta_mean_all_sec
+python_script_style,6,0,0,0.0,6,-1.5,-0.0025158,-3.375666666666667
+shell_script_style,6,0,0,0.0,6,-1.0,-0.0023957033333333335,-2.8601666666666667
+tool_calls_style,6,0,0,0.0,6,24.5,0.002249776666666667,2.6933333333333334

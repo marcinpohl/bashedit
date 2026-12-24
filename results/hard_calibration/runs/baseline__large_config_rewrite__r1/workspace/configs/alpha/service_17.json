@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-17.internal:8017/health",
+    "http://svc-alpha-17.internal:8017/metrics"
+  ],
+  "owner": "team-1",
+  "retries": 2,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7017
+      }
+    ],
+    "legacy_port": 9017
+  },
+  "service": "svc-alpha-17",
+  "timeout_ms": 800,
+  "port": 8017,
+  "schema_version": 2
+}

@@ -1,0 +1,1 @@
+{"type":"change","at":1797610218153,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/screen/runs/intent_on__shell_fix__r1/workspace/scripts/summarize.sh","base":"46-didi5bkrr18x","edit":[[3,1,["for f in data/*; do"]]],"sum":"30cwl8huht22x"}

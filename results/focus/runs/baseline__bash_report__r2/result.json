@@ -1,0 +1,89 @@
+{
+  "run_id": "baseline__bash_report__r2",
+  "order": 42,
+  "config": "baseline",
+  "task": "bash_report",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:19:51.735410+00:00",
+  "ended_at": "2026-12-18T16:19:54.852719+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 3.117,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "errors=7 top_code=E42 warns=4",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "answer_ok": true,
+    "command_ran": true
+  },
+  "metrics": {
+    "model_requests": 2,
+    "requested_tool_calls": 1,
+    "executed_tool_calls": 1,
+    "tool_calls_by_name": {
+      "bash": 1
+    },
+    "executed_by_name": {
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 93.1,
+    "model_duration_ms": 1707.2,
+    "ttft_ms": 1263.8,
+    "stop_reasons": {
+      "toolUse": 1,
+      "stop": 1
+    },
+    "input_tokens": 484,
+    "output_tokens": 231,
+    "cache_read_tokens": 10752,
+    "cache_write_tokens": 0,
+    "total_tokens": 11467,
+    "reasoning_tokens": 95,
+    "prompt_tokens_total": 11236,
+    "cost_reported_usd": 0.00024346,
+    "cost_peak_cached_usd": 0.00048691,
+    "cost_peak_uncached_usd": 0.003648,
+    "bash_commands": [
+      "python3 scripts/aggregate.py"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/baseline__bash_report__r2/workspace"
+}

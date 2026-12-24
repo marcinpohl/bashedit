@@ -1,0 +1,111 @@
+{
+  "run_id": "tool_calls_style__shell_lint_report__r3",
+  "order": 16,
+  "config": "tool_calls_style",
+  "task": "shell_lint_report",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:58:25.769058+00:00",
+  "ended_at": "2026-12-18T17:58:52.172673+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 26.404,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.sh`.\n\nVerification:\n- `shellcheck scripts/report.sh` \u2014 no findings\n- `python3 -m unittest -q` \u2014 3 tests passed\n- Tie-breaking edge case with two codes at frequency 1 \u2014 returned lexicographically smallest `A2`",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.032s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 1,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "high",
+        "configured": "auto",
+        "resolved": "high"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 246.9,
+    "model_duration_ms": 21436.3,
+    "ttft_ms": 16076.9,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2708,
+    "output_tokens": 1784,
+    "cache_read_tokens": 39808,
+    "cache_write_tokens": 0,
+    "total_tokens": 44300,
+    "reasoning_tokens": 693,
+    "prompt_tokens_total": 42516,
+    "cost_reported_usd": 0.00159602,
+    "cost_peak_cached_usd": 0.00319205,
+    "cost_peak_uncached_usd": 0.0148956,
+    "bash_commands": [
+      "ls -la; find . -maxdepth 3 -type f -print",
+      "for f in data/*.log; do echo \"== $f\"; cat -A \"$f\"; done",
+      "shellcheck scripts/report.sh && python3 -m unittest -q && bash scripts/report.sh",
+      "tmp=$(mktemp -d); mkdir \"$tmp/scripts\" \"$tmp/data\"; cp scripts/report.sh \"$tmp/scripts/report.sh\"; printf 't INFO B1 m\\nt WARN A2 m\\n   \\n' > \"$tmp/data/a b.log\"; (cd \"$tmp\" && bash scripts/report.sh); rm -rf \"$tmp\""
+    ],
+    "bash_command_chars": 391,
+    "bash_command_lines": 4,
+    "bash_compound_calls": 4,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 1,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1166,
+    "lint_invocations": 1,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to use dedicated read/grep/edit tools instead of shell edits.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_script_tests/runs/tool_calls_style__shell_lint_report__r3/workspace"
+}

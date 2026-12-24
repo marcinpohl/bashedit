@@ -1,0 +1,1 @@
+{"type":"change","at":1798077908297,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/omp_19_8_12_all/runs/toolset_core7__large_pipeline__r2/workspace/pipeline.py","base":"6zm-18uqoo8hp69go","edit":[[447,1,["        clean[\"amount\"] = round(clean[\"amount_cents\"] / 100, 2)"]]],"sum":"33f29kreyshub"}

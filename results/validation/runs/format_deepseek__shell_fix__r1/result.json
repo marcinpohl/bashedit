@@ -1,0 +1,79 @@
+{
+  "run_id": "format_deepseek__shell_fix__r1",
+  "order": 9,
+  "config": "format_deepseek",
+  "task": "shell_fix",
+  "replicate": 1,
+  "started_at": "2026-12-18T15:55:31.414607+00:00",
+  "ended_at": "2026-12-18T15:55:33.567802+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 2.153,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "<\uff5c\uff5cDSML\uff5c\uff5c calls>\n<\uff5c\uff5cDSML\uff5c\uff5c invoke name=\"bash\">\n<\uff5c\uff5cDSML\uff5c\uff5c parameter name=\"command\" string=\"true\">cat scripts/check.sh; echo ---; cat scripts/summarize.sh; echo ---; ls -la; ls -la data</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n</\uff5c\uff5cDSML\uff5c\uff5c calls>",
+  "success": false,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": false,
+    "check_output": "FAIL: expected TOTAL_BYTES=22, got 'TOTAL_BYTES=17'\n"
+  },
+  "metrics": {
+    "model_requests": 1,
+    "requested_tool_calls": 0,
+    "executed_tool_calls": 0,
+    "tool_calls_by_name": {},
+    "executed_by_name": {},
+    "bash_calls": 0,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 0,
+    "inband_tool_call_ids": 0,
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 0.0,
+    "model_duration_ms": 792.6,
+    "ttft_ms": 611.1,
+    "stop_reasons": {
+      "stop": 1
+    },
+    "input_tokens": 287,
+    "output_tokens": 69,
+    "cache_read_tokens": 7296,
+    "cache_write_tokens": 0,
+    "total_tokens": 7652,
+    "reasoning_tokens": 5,
+    "prompt_tokens_total": 7583,
+    "cost_reported_usd": 0.00010634,
+    "cost_peak_cached_usd": 0.00021268,
+    "cost_peak_uncached_usd": 0.0023577,
+    "bash_commands": []
+  },
+  "config_spec": {
+    "description": "tools.format=deepseek (owned in-band V3.1/DSML dialect instead of native tool calls).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "tools": {
+        "format": "deepseek"
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/validation/runs/format_deepseek__shell_fix__r1/workspace"
+}

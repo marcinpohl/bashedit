@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-02.internal:8002/health",
+    "http://svc-alpha-02.internal:8002/metrics"
+  ],
+  "owner": "team-2",
+  "retries": 2,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7002
+      }
+    ],
+    "port": 9002
+  },
+  "service": "svc-alpha-02",
+  "timeout_ms": 300,
+  "port": 8002,
+  "schema_version": 2
+}

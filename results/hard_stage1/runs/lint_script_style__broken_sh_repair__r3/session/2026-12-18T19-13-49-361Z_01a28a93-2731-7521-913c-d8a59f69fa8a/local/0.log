@@ -1,0 +1,141 @@
+
+In scripts/summarize.sh line 14:
+  while IFS= read -r line || [[ -n "$line" ]]; do
+                                    ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+
+
+In scripts/summarize.sh line 15:
+    if [[ "$line" =~ ^[[:space:]]*$ ]]; then
+           ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    if [[ "${line}" =~ ^[[:space:]]*$ ]]; then
+
+
+In scripts/summarize.sh line 19:
+    read -r _ts level code _rest <<< "$line"
+                                      ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    read -r _ts level code _rest <<< "${line}"
+
+
+In scripts/summarize.sh line 20:
+    if [[ "$level" == "WARN" ]]; then
+           ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    if [[ "${level}" == "WARN" ]]; then
+
+
+In scripts/summarize.sh line 23:
+    if [[ "$level" == "ERROR" ]]; then
+           ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    if [[ "${level}" == "ERROR" ]]; then
+
+
+In scripts/summarize.sh line 27:
+      code_counts["$code"]=$(( ${code_counts["$code"]:-0} + 1 ))
+                   ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+                                              ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+      code_counts["${code}"]=$(( ${code_counts["${code}"]:-0} + 1 ))
+
+
+In scripts/summarize.sh line 29:
+  done < "$f"
+          ^-- SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  done < "${f}"
+
+
+In scripts/summarize.sh line 33:
+  count=${code_counts["$c"]}
+                       ^-- SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  count=${code_counts["${c}"]}
+
+
+In scripts/summarize.sh line 34:
+  if (( count > top_count )) || { (( count == top_count )) && [[ "$c" < "$top_code" ]]; }; then
+                                                                  ^-- SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+                                                                         ^-------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  if (( count > top_count )) || { (( count == top_count )) && [[ "${c}" < "${top_code}" ]]; }; then
+
+
+In scripts/summarize.sh line 35:
+    top_count=$count
+              ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    top_count=${count}
+
+
+In scripts/summarize.sh line 36:
+    top_code=$c
+             ^-- SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    top_code=${c}
+
+
+In scripts/summarize.sh line 40:
+echo "total_lines=$total"
+                  ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+echo "total_lines=${total}"
+
+
+In scripts/summarize.sh line 41:
+echo "warnings=$warnings"
+               ^-------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+echo "warnings=${warnings}"
+
+
+In scripts/summarize.sh line 42:
+echo "errors=$errors"
+             ^-----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+echo "errors=${errors}"
+
+
+In scripts/summarize.sh line 43:
+echo "top_code=$top_code"
+               ^-------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+echo "top_code=${top_code}"
+
+
+In scripts/summarize.sh line 44:
+echo "top_count=$top_count"
+                ^--------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+echo "top_count=${top_count}"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2250 -- Prefer putting braces around vari...
+total_lines=9
+warnings=2
+errors=4
+top_code=E42
+top_count=4
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

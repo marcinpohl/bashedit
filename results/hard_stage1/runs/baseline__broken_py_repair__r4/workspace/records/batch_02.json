@@ -1,0 +1,57 @@
+[
+  {
+    "id": "a4",
+    "status": "error",
+    "code": null,
+    "duration_ms": -10,
+    "tags": [
+      "neg"
+    ]
+  },
+  {
+    "id": "dup",
+    "status": "ok",
+    "code": "E_IGNORED",
+    "duration_ms": 5,
+    "tags": [
+      "new"
+    ]
+  },
+  {
+    "id": "a2",
+    "status": "error",
+    "code": "E_BAD",
+    "duration_ms": 25,
+    "tags": []
+  },
+  {
+    "id": "a5",
+    "status": "skipped",
+    "code": null,
+    "duration_ms": 7,
+    "tags": []
+  },
+  {
+    "id": "a6",
+    "status": "error",
+    "code": "E_WORSE",
+    "duration_ms": 0,
+    "tags": []
+  },
+  {
+    "id": " A2 ",
+    "status": "error",
+    "code": "E_CASE",
+    "duration_ms": 33,
+    "tags": [
+      "ws"
+    ]
+  },
+  {
+    "id": "  DuP  ",
+    "status": "ok",
+    "code": "E_IGNORED2",
+    "duration_ms": 8,
+    "tags": []
+  }
+]

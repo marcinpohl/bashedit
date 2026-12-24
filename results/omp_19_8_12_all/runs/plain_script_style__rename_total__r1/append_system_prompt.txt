@@ -1,0 +1,1 @@
+Write the required script to the requested repository path and run it with `bash <path>` or `python3 <path>` as requested, then run the test command. Do not run linters or formatters; repair only if execution or tests fail. Keep the script file in place and do not edit test files.

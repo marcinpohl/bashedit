@@ -1,0 +1,106 @@
+{
+  "run_id": "baseline__hard_multifile__r3",
+  "order": 32,
+  "config": "baseline",
+  "task": "hard_multifile",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:06:49.712627+00:00",
+  "ended_at": "2026-12-18T17:07:00.063434+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.351,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` across source, callers, tests, and docs.\n\nChecks: `python3 -m unittest -q` passed (2 tests, OK); repo-wide grep for `compute_total` found no remaining matches.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_required_files": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 10,
+    "executed_tool_calls": 10,
+    "tool_calls_by_name": {
+      "grep": 2,
+      "read": 6,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "grep": 2,
+      "read": 6,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 6,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 2,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 6,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 118.9,
+    "model_duration_ms": 8924.9,
+    "ttft_ms": 6583.8,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2436,
+    "output_tokens": 1038,
+    "cache_read_tokens": 30080,
+    "cache_write_tokens": 0,
+    "total_tokens": 33554,
+    "reasoning_tokens": 83,
+    "prompt_tokens_total": 32516,
+    "cost_reported_usd": 0.00107844,
+    "cost_peak_cached_usd": 0.00215688,
+    "cost_peak_uncached_usd": 0.0110004,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 22,
+    "bash_command_lines": 1,
+    "bash_compound_calls": 0,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 97
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/script_styles/runs/baseline__hard_multifile__r3/workspace"
+}

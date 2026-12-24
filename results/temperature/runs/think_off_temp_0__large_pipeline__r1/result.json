@@ -1,0 +1,93 @@
+{
+  "run_id": "think_off_temp_0__large_pipeline__r1",
+  "order": 22,
+  "config": "think_off_temp_0",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:33:36.268840+00:00",
+  "ended_at": "2026-12-18T16:33:44.842793+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.574,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed the bug in `pipeline.py`: `finalize_record` used integer floor division (`// 100`) when converting `amount_cents` to `amount`, truncating cents. Changed to true division (`/ 100`).\n\n`python3 -m unittest -q` now passes (3 tests, OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "read": 3,
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 3,
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 3,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 195.8,
+    "model_duration_ms": 7578.9,
+    "ttft_ms": 6427.4,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3088,
+    "output_tokens": 652,
+    "cache_read_tokens": 39168,
+    "cache_write_tokens": 0,
+    "total_tokens": 42908,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 42256,
+    "cost_reported_usd": 0.0009719,
+    "cost_peak_cached_usd": 0.00194381,
+    "cost_peak_uncached_usd": 0.0134592,
+    "bash_commands": [
+      "python3 -m unittest -q 2>&1 | tail -40",
+      "grep -n \"def finalize_record\" -A 40 pipeline.py; echo ---; sed -n '1,20p' pipeline.py",
+      "python3 -m unittest -q 2>&1 | tail -20"
+    ]
+  },
+  "config_spec": {
+    "description": "Thinking disabled with sampling temperature=0.",
+    "thinking": "off",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "temperature": 0
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/think_off_temp_0__large_pipeline__r1/workspace"
+}

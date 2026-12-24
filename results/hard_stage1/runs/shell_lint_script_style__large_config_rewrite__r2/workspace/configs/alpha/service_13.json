@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-13.internal:8013/health",
+    "http://svc-alpha-13.internal:8013/metrics"
+  ],
+  "owner": "team-1",
+  "retries": 3,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7013
+      }
+    ],
+    "port": 9013
+  },
+  "service": "svc-alpha-13",
+  "timeout_ms": 400,
+  "port": 8013,
+  "schema_version": 2
+}

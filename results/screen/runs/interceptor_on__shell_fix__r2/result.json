@@ -1,0 +1,102 @@
+{
+  "run_id": "interceptor_on__shell_fix__r2",
+  "order": 23,
+  "config": "interceptor_on",
+  "task": "shell_fix",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:00:36.941126+00:00",
+  "ended_at": "2026-12-18T16:00:43.332467+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.391,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "The script only summed `data/*.log`, excluding `data/c.txt`. Changed the glob to `data/*`; `bash scripts/check.sh` now outputs `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "read": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "read": 3,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 3,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:error": 1
+    },
+    "bash_wall_ms": 60.7,
+    "model_duration_ms": 4751.1,
+    "ttft_ms": 3965.2,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 1279,
+    "output_tokens": 359,
+    "cache_read_tokens": 28288,
+    "cache_write_tokens": 0,
+    "total_tokens": 29926,
+    "reasoning_tokens": 37,
+    "prompt_tokens_total": 29567,
+    "cost_reported_usd": 0.00049211,
+    "cost_peak_cached_usd": 0.00098423,
+    "cost_peak_uncached_usd": 0.0093009,
+    "bash_commands": [
+      "cat scripts/check.sh; echo ---; cat scripts/summarize.sh; echo ---; ls data; head -20 data/*",
+      "bash scripts/check.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "bashInterceptor.enabled=true (route cat/grep/find/sed -i/redirection to dedicated tools).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "bashInterceptor": {
+        "enabled": true
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/interceptor_on__shell_fix__r2/workspace"
+}

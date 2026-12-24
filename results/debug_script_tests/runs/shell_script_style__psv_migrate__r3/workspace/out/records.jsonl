@@ -1,0 +1,60 @@
+{"amount_cents":250000,"id":1,"name":"Alpha Updated","note":"duplicate id | latest","tags":["alpha","zulu"]}
+{"amount_cents":8500,"id":2,"name":"Service 02","note":"says \"ok\" 2","tags":["a","b"]}
+{"amount_cents":99,"id":3,"name":"Service 03","note":"ticket #3","tags":[]}
+{"amount_cents":100507,"id":4,"name":"Service 04","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":5,"name":"Service 05","note":"spaced note 5","tags":["a","b"]}
+{"amount_cents":8500,"id":6,"name":"Service 06","note":"one, two 6","tags":[]}
+{"amount_cents":120050,"id":11,"name":"Name | 11","note":"note | pipe 11","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":12,"name":"Service 12","note":"says \"ok\" 12","tags":["a","b"]}
+{"amount_cents":99,"id":13,"name":"Service 13","note":"ticket #13","tags":[]}
+{"amount_cents":100507,"id":14,"name":"Service 14","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":15,"name":"Service 15","note":"spaced note 15","tags":["a","b"]}
+{"amount_cents":8500,"id":16,"name":"Service 16","note":"one, two 16","tags":[]}
+{"amount_cents":120050,"id":21,"name":"Name | 21","note":"note | pipe 21","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":22,"name":"Service 22","note":"says \"ok\" 22","tags":["a","b"]}
+{"amount_cents":99,"id":23,"name":"Service 23","note":"ticket #23","tags":[]}
+{"amount_cents":100507,"id":24,"name":"Service 24","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":25,"name":"Service 25","note":"spaced note 25","tags":["a","b"]}
+{"amount_cents":8500,"id":26,"name":"Service 26","note":"one, two 26","tags":[]}
+{"amount_cents":120050,"id":31,"name":"Name | 31","note":"note | pipe 31","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":32,"name":"Service 32","note":"says \"ok\" 32","tags":["a","b"]}
+{"amount_cents":99,"id":33,"name":"Service 33","note":"ticket #33","tags":[]}
+{"amount_cents":100507,"id":34,"name":"Service 34","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":35,"name":"Service 35","note":"spaced note 35","tags":["a","b"]}
+{"amount_cents":8500,"id":36,"name":"Service 36","note":"one, two 36","tags":[]}
+{"amount_cents":120050,"id":41,"name":"Name | 41","note":"note | pipe 41","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":42,"name":"Service 42","note":"says \"ok\" 42","tags":["a","b"]}
+{"amount_cents":99,"id":43,"name":"Service 43","note":"ticket #43","tags":[]}
+{"amount_cents":100507,"id":44,"name":"Service 44","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":45,"name":"Service 45","note":"spaced note 45","tags":["a","b"]}
+{"amount_cents":8500,"id":46,"name":"Service 46","note":"one, two 46","tags":[]}
+{"amount_cents":120050,"id":51,"name":"Name | 51","note":"note | pipe 51","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":52,"name":"Service 52","note":"says \"ok\" 52","tags":["a","b"]}
+{"amount_cents":99,"id":53,"name":"Service 53","note":"ticket #53","tags":[]}
+{"amount_cents":100507,"id":54,"name":"Service 54","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":55,"name":"Service 55","note":"spaced note 55","tags":["a","b"]}
+{"amount_cents":8500,"id":56,"name":"Service 56","note":"one, two 56","tags":[]}
+{"amount_cents":120050,"id":61,"name":"Name | 61","note":"note | pipe 61","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":62,"name":"Service 62","note":"says \"ok\" 62","tags":["a","b"]}
+{"amount_cents":99,"id":63,"name":"Service 63","note":"ticket #63","tags":[]}
+{"amount_cents":100507,"id":64,"name":"Service 64","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":65,"name":"Service 65","note":"spaced note 65","tags":["a","b"]}
+{"amount_cents":8500,"id":66,"name":"Service 66","note":"one, two 66","tags":[]}
+{"amount_cents":120050,"id":71,"name":"Name | 71","note":"note | pipe 71","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":72,"name":"Service 72","note":"says \"ok\" 72","tags":["a","b"]}
+{"amount_cents":99,"id":73,"name":"Service 73","note":"ticket #73","tags":[]}
+{"amount_cents":100507,"id":74,"name":"Service 74","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":75,"name":"Service 75","note":"spaced note 75","tags":["a","b"]}
+{"amount_cents":8500,"id":76,"name":"Service 76","note":"one, two 76","tags":[]}
+{"amount_cents":120050,"id":81,"name":"Name | 81","note":"note | pipe 81","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":82,"name":"Service 82","note":"says \"ok\" 82","tags":["a","b"]}
+{"amount_cents":99,"id":83,"name":"Service 83","note":"ticket #83","tags":[]}
+{"amount_cents":100507,"id":84,"name":"Service 84","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":85,"name":"Service 85","note":"spaced note 85","tags":["a","b"]}
+{"amount_cents":8500,"id":86,"name":"Service 86","note":"one, two 86","tags":[]}
+{"amount_cents":120050,"id":91,"name":"Name | 91","note":"note | pipe 91","tags":["alpha","beta"]}
+{"amount_cents":8500,"id":92,"name":"Service 92","note":"says \"ok\" 92","tags":["a","b"]}
+{"amount_cents":99,"id":93,"name":"Service 93","note":"ticket #93","tags":[]}
+{"amount_cents":100507,"id":94,"name":"Service 94","note":"","tags":["alpha","beta"]}
+{"amount_cents":120050,"id":95,"name":"Service 95","note":"spaced note 95","tags":["a","b"]}
+{"amount_cents":8500,"id":96,"name":"Service 96","note":"one, two 96","tags":[]}

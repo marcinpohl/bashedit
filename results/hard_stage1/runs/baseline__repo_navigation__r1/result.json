@@ -1,0 +1,113 @@
+{
+  "run_id": "baseline__repo_navigation__r1",
+  "order": 57,
+  "config": "baseline",
+  "task": "repo_navigation",
+  "replicate": 1,
+  "started_at": "2026-12-18T19:04:36.556023+00:00",
+  "ended_at": "2026-12-18T19:04:46.186995+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.631,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Completed `summarize` in `pkg/report.py` with single-pass consumption, empty handling, min/max type preservation, and integral `int` normalization for `mean`/`median`. Updated `pkg/__init__.py` to export `summarize` alongside `mean` and `median`, with `__all__ = [\"summarize\", \"mean\", \"median\"]`.\n\nVerification:\n- `python3 -m unittest -q` \u2014 2 tests passed.\n- Additional checks passed for generators, empty iterators, negative/float values, even-length averages, integral `int` conversion, min/max type preservation, and package-level exports.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "hidden_direct_ok": true,
+    "hidden_package_ok": true,
+    "hidden_tests_detail": "all hidden summarize cases matched for both imports and pkg.__all__",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 187.5,
+    "model_duration_ms": 7277.6,
+    "ttft_ms": 2112.8,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2840,
+    "output_tokens": 1731,
+    "cache_read_tokens": 18304,
+    "cache_write_tokens": 0,
+    "total_tokens": 22875,
+    "reasoning_tokens": 536,
+    "prompt_tokens_total": 21144,
+    "cost_reported_usd": 0.00151951,
+    "cost_peak_cached_usd": 0.00303902,
+    "cost_peak_uncached_usd": 0.0084204,
+    "bash_commands": [
+      "ls -la && cat pkg/report.py pkg/__init__.py pkg/stats.py test_report.py",
+      "cat > pkg/report.py <<'EOF'\n\"\"\"Report assembly helpers.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .stats import mean, median\n\n\ndef _normalize_number(value):\n    \"\"\"Return an int when ``value`` is mathematically integral.\"\"\"\n    if isinstance(value, int):\n        return value\n    if isinstance(val"
+    ],
+    "bash_command_chars": 2744,
+    "bash_command_lines": 75,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 2936,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/baseline__repo_navigation__r1/workspace"
+}

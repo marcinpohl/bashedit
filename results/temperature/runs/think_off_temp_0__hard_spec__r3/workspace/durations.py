@@ -1,0 +1,42 @@
+"""Duration formatting helpers."""
+
+
+def parse_duration(text):
+    """Parse a duration into seconds.
+
+    Accepts concatenated integer units ``h``, ``m``, and ``s`` (for example
+    ``1h30m``, ``2m``, ``45s``, or ``1h2m3s``). Units are case-insensitive and
+    whitespace is ignored. Seconds may exceed 59. Empty input, text without a
+    unit, unknown units, and repeated units raise ValueError.
+    """
+    if not isinstance(text, str):
+        raise ValueError("duration must be a string")
+
+    compact = "".join(text.split())
+    if not compact:
+        raise ValueError("empty duration")
+
+    multipliers = {"h": 3600, "m": 60, "s": 1}
+    seen = set()
+    total = 0
+    index = 0
+    length = len(compact)
+
+    while index < length:
+        start = index
+        while index < length and compact[index].isdigit():
+            index += 1
+        if start == index:
+            raise ValueError(f"missing number at position {start}")
+        if index >= length:
+            raise ValueError("missing unit")
+        unit = compact[index].lower()
+        index += 1
+        if unit not in multipliers:
+            raise ValueError(f"unknown unit: {unit!r}")
+        if unit in seen:
+            raise ValueError(f"repeated unit: {unit!r}")
+        seen.add(unit)
+        total += int(compact[start:index - 1]) * multipliers[unit]
+
+    return total

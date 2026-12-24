@@ -1,0 +1,112 @@
+{
+  "run_id": "linenos_on__large_pipeline__r2",
+  "order": 31,
+  "config": "linenos_on",
+  "task": "large_pipeline",
+  "replicate": 2,
+  "started_at": "2026-12-24T01:56:43.712794+00:00",
+  "ended_at": "2026-12-24T01:56:51.732334+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.02,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed integer division in `finalize_record` (`amount_cents // 100` \u2192 `/ 100`). `python3 -m unittest -q` passes (3 tests OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 7,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "read": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "read": 2,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 229.5,
+    "model_duration_ms": 6655.2,
+    "ttft_ms": 5571.3,
+    "stop_reasons": {
+      "toolUse": 6,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3711,
+    "output_tokens": 398,
+    "cache_read_tokens": 47744,
+    "cache_write_tokens": 0,
+    "total_tokens": 51853,
+    "reasoning_tokens": 49,
+    "prompt_tokens_total": 51455,
+    "cost_reported_usd": 0.00187736,
+    "cost_peak_cached_usd": 0.00187736,
+    "cost_peak_uncached_usd": 0.0159141,
+    "bash_commands": [
+      "ls -la; python3 -m unittest -q 2>&1 | head -60",
+      "cat test_pipeline.py; echo ----; cat pipeline.py",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 116,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 3622,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "readLineNumbers=true (prefix source reads with line numbers).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "readLineNumbers": true
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/linenos_on__large_pipeline__r2/workspace"
+}

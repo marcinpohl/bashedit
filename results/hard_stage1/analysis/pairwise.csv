@@ -1,0 +1,7 @@
+config,pairs,success_wins_vs_baseline,success_losses_vs_baseline,success_delta_pp,both_success_pairs,calls_delta_median_both_success,cost_delta_mean_all_usd,wall_delta_mean_all_sec
+lint_script_style,24,0,0,0.0,24,1.0,0.0006948675000000001,2.518583333333333
+plain_script_style,24,0,0,0.0,24,0.0,-0.0004609920833333332,-1.3570416666666671
+shell_lint_script_style,24,0,0,0.0,24,1.0,0.0003650204166666668,1.448708333333333
+think_off,24,0,0,0.0,24,3.0,0.0022373870833333333,3.6948749999999997
+tool_calls_style,24,0,0,0.0,24,1.0,-0.0003646070833333332,-0.787
+toolset_core4,24,0,0,0.0,24,0.0,-0.0002997537499999999,-0.8216666666666669

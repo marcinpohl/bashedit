@@ -1,0 +1,101 @@
+{
+  "run_id": "shell_script_style__config_migration__r3",
+  "order": 4,
+  "config": "shell_script_style",
+  "task": "config_migration",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:22:37.343855+00:00",
+  "ended_at": "2026-12-18T17:22:42.612742+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.269,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Ran a bash heredoc that migrated all 24 `configs/*.json` files with `jq` (`legacy_port` \u2192 `port`, added `\"schema_version\": 2`, `\"enabled\"` to JSON booleans, removed `deprecated`, preserved other fields) and then ran `python3 -m unittest -q`.\n\nResult: 1 test ran, OK. `test_configs.py` was not modified.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 237.1,
+    "model_duration_ms": 3749.1,
+    "ttft_ms": 1721.0,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3369,
+    "output_tokens": 730,
+    "cache_read_tokens": 19456,
+    "cache_write_tokens": 0,
+    "total_tokens": 23555,
+    "reasoning_tokens": 213,
+    "prompt_tokens_total": 22825,
+    "cost_reported_usd": 0.00100172,
+    "cost_peak_cached_usd": 0.00200344,
+    "cost_peak_uncached_usd": 0.0077235,
+    "bash_commands": [
+      "ls -la; find configs -type f; cat test_configs.py; for f in $(find configs -type f | sort); do echo \"=== $f\"; cat \"$f\"; done",
+      "bash -s <<'SH'\nset -euo pipefail\nshopt -s nullglob\nfiles=(configs/*.json)\nfor f in \"${files[@]}\"; do\n  tmp=$(mktemp)\n  jq '\n    .port = .legacy_port\n    | .schema_version = 2\n    | .enabled = (if .enabled == \"yes\" then true\n                  elif .enabled == \"no\" then false\n                  else .e"
+    ],
+    "bash_command_chars": 538,
+    "bash_command_lines": 19,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 1,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 6436
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/complex_script_tests/runs/shell_script_style__config_migration__r3/workspace"
+}

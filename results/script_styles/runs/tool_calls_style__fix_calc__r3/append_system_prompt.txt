@@ -1,0 +1,1 @@
+Use the dedicated tools for this task: read and grep/glob for inspection, and one focused edit call per changed source file. Use bash only to run tests or the repository's existing check command. Do not edit files with sed, awk, perl, Python one-liners, heredocs, or shell redirection, and do not write temporary scripts.

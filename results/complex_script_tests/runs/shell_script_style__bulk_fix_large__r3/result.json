@@ -1,0 +1,101 @@
+{
+  "run_id": "shell_script_style__bulk_fix_large__r3",
+  "order": 17,
+  "config": "shell_script_style",
+  "task": "bulk_fix_large",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:24:20.859214+00:00",
+  "ended_at": "2026-12-18T17:24:25.426586+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 4.567,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed the division by zero (off-by-one denominator) in `average` across all 30 `mod_*.py` files, changing `(len(values) - 1)` to `len(values)`.\n\nVerified with `python3 -m unittest -q`: 1 test ran, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 193.9,
+    "model_duration_ms": 2940.2,
+    "ttft_ms": 1681.9,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2063,
+    "output_tokens": 522,
+    "cache_read_tokens": 16896,
+    "cache_write_tokens": 0,
+    "total_tokens": 19481,
+    "reasoning_tokens": 45,
+    "prompt_tokens_total": 18959,
+    "cost_reported_usd": 0.00067334,
+    "cost_peak_cached_usd": 0.00134668,
+    "cost_peak_uncached_usd": 0.0063141,
+    "bash_commands": [
+      "bash -s <<'SH'\nls\necho '---'\nsed -n '1,80p' mod_01.py\necho '---'\nsed -n '1,120p' test_bulk_fix_large.py\nSH",
+      "bash -s <<'SH'\nset -e\nfor f in mod_*.py; do\n  if grep -q 'return sum(values) / (len(values) - 1)' \"$f\"; then\n    sed -i 's|return sum(values) / (len(values) - 1)|return sum(values) / len(values)|' \"$f\"\n  else\n    echo \"UNEXPECTED: $f\" >&2\n  fi\ndone\ngrep -n 'def average' -A2 mod_*.py | head -90\npytho"
+    ],
+    "bash_command_chars": 426,
+    "bash_command_lines": 19,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 3421
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/complex_script_tests/runs/shell_script_style__bulk_fix_large__r3/workspace"
+}

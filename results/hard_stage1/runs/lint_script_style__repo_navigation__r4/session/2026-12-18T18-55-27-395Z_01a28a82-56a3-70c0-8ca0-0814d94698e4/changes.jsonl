@@ -1,0 +1,2 @@
+{"type":"change","at":1797620135275,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/hard_stage1/runs/lint_script_style__repo_navigation__r4/workspace/pkg/report.py","base":"1j6-vfj2wtouv6of","edit":[[4,2,[]]],"sum":"1flbdna7v6kck"}
+{"type":"change","at":1797620139899,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/hard_stage1/runs/lint_script_style__repo_navigation__r4/workspace/pkg/__init__.py","base":"47-35bq4ct7xpu8y","edit":[[5,1,["__all__ = [\"mean\", \"median\", \"summarize\"]"]]],"sum":"607djsz0hgxd"}

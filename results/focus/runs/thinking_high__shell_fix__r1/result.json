@@ -1,0 +1,97 @@
+{
+  "run_id": "thinking_high__shell_fix__r1",
+  "order": 13,
+  "config": "thinking_high",
+  "task": "shell_fix",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:17:04.950370+00:00",
+  "ended_at": "2026-12-18T16:17:12.842510+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.892,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to total all files under `data/` (including `c.txt`), not just `*.log`.\n\nVerified: `bash scripts/check.sh` \u2192 `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 8,
+    "executed_tool_calls": 8,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 4,
+      "glob": 1,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 4,
+      "glob": 1,
+      "edit": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 1,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 2,
+    "tool_errors_by_name": {
+      "bash": 2
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1,
+      "bash:exit_127": 1
+    },
+    "bash_wall_ms": 93.1,
+    "model_duration_ms": 7056.5,
+    "ttft_ms": 4243.2,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "input_tokens": 2129,
+    "output_tokens": 1065,
+    "cache_read_tokens": 36224,
+    "cache_write_tokens": 0,
+    "total_tokens": 39418,
+    "reasoning_tokens": 218,
+    "prompt_tokens_total": 38353,
+    "cost_reported_usd": 0.00106702,
+    "cost_peak_cached_usd": 0.00213404,
+    "cost_peak_uncached_usd": 0.0127839,
+    "bash_commands": [
+      "bash scripts/check.sh",
+      "ls -la data; for f in data/*.log; do printf '%q %s\\n' \"$f\" \"$(wc -c < \"$f\")\"; done",
+      "xxd data/c.txt; xxd data/a.log",
+      "bash scripts/check.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "Fixed thinking level high.",
+    "thinking": "high",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/thinking_high__shell_fix__r1/workspace"
+}

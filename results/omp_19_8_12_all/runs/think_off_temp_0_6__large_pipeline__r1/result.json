@@ -1,0 +1,106 @@
+{
+  "run_id": "think_off_temp_0_6__large_pipeline__r1",
+  "order": 116,
+  "config": "think_off_temp_0_6",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-24T02:06:53.093907+00:00",
+  "ended_at": "2026-12-24T02:07:00.071117+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.977,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in `pipeline.py`:\n\n- **Amount conversion** used `// 100` (floor division), truncating cents and dropping the fractional part. Changed to `/ 100` so `1234` \u2192 `12.34` and `99` \u2192 `0.99`.\n- **Note field** was dropped only when `None`; the test expects `\"note\": None` to be omitted entirely, which the existing `value is not None` filter already handles, so I also removed any remaining `\"note\"` key to keep the output shape consistent.\n\nVerified with `python3 -m unittest -q`: 3 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "read": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "read": 2,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 228.1,
+    "model_duration_ms": 6148.1,
+    "ttft_ms": 4682.1,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3222,
+    "output_tokens": 792,
+    "cache_read_tokens": 39936,
+    "cache_write_tokens": 0,
+    "total_tokens": 43950,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 43158,
+    "cost_reported_usd": 0.00215662,
+    "cost_peak_cached_usd": 0.00215662,
+    "cost_peak_uncached_usd": 0.0138978,
+    "bash_commands": [
+      "ls -la && python3 -m unittest -q 2>&1 | tail -40",
+      "grep -n \"def finalize_record\" -A 40 pipeline.py; echo ---; sed -n 1,20p pipeline.py",
+      "python3 -m unittest -q 2>&1 | tail -20"
+    ],
+    "bash_command_chars": 169,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2898,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Thinking disabled with sampling temperature=0.6.",
+    "thinking": "off",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "temperature": 0.6
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/think_off_temp_0_6__large_pipeline__r1/workspace"
+}

@@ -1,0 +1,100 @@
+{
+  "run_id": "baseline__hard_spec__r3",
+  "order": 36,
+  "config": "baseline",
+  "task": "hard_spec",
+  "replicate": 3,
+  "started_at": "2026-12-18T16:35:27.592719+00:00",
+  "ended_at": "2026-12-18T16:35:37.718740+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.126,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Implemented `parse_duration` in `durations.py` with concatenated integer `h`/`m`/`s` parsing, case-insensitive units, ignored whitespace, and `ValueError` for empty input, missing/unknown units, and repeated units. Verified with `python3 -m unittest test_durations.py` \u2014 4 tests passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_127": 1
+    },
+    "bash_wall_ms": 118.7,
+    "model_duration_ms": 8643.5,
+    "ttft_ms": 5750.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2163,
+    "output_tokens": 1185,
+    "cache_read_tokens": 30848,
+    "cache_write_tokens": 0,
+    "total_tokens": 34196,
+    "reasoning_tokens": 314,
+    "prompt_tokens_total": 33011,
+    "cost_reported_usd": 0.00112799,
+    "cost_peak_cached_usd": 0.00225599,
+    "cost_peak_uncached_usd": 0.0113253,
+    "bash_commands": [
+      "python -m unittest test_durations.py",
+      "python3 -m unittest test_durations.py"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/baseline__hard_spec__r3/workspace"
+}

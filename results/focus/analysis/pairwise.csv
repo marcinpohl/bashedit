@@ -1,0 +1,4 @@
+config,pairs,success_wins_vs_baseline,success_losses_vs_baseline,success_delta_pp,both_success_pairs,calls_delta_median_both_success,cost_delta_mean_all_usd,wall_delta_mean_all_sec
+minimizer_off,18,0,0,0.0,18,0.0,-5.1939444444444415e-05,-0.23483333333333326
+thinking_high,18,0,0,0.0,18,0.0,8.12277777777778e-05,-0.13677777777777775
+toolset_core4,18,0,0,0.0,18,0.0,-1.54711111111111e-05,0.22983333333333342

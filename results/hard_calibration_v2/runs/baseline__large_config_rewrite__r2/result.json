@@ -1,0 +1,121 @@
+{
+  "run_id": "baseline__large_config_rewrite__r2",
+  "order": 4,
+  "config": "baseline",
+  "task": "large_config_rewrite",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:36:04.377627+00:00",
+  "ended_at": "2026-12-18T18:36:17.319111+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 12.941,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/migrate_configs.py` and ran it from the repository root to migrate all 40 `configs/**/*.json` files in place.\n\nThe script:\n- Renames top-level `legacy_port` \u2192 `port` and sets `schema_version` to `2`\n- Converts `\"yes\"`/`\"no\"` `enabled` values to booleans, preserving existing booleans\n- Removes top-level `deprecated`\n- Applies the nested transform to `routing` and each `routing.fallback_endpoints` entry without adding `schema_version` there\n- Preserves all unrelated fields and lists\n\nVerified after the final edit:\n- `python3 scripts/migrate_configs.py` succeeded\n- `python3 -m unittest -q` \u2192 2 tests passed\n- Second run produced byte-identical files (idempotent) and all files parse as valid JSON with the expected transformations\n- `test_configs_visible.py` was not modified",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+    "migrated_configs_ok": true,
+    "migrated_configs_detail": "all 40 configs match expected migration",
+    "script_behaves_ok": true,
+    "script_behaves_detail": "script migrated a fresh fixture and was idempotent on rerun",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "read": 2,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "read": 2,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 2,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 354.2,
+    "model_duration_ms": 11268.3,
+    "ttft_ms": 6768.3,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 7200,
+    "output_tokens": 1854,
+    "cache_read_tokens": 49024,
+    "cache_write_tokens": 0,
+    "total_tokens": 58078,
+    "reasoning_tokens": 364,
+    "prompt_tokens_total": 56224,
+    "cost_reported_usd": 0.00233947,
+    "cost_peak_cached_usd": 0.00467894,
+    "cost_peak_uncached_usd": 0.019092,
+    "bash_commands": [
+      "ls -la; find . -maxdepth 3 -type f | head -100",
+      "for f in configs/*/*.json; do echo \"== $f\"; head -c 600 \"$f\"; echo; done | head -150",
+      "python3 - <<'EOF'\nimport json,glob\nfor f in sorted(glob.glob('configs/**/*.json',recursive=True)):\n    d=json.load(open(f))\n    ks=set(d)\n    r=d.get('routing')\n    rk=set(r) if isinstance(r,dict) else None\n    fb=[set(x) for x in r.get('fallback_endpoints',[])] if isinstance(r,dict) else []\n    pri",
+      "python3 scripts/migrate_configs.py && python3 -m unittest -q && python3 - <<'EOF'\nimport json,glob,subprocess\nbefore={f:open(f).read() for f in glob.glob('configs/**/*.json',recursive=True)}\nsubprocess.run(['python3','scripts/migrate_configs.py'],check=True)\nassert all(open(f).read()==c for f,c in b"
+    ],
+    "bash_command_chars": 1237,
+    "bash_command_lines": 27,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 3,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 12893,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_calibration_v2/runs/baseline__large_config_rewrite__r2/workspace"
+}

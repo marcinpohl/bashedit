@@ -1,0 +1,112 @@
+{
+  "run_id": "plain_script_style__flaky_debug__r3",
+  "order": 80,
+  "config": "plain_script_style",
+  "task": "flaky_debug",
+  "replicate": 3,
+  "started_at": "2026-12-18T19:09:00.930511+00:00",
+  "ended_at": "2026-12-18T19:09:08.929567+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.999,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the **last posted occurrence** per `(account, id)`.\n- Pending entries are skipped entirely, so they never affect posted entries.\n- Sorting applies the specified ID rule: ASCII-digit-only non-empty IDs sort numerically before non-numeric IDs, with integer value first and raw-string lexicographic tie-breaking; non-numeric IDs sort lexicographically.\n- Input list and dicts remain unmodified.\n\nVerification: ran `python3 -m unittest -q` \u2014 3 tests passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 138.0,
+    "model_duration_ms": 6424.5,
+    "ttft_ms": 3878.4,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2292,
+    "output_tokens": 984,
+    "cache_read_tokens": 17920,
+    "cache_write_tokens": 0,
+    "total_tokens": 21196,
+    "reasoning_tokens": 184,
+    "prompt_tokens_total": 20212,
+    "cost_reported_usd": 0.00098796,
+    "cost_peak_cached_usd": 0.00197592,
+    "cost_peak_uncached_usd": 0.0072444,
+    "bash_commands": [
+      "ls -la && cat app/ledger.py && cat app/test_ledger.py",
+      "cat > app/ledger.py <<'EOF'\n\"\"\"Ledger reconciliation helpers.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef _id_sort_key(entry_id):\n    if entry_id and all(\"0\" <= char <= \"9\" for char in entry_id):\n        return (0, int(entry_id), entry_id)\n    return (1, 0, entry_id)\n\n\ndef reconcile(entries):\n    \""
+    ],
+    "bash_command_chars": 1837,
+    "bash_command_lines": 48,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 3308,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/plain_script_style__flaky_debug__r3/workspace"
+}

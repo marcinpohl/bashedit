@@ -1,0 +1,116 @@
+{
+  "run_id": "minimizer_off__shell_fix__r2",
+  "order": 106,
+  "config": "minimizer_off",
+  "task": "shell_fix",
+  "replicate": 2,
+  "started_at": "2026-12-24T02:05:38.209640+00:00",
+  "ended_at": "2026-12-24T02:05:45.177531+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.968,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh`: the loop only matched `data/*.log`, missing `data/c.txt`. It now sums all regular files under `data/`.\n\nVerified: `bash scripts/check.sh` \u2192 `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 65.2,
+    "model_duration_ms": 5340.5,
+    "ttft_ms": 3392.2,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1930,
+    "output_tokens": 714,
+    "cache_read_tokens": 30208,
+    "cache_write_tokens": 0,
+    "total_tokens": 32852,
+    "reasoning_tokens": 144,
+    "prompt_tokens_total": 32138,
+    "cost_reported_usd": 0.00161705,
+    "cost_peak_cached_usd": 0.00161705,
+    "cost_peak_uncached_usd": 0.0104982,
+    "bash_commands": [
+      "cat scripts/check.sh; echo ---; cat scripts/summarize.sh; echo ---; ls -la; ls -la data scripts",
+      "for f in data/*; do echo \"== $f\"; wc -c \"$f\"; od -c \"$f\"; done; bash scripts/summarize.sh; bash scripts/check.sh",
+      "bash scripts/check.sh"
+    ],
+    "bash_command_chars": 228,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1397,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "shellMinimizer.enabled=false (do not compress verbose shell output).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "shellMinimizer": {
+        "enabled": false
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/minimizer_off__shell_fix__r2/workspace"
+}

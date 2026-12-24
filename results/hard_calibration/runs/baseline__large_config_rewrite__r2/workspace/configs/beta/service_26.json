@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-26.internal:8026/health",
+    "http://svc-beta-26.internal:8026/metrics"
+  ],
+  "owner": "team-2",
+  "port": 8026,
+  "retries": 1,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7026
+      }
+    ],
+    "legacy_port": 9026
+  },
+  "schema_version": 2,
+  "service": "svc-beta-26",
+  "timeout_ms": 700
+}

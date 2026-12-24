@@ -1,0 +1,104 @@
+{
+  "run_id": "baseline__psv_migrate__r3",
+  "order": 14,
+  "config": "baseline",
+  "task": "psv_migrate",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:42:55.444289+00:00",
+  "ended_at": "2026-12-18T17:43:04.002013+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 8.558,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `migrate.py`, generated `out/records.jsonl` from all `data/batch_*.psv` files, and verified `python3 -m unittest -q` passes (2 tests OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "write": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 187.6,
+    "model_duration_ms": 6056.2,
+    "ttft_ms": 3404.2,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 4576,
+    "output_tokens": 1100,
+    "cache_read_tokens": 35968,
+    "cache_write_tokens": 0,
+    "total_tokens": 41644,
+    "reasoning_tokens": 195,
+    "prompt_tokens_total": 40544,
+    "cost_reported_usd": 0.0014543,
+    "cost_peak_cached_usd": 0.00290861,
+    "cost_peak_uncached_usd": 0.0134832,
+    "bash_commands": [
+      "ls -la; ls -la data out 2>/dev/null; cat test_psv_migrate.py 2>/dev/null; find . -maxdepth 2 -type f | head -50",
+      "for f in data/batch_*.psv; do echo \"=== $f\"; cat \"$f\"; done",
+      "python3 migrate.py && python3 -m unittest -q"
+    ],
+    "bash_command_chars": 214,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 7714
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__psv_migrate__r3/workspace"
+}

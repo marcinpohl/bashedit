@@ -1,0 +1,9 @@
+config,task,n,successes,success_rate,tool_calls_median_success,model_requests_median_success,cost_peak_cached_mean_all,wall_sec_median_success
+baseline,bulk_fix_large,3,3,1.0,3.0,4.0,0.0027553966666666665,7.363
+baseline,config_migration,3,3,1.0,4.0,5.0,0.0056805733333333336,13.007
+python_script_style,bulk_fix_large,3,3,1.0,2.0,3.0,0.0011996466666666667,4.319
+python_script_style,config_migration,3,3,1.0,2.0,3.0,0.002204723333333333,6.021
+shell_script_style,bulk_fix_large,3,3,1.0,2.0,3.0,0.0017182166666666668,4.773
+shell_script_style,config_migration,3,3,1.0,3.0,4.0,0.0019263466666666668,5.587
+tool_calls_style,bulk_fix_large,3,3,1.0,33.0,5.0,0.004410516666666667,8.242
+tool_calls_style,config_migration,3,3,1.0,28.0,5.0,0.008525006666666666,13.238

@@ -1,0 +1,7 @@
+# second batch
+id | name | note | amount | tags
+
+echo | Echo | "Line with | pipe" | 99.90 | c
+dup | Second Dup | final version | 2.50 | two, two
+foxtrot | Foxtrot |   | -0.05 | x
+golf | Golf | "semi;colon, comma" | -1,000.00 | q, p, q, p

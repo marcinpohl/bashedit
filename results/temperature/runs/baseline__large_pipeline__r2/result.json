@@ -1,0 +1,96 @@
+{
+  "run_id": "baseline__large_pipeline__r2",
+  "order": 37,
+  "config": "baseline",
+  "task": "large_pipeline",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:35:37.778980+00:00",
+  "ended_at": "2026-12-18T16:35:50.108036+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 12.329,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in pipeline.py: `amount_cents` was converted with integer floor division (`// 100`), truncating cents. Changed to `round(clean[\"amount_cents\"] / 100, 2)`.\n\nVerified: `python3 -m unittest -q` passes (3 tests OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "read": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "read": 3,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 3,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 202.7,
+    "model_duration_ms": 10623.7,
+    "ttft_ms": 9683.1,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3789,
+    "output_tokens": 426,
+    "cache_read_tokens": 40704,
+    "cache_write_tokens": 0,
+    "total_tokens": 44919,
+    "reasoning_tokens": 49,
+    "prompt_tokens_total": 44493,
+    "cost_reported_usd": 0.00094606,
+    "cost_peak_cached_usd": 0.00189212,
+    "cost_peak_uncached_usd": 0.0138591,
+    "bash_commands": [
+      "ls -la; python3 -m unittest -q 2>&1 | tail -40",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/baseline__large_pipeline__r2/workspace"
+}

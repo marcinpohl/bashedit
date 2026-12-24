@@ -1,0 +1,2 @@
+{"type":"change","at":1797622206796,"agent":"Main","tool":"write","path":"/home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__hidden_psv__r3/workspace/scripts/migrate.py","base":null,"edit":"3ww-rvnfi7mtglmj","sum":"1fom0y6iyz3si"}
+{"type":"change","at":1797622212522,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__hidden_psv__r3/workspace/scripts/migrate.py","edit":[[117,1,[]],[126,1,[]],[129,3,[]],[141,2,[]]],"sum":"3ro2oqppusxiu"}

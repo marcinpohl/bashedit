@@ -1,0 +1,93 @@
+{
+  "run_id": "prompt_discipline__fix_calc__r2",
+  "order": 142,
+  "config": "prompt_discipline",
+  "task": "fix_calc",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:13:33.437598+00:00",
+  "ended_at": "2026-12-18T16:13:38.523819+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.086,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `average()` in `calc.py`: it divided by `len(values) - 1` instead of `len(values)`. Verified with `python3 -m unittest -q` \u2014 all 5 tests pass.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 113.2,
+    "model_duration_ms": 3633.4,
+    "ttft_ms": 3209.6,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 1130,
+    "output_tokens": 321,
+    "cache_read_tokens": 22528,
+    "cache_write_tokens": 0,
+    "total_tokens": 23979,
+    "reasoning_tokens": 9,
+    "prompt_tokens_total": 23658,
+    "cost_reported_usd": 0.00042968,
+    "cost_peak_cached_usd": 0.00085937,
+    "cost_peak_uncached_usd": 0.0074826,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "Append a tool-use discipline playbook to the system prompt.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/prompt_discipline__fix_calc__r2/workspace"
+}

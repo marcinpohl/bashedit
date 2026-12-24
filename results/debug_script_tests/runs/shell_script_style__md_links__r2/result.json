@@ -1,0 +1,102 @@
+{
+  "run_id": "shell_script_style__md_links__r2",
+  "order": 16,
+  "config": "shell_script_style",
+  "task": "md_links",
+  "replicate": 2,
+  "started_at": "2026-12-18T17:43:17.252681+00:00",
+  "ended_at": "2026-12-18T17:44:08.012652+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 50.76,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Rewrote links across all 12 `docs/page_*.md` files using a single bash script with a file loop, preserving code blocks, inline code, bare URLs, images, escaped links, and link titles.\n\nVerification: `python3 -m unittest -q` passed (`Ran 1 test ... OK`).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 15,
+    "executed_tool_calls": 15,
+    "tool_calls_by_name": {
+      "read": 14,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 14,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 0,
+    "read_calls": 14,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 13,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 190.8,
+    "model_duration_ms": 49076.4,
+    "ttft_ms": 3233.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 9496,
+    "output_tokens": 12842,
+    "cache_read_tokens": 35200,
+    "cache_write_tokens": 0,
+    "total_tokens": 57538,
+    "reasoning_tokens": 10371,
+    "prompt_tokens_total": 44696,
+    "cost_reported_usd": 0.0092352,
+    "cost_peak_cached_usd": 0.0184704,
+    "cost_peak_uncached_usd": 0.0288192,
+    "bash_commands": [
+      "bash -s <<'SH'\nset -euo pipefail\n\ntmpdir=\"$(mktemp -d)\"\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\nperl_script=\"$tmpdir/rewrite_links.pl\"\nout_file=\"$tmpdir/out\"\n\ncat > \"$perl_script\" <<'PERL'\nuse strict;\nuse warnings;\n\nsub parse_link_parts {\n    my ($line, $start) = @_;\n    my $len = length($line);\n    return ()"
+    ],
+    "bash_command_chars": 5451,
+    "bash_command_lines": 210,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 1,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 316
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/debug_script_tests/runs/shell_script_style__md_links__r2/workspace"
+}

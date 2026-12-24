@@ -1,0 +1,7 @@
+config,task,n,successes,success_rate,tool_calls_median_success,model_requests_median_success,cost_peak_cached_mean_all,wall_sec_median_success
+baseline,hard_multifile,3,3,1.0,9.0,5.0,0.00221684,10.418
+baseline,large_pipeline,3,3,1.0,7.0,6.0,0.00175289,10.066
+baseline,rename_total,3,3,1.0,5.0,6.0,0.0015966233333333333,9.717
+script_batch,hard_multifile,3,3,1.0,2.0,3.0,0.0011731,6.726
+script_batch,large_pipeline,3,3,1.0,6.0,5.0,0.0017200333333333333,8.757
+script_batch,rename_total,3,3,1.0,2.0,3.0,0.0009318666666666667,5.008

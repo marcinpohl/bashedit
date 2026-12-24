@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-08.internal:8008/health",
+    "http://svc-alpha-08.internal:8008/metrics"
+  ],
+  "owner": "team-0",
+  "port": 8008,
+  "retries": 3,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7008
+      }
+    ],
+    "port": 9008
+  },
+  "schema_version": 2,
+  "service": "svc-alpha-08",
+  "timeout_ms": 900
+}

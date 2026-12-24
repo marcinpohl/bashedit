@@ -1,0 +1,107 @@
+{
+  "run_id": "tool_calls_style__psv_migrate__r1",
+  "order": 12,
+  "config": "tool_calls_style",
+  "task": "psv_migrate",
+  "replicate": 1,
+  "started_at": "2026-12-18T17:42:23.987573+00:00",
+  "ended_at": "2026-12-18T17:42:41.571481+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 17.584,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `out/records.jsonl` with all 60 unique records sorted by id, applying quoted-field parsing, trimming, deduplication, cents conversion, and last-occurrence duplicate handling.\n\nVerified with `python3 -m unittest -q`: 2 tests passed, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "read": 1,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 1,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 153.2,
+    "model_duration_ms": 15792.6,
+    "ttft_ms": 7264.7,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 7042,
+    "output_tokens": 4051,
+    "cache_read_tokens": 46976,
+    "cache_write_tokens": 0,
+    "total_tokens": 58069,
+    "reasoning_tokens": 936,
+    "prompt_tokens_total": 54018,
+    "cost_reported_usd": 0.00362783,
+    "cost_peak_cached_usd": 0.00725566,
+    "cost_peak_uncached_usd": 0.0210666,
+    "bash_commands": [
+      "ls -la; find . -maxdepth 3 -type f | sort",
+      "wc -l data/*.psv; head -30 data/batch_00.psv",
+      "for f in data/batch_*.psv; do echo \"=== $f\"; cat \"$f\"; done",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 166,
+    "bash_command_lines": 4,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 5040
+  },
+  "config_spec": {
+    "description": "Prompt the model to use dedicated read/grep/edit tools instead of shell edits.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/debug_script_tests/runs/tool_calls_style__psv_migrate__r1/workspace"
+}

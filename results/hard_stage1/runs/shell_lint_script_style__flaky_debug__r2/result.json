@@ -1,0 +1,120 @@
+{
+  "run_id": "shell_lint_script_style__flaky_debug__r2",
+  "order": 66,
+  "config": "shell_lint_script_style",
+  "task": "flaky_debug",
+  "replicate": 2,
+  "started_at": "2026-12-18T19:06:13.340558+00:00",
+  "ended_at": "2026-12-18T19:06:25.910441+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 12.57,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now overwrites the stored entry per `(account, id)` so the last posted occurrence wins; pending entries are still filtered first and cannot affect posted entries.\n- Sorting now distinguishes non-empty ASCII-digit IDs (sorted first by integer value, ties broken lexicographically) from non-numeric IDs (lexicographic), after sorting by `account`.\n- Input remains unmutated and a new list is returned.\n\nVerified with `python3 -m unittest -q` (3 tests passed) and additional edge-case checks (numeric ordering, lexicographic ties, non-ASCII digits treated as non-numeric, pending duplicate ignored, empty input).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": true,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 234.5,
+    "model_duration_ms": 10640.3,
+    "ttft_ms": 7643.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2942,
+    "output_tokens": 1216,
+    "cache_read_tokens": 32640,
+    "cache_write_tokens": 0,
+    "total_tokens": 36798,
+    "reasoning_tokens": 207,
+    "prompt_tokens_total": 35582,
+    "cost_reported_usd": 0.00126882,
+    "cost_peak_cached_usd": 0.00253764,
+    "cost_peak_uncached_usd": 0.0121338,
+    "bash_commands": [
+      "python3 -m unittest -q && python3 - <<'EOF'\nfrom app.ledger import reconcile\nentries = [\n    {\"account\": \"a\", \"id\": \"10\", \"amount_cents\": 1, \"status\": \"posted\"},\n    {\"account\": \"a\", \"id\": \"2\", \"amount_cents\": 2, \"status\": \"posted\"},\n    {\"account\": \"a\", \"id\": \"02\", \"amount_cents\": 3, \"status\": \"pos",
+      "python3 - <<'EOF'\nfrom app.ledger import reconcile\nentries = [\n    {\"account\": \"a\", \"id\": \"10\", \"amount_cents\": 1, \"status\": \"posted\"},\n    {\"account\": \"a\", \"id\": \"2\", \"amount_cents\": 2, \"status\": \"posted\"},\n    {\"account\": \"a\", \"id\": \"02\", \"amount_cents\": 3, \"status\": \"posted\"},\n    {\"account\": \"a\""
+    ],
+    "bash_command_chars": 1282,
+    "bash_command_lines": 27,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 502,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 1
+  },
+  "config_spec": {
+    "description": "Prompt strict shellcheck -x -o all on shell script files before running.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/shell_lint_script_style__flaky_debug__r2/workspace"
+}

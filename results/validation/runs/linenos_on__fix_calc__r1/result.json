@@ -1,0 +1,96 @@
+{
+  "run_id": "linenos_on__fix_calc__r1",
+  "order": 10,
+  "config": "linenos_on",
+  "task": "fix_calc",
+  "replicate": 1,
+  "started_at": "2026-12-18T15:57:28.012160+00:00",
+  "ended_at": "2026-12-18T15:57:33.135627+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.123,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `average` in `calc.py` to divide by `len(values)` instead of `len(values) - 1`.\n\nCheck: `python3 -m unittest -q` \u2014 5 tests ran, all passed (OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 129.3,
+    "model_duration_ms": 3643.5,
+    "ttft_ms": 2588.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 2317,
+    "output_tokens": 325,
+    "cache_read_tokens": 21632,
+    "cache_write_tokens": 0,
+    "total_tokens": 24274,
+    "reasoning_tokens": 63,
+    "prompt_tokens_total": 23949,
+    "cost_reported_usd": 0.00060745,
+    "cost_peak_cached_usd": 0.00121489,
+    "cost_peak_uncached_usd": 0.0075747,
+    "bash_commands": [
+      "ls -la",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "readLineNumbers=true (prefix source reads with line numbers).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "readLineNumbers": true
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/validation/runs/linenos_on__fix_calc__r1/workspace"
+}

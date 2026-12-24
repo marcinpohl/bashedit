@@ -1,0 +1,1 @@
+{"type":"change","at":1797610731246,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/focus/runs/toolset_core4__add_slugify__r3/workspace/textutil.py","base":"2m-3284rzk03fa9g","edit":[[8,0,["def slugify(text):","    return re.sub(r\"[\\W_]+\", \"-\", text.lower()).strip(\"-\")",""]]],"sum":"1dmtjotbhwkbg"}

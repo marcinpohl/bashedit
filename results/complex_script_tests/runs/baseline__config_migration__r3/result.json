@@ -1,0 +1,102 @@
+{
+  "run_id": "baseline__config_migration__r3",
+  "order": 5,
+  "config": "baseline",
+  "task": "config_migration",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:22:42.696500+00:00",
+  "ended_at": "2026-12-18T17:22:48.466180+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.77,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Migrated all 24 JSON files under `configs/` to schema v2:\n- Renamed `legacy_port` \u2192 `port`\n- Added `\"schema_version\": 2`\n- Converted `enabled` from `\"yes\"`/`\"no\"` to JSON booleans\n- Removed `deprecated`\n- Preserved all other fields\n\nVerification: `python3 -m unittest -q` ran and passed (`OK`). `test_configs.py` was not modified.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 3
+    },
+    "executed_by_name": {
+      "bash": 3
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 229.9,
+    "model_duration_ms": 4186.4,
+    "ttft_ms": 2279.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3562,
+    "output_tokens": 734,
+    "cache_read_tokens": 24960,
+    "cache_write_tokens": 0,
+    "total_tokens": 29256,
+    "reasoning_tokens": 143,
+    "prompt_tokens_total": 28522,
+    "cost_reported_usd": 0.00104958,
+    "cost_peak_cached_usd": 0.00209916,
+    "cost_peak_uncached_usd": 0.0094374,
+    "bash_commands": [
+      "find configs -type f | sort && echo '---' && cat test_configs.py",
+      "for f in configs/*.json; do echo \"== $f\"; cat \"$f\"; echo; done",
+      "for f in configs/*.json; do\n  jq '. + {port: .legacy_port, schema_version: 2, enabled: (if .enabled == \"yes\" then true else false end)} | del(.legacy_port, .deprecated)' \"$f\" > \"$f.tmp\" && mv \"$f.tmp\" \"$f\"\ndone\npython3 -m unittest -q"
+    ],
+    "bash_command_chars": 359,
+    "bash_command_lines": 6,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 6222
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/complex_script_tests/runs/baseline__config_migration__r3/workspace"
+}

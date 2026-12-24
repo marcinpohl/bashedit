@@ -1,0 +1,95 @@
+{
+  "run_id": "toolset_core7__large_pipeline__r1",
+  "order": 11,
+  "config": "toolset_core7",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-18T15:59:18.355247+00:00",
+  "ended_at": "2026-12-18T15:59:24.560429+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.205,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in `pipeline.py`: `amount_cents` was being converted with integer floor division (`// 100`), truncating cents. Changed to true division (`/ 100`) so fractional amounts are preserved.\n\nVerification: `python3 -m unittest -q` \u2014 3 tests ran, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "read": 4,
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 4,
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 202.3,
+    "model_duration_ms": 4533.5,
+    "ttft_ms": 3693.2,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 3198,
+    "output_tokens": 417,
+    "cache_read_tokens": 36608,
+    "cache_write_tokens": 0,
+    "total_tokens": 40223,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 39806,
+    "cost_reported_usd": 0.00083972,
+    "cost_peak_cached_usd": 0.00167945,
+    "cost_peak_uncached_usd": 0.0124422,
+    "bash_commands": [
+      "ls -a && python3 -m unittest -q 2>&1 | tail -40",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "Default tools plus todo.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep",
+      "todo"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/toolset_core7__large_pipeline__r1/workspace"
+}

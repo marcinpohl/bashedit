@@ -1,0 +1,184 @@
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-00)`' not found in '# Page 00\n\nWelcome. See [Intro](https://new.example.com/guide/intro-00) and [API](https://new.example.com/guide/api-00 "API docs").\nBare URL https://old.example.com/docs/bare-00 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-00) stays.\nInline code `[code](https://new.example.com/guide/inline-00)` stays.\n![Logo](https://old.example.com/docs/logo-00.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-00?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-00)\n[ref]: https://new.example.com/guide/fenced-ref-00\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-00)\n~~~\n\nReference usage [Ref link][ref-00].\n\n[ref-00]: https://new.example.com/guide/ref-00 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-01)`' not found in '# Page 01\n\nWelcome. See [Intro](https://new.example.com/guide/intro-01) and [API](https://new.example.com/guide/api-01 "API docs").\nBare URL https://old.example.com/docs/bare-01 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-01) stays.\nInline code `[code](https://new.example.com/guide/inline-01)` stays.\n![Logo](https://old.example.com/docs/logo-01.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-01?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-01)\n[ref]: https://new.example.com/guide/fenced-ref-01\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-01)\n~~~\n\nReference usage [Ref link][ref-01].\n\n[ref-01]: https://new.example.com/guide/ref-01 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-02)`' not found in '# Page 02\n\nWelcome. See [Intro](https://new.example.com/guide/intro-02) and [API](https://new.example.com/guide/api-02 "API docs").\nBare URL https://old.example.com/docs/bare-02 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-02) stays.\nInline code `[code](https://new.example.com/guide/inline-02)` stays.\n![Logo](https://old.example.com/docs/logo-02.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-02?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-02)\n[ref]: https://new.example.com/guide/fenced-ref-02\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-02)\n~~~\n\nReference usage [Ref link][ref-02].\n\n[ref-02]: https://new.example.com/guide/ref-02 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-03)`' not found in '# Page 03\n\nWelcome. See [Intro](https://new.example.com/guide/intro-03) and [API](https://new.example.com/guide/api-03 "API docs").\nBare URL https://old.example.com/docs/bare-03 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-03) stays.\nInline code `[code](https://new.example.com/guide/inline-03)` stays.\n![Logo](https://old.example.com/docs/logo-03.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-03?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-03)\n[ref]: https://new.example.com/guide/fenced-ref-03\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-03)\n~~~\n\nReference usage [Ref link][ref-03].\n\n[ref-03]: https://new.example.com/guide/ref-03 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-04)`' not found in '# Page 04\n\nWelcome. See [Intro](https://new.example.com/guide/intro-04) and [API](https://new.example.com/guide/api-04 "API docs").\nBare URL https://old.example.com/docs/bare-04 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-04) stays.\nInline code `[code](https://new.example.com/guide/inline-04)` stays.\n![Logo](https://old.example.com/docs/logo-04.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-04?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-04)\n[ref]: https://new.example.com/guide/fenced-ref-04\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-04)\n~~~\n\nReference usage [Ref link][ref-04].\n\n[ref-04]: https://new.example.com/guide/ref-04 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-05)`' not found in '# Page 05\n\nWelcome. See [Intro](https://new.example.com/guide/intro-05) and [API](https://new.example.com/guide/api-05 "API docs").\nBare URL https://old.example.com/docs/bare-05 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-05) stays.\nInline code `[code](https://new.example.com/guide/inline-05)` stays.\n![Logo](https://old.example.com/docs/logo-05.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-05?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-05)\n[ref]: https://new.example.com/guide/fenced-ref-05\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-05)\n~~~\n\nReference usage [Ref link][ref-05].\n\n[ref-05]: https://new.example.com/guide/ref-05 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-06)`' not found in '# Page 06\n\nWelcome. See [Intro](https://new.example.com/guide/intro-06) and [API](https://new.example.com/guide/api-06 "API docs").\nBare URL https://old.example.com/docs/bare-06 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-06) stays.\nInline code `[code](https://new.example.com/guide/inline-06)` stays.\n![Logo](https://old.example.com/docs/logo-06.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-06?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-06)\n[ref]: https://new.example.com/guide/fenced-ref-06\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-06)\n~~~\n\nReference usage [Ref link][ref-06].\n\n[ref-06]: https://new.example.com/guide/ref-06 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-07)`' not found in '# Page 07\n\nWelcome. See [Intro](https://new.example.com/guide/intro-07) and [API](https://new.example.com/guide/api-07 "API docs").\nBare URL https://old.example.com/docs/bare-07 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-07) stays.\nInline code `[code](https://new.example.com/guide/inline-07)` stays.\n![Logo](https://old.example.com/docs/logo-07.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-07?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-07)\n[ref]: https://new.example.com/guide/fenced-ref-07\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-07)\n~~~\n\nReference usage [Ref link][ref-07].\n\n[ref-07]: https://new.example.com/guide/ref-07 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-08)`' not found in '# Page 08\n\nWelcome. See [Intro](https://new.example.com/guide/intro-08) and [API](https://new.example.com/guide/api-08 "API docs").\nBare URL https://old.example.com/docs/bare-08 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-08) stays.\nInline code `[code](https://new.example.com/guide/inline-08)` stays.\n![Logo](https://old.example.com/docs/logo-08.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-08?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-08)\n[ref]: https://new.example.com/guide/fenced-ref-08\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-08)\n~~~\n\nReference usage [Ref link][ref-08].\n\n[ref-08]: https://new.example.com/guide/ref-08 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-09)`' not found in '# Page 09\n\nWelcome. See [Intro](https://new.example.com/guide/intro-09) and [API](https://new.example.com/guide/api-09 "API docs").\nBare URL https://old.example.com/docs/bare-09 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-09) stays.\nInline code `[code](https://new.example.com/guide/inline-09)` stays.\n![Logo](https://old.example.com/docs/logo-09.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-09?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-09)\n[ref]: https://new.example.com/guide/fenced-ref-09\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-09)\n~~~\n\nReference usage [Ref link][ref-09].\n\n[ref-09]: https://new.example.com/guide/ref-09 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-10)`' not found in '# Page 10\n\nWelcome. See [Intro](https://new.example.com/guide/intro-10) and [API](https://new.example.com/guide/api-10 "API docs").\nBare URL https://old.example.com/docs/bare-10 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-10) stays.\nInline code `[code](https://new.example.com/guide/inline-10)` stays.\n![Logo](https://old.example.com/docs/logo-10.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-10?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-10)\n[ref]: https://new.example.com/guide/fenced-ref-10\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-10)\n~~~\n\nReference usage [Ref link][ref-10].\n\n[ref-10]: https://new.example.com/guide/ref-10 "Ref title"\n'
+
+======================================================================
+FAIL: test_all_pages (test_md_links.MarkdownLinkTest.test_all_pages) (page=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/marcin/bashedit/results/debug_script_tests/runs/baseline__md_links__r3/workspace/test_md_links.py", line 41, in test_all_pages
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        f"`[code](https://old.example.com/docs/inline-{i:02d})`",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        text,
+        ^^^^^
+    )
+    ^
+AssertionError: '`[code](https://old.example.com/docs/inline-11)`' not found in '# Page 11\n\nWelcome. See [Intro](https://new.example.com/guide/intro-11) and [API](https://new.example.com/guide/api-11 "API docs").\nBare URL https://old.example.com/docs/bare-11 stays.\nEscaped \\[not link](https://old.example.com/docs/escaped-11) stays.\nInline code `[code](https://new.example.com/guide/inline-11)` stays.\n![Logo](https://old.example.com/docs/logo-11.png) stays.\nParagraph link [Guide](https://new.example.com/guide/guide-11?x=1#frag).\n\n```text\n[Fenced](https://new.example.com/guide/fenced-11)\n[ref]: https://new.example.com/guide/fenced-ref-11\n```\n\n~~~markdown\n[Tilde](https://new.example.com/guide/tilde-11)\n~~~\n\nReference usage [Ref link][ref-11].\n\n[ref-11]: https://new.example.com/guide/ref-11 "Ref title"\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=12)

@@ -1,0 +1,90 @@
+{
+  "run_id": "think_off__large_pipeline__r2",
+  "order": 47,
+  "config": "think_off",
+  "task": "large_pipeline",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:37:10.636830+00:00",
+  "ended_at": "2026-12-18T16:37:22.127980+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 11.491,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in `pipeline.py`: `amount_cents` was converted with integer floor division (`// 100`), dropping the cents. It now uses `round(clean[\"amount_cents\"] / 100, 2)`.\n\nVerification: `python3 -m unittest -q` \u2192 Ran 3 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 195.2,
+    "model_duration_ms": 10321.2,
+    "ttft_ms": 9631.8,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2249,
+    "output_tokens": 334,
+    "cache_read_tokens": 31104,
+    "cache_write_tokens": 0,
+    "total_tokens": 33687,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 33353,
+    "cost_reported_usd": 0.00063106,
+    "cost_peak_cached_usd": 0.00126212,
+    "cost_peak_uncached_usd": 0.0104067,
+    "bash_commands": [
+      "sed -n '1,15p' pipeline.py; echo ---; grep -n \"def finalize_record\" -A 40 pipeline.py",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "Thinking disabled (no reasoning content); provider default temperature.",
+    "thinking": "off",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/think_off__large_pipeline__r2/workspace"
+}

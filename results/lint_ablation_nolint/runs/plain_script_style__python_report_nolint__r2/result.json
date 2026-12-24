@@ -1,0 +1,107 @@
+{
+  "run_id": "plain_script_style__python_report_nolint__r2",
+  "order": 14,
+  "config": "plain_script_style",
+  "task": "python_report_nolint",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:14:32.843276+00:00",
+  "ended_at": "2026-12-18T18:14:40.836942+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.994,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.py` and verified:\n- `python3 scripts/report.py` outputs the deduplicated report (30 events; 9 ok, 11 error, 10 skipped).\n- `python3 -m unittest -q` \u2014 2 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.043s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "write": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 215.2,
+    "model_duration_ms": 6328.8,
+    "ttft_ms": 4756.5,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1665,
+    "output_tokens": 692,
+    "cache_read_tokens": 23936,
+    "cache_write_tokens": 0,
+    "total_tokens": 26293,
+    "reasoning_tokens": 83,
+    "prompt_tokens_total": 25601,
+    "cost_reported_usd": 0.00073676,
+    "cost_peak_cached_usd": 0.00147352,
+    "cost_peak_uncached_usd": 0.0085107,
+    "bash_commands": [
+      "ls -la; ls scripts records 2>/dev/null; cat test_reports.py 2>/dev/null",
+      "python3 scripts/report.py && python3 -m unittest -q"
+    ],
+    "bash_command_chars": 122,
+    "bash_command_lines": 2,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1964,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_ablation_nolint/runs/plain_script_style__python_report_nolint__r2/workspace"
+}

@@ -1,0 +1,121 @@
+{
+  "run_id": "baseline__flaky_debug__r1",
+  "order": 8,
+  "config": "baseline",
+  "task": "flaky_debug",
+  "replicate": 1,
+  "started_at": "2026-12-18T18:43:06.799854+00:00",
+  "ended_at": "2026-12-18T18:43:19.367503+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 12.568,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the **last posted** occurrence per `(account, id)` (previously kept the first), with pending entries skipped entirely from dedup.\n- Sorting now handles ids by the required rule: numeric (non-empty ASCII digits) before non-numeric, numeric by integer value with lexicographic raw-id tiebreak, non-numeric lexicographically.\n\nVerification after last edit:\n- `python3 -m unittest -q` \u2014 3 tests passed.\n- Edge-case script covering pending-after-posted, numeric/non-numeric ordering, equal-integer tiebreak (`\"01\"` before `\"1\"`), and empty input \u2014 passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 3
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 3
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 241.0,
+    "model_duration_ms": 9310.9,
+    "ttft_ms": 5556.0,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3080,
+    "output_tokens": 1548,
+    "cache_read_tokens": 40192,
+    "cache_write_tokens": 0,
+    "total_tokens": 44820,
+    "reasoning_tokens": 282,
+    "prompt_tokens_total": 43272,
+    "cost_reported_usd": 0.00151138,
+    "cost_peak_cached_usd": 0.00302275,
+    "cost_peak_uncached_usd": 0.0148392,
+    "bash_commands": [
+      "python3 -m unittest -q",
+      "python3 - <<'EOF'\nfrom app.ledger import reconcile\nP = lambda a,i,n,s=\"posted\": {\"account\":a,\"id\":i,\"amount_cents\":n,\"status\":s}\ne = [P(\"a\",\"10\",1), P(\"a\",\"2\",2), P(\"a\",\"01\",3), P(\"a\",\"1\",4), P(\"a\",\"abc\",5), P(\"b\",\"x\",6), P(\"a\",\"10\",7,\"pending\")]\nprint([(x[\"account\"],x[\"id\"],x[\"amount_cents\"]) for x",
+      "python3 - <<'EOF'\nfrom app.ledger import reconcile\nP = lambda a,i,n,s=\"posted\": {\"account\":a,\"id\":i,\"amount_cents\":n,\"status\":s}\ne = [P(\"a\",\"10\",1), P(\"a\",\"2\",2), P(\"a\",\"01\",3), P(\"a\",\"1\",4), P(\"a\",\"abc\",5), P(\"b\",\"x\",6), P(\"a\",\"10\",7,\"pending\")]\nassert [(x[\"account\"],x[\"id\"],x[\"amount_cents\"]) for "
+    ],
+    "bash_command_chars": 988,
+    "bash_command_lines": 18,
+    "bash_compound_calls": 0,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 303,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_calibration_v4/runs/baseline__flaky_debug__r1/workspace"
+}

@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-35.internal:8035/health",
+    "http://svc-beta-35.internal:8035/metrics"
+  ],
+  "owner": "team-3",
+  "port": 8035,
+  "retries": 0,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7035
+      }
+    ],
+    "port": 9035
+  },
+  "schema_version": 2,
+  "service": "svc-beta-35",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-beta"
+  ],
+  "timeout_ms": 600
+}

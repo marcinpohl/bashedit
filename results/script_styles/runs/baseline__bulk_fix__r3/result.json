@@ -1,0 +1,102 @@
+{
+  "run_id": "baseline__bulk_fix__r3",
+  "order": 15,
+  "config": "baseline",
+  "task": "bulk_fix",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:04:28.361341+00:00",
+  "ended_at": "2026-12-18T17:04:37.776976+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.416,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `average` in all ten `mod_*.py` modules to divide by `len(values)` instead of `len(values) - 1`. `python3 -m unittest -q` passes (1 test, OK).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 137.8,
+    "model_duration_ms": 7848.0,
+    "ttft_ms": 5539.9,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2613,
+    "output_tokens": 993,
+    "cache_read_tokens": 30976,
+    "cache_write_tokens": 0,
+    "total_tokens": 34582,
+    "reasoning_tokens": 120,
+    "prompt_tokens_total": 33589,
+    "cost_reported_usd": 0.00108068,
+    "cost_peak_cached_usd": 0.00216136,
+    "cost_peak_uncached_usd": 0.0112683,
+    "bash_commands": [
+      "ls -la && grep -n \"average\" mod_*.py test_bulk_fix.py",
+      "cat mod_01.py test_bulk_fix.py; md5sum mod_*.py",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 122,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2225
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/script_styles/runs/baseline__bulk_fix__r3/workspace"
+}

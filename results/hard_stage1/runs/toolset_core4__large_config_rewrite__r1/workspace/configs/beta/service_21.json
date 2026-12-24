@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-beta-21.internal:8021/health",
+    "http://svc-beta-21.internal:8021/metrics"
+  ],
+  "owner": "team-1",
+  "port": 8021,
+  "retries": 1,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7021
+      }
+    ],
+    "port": 9021
+  },
+  "schema_version": 2,
+  "service": "svc-beta-21",
+  "timeout_ms": 200
+}

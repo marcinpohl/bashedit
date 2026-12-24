@@ -1,0 +1,93 @@
+{
+  "run_id": "minimizer_off__bash_report__r1",
+  "order": 12,
+  "config": "minimizer_off",
+  "task": "bash_report",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:17:01.484955+00:00",
+  "ended_at": "2026-12-18T16:17:04.945118+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 3.46,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "errors=7 top_code=E42 warns=4",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "answer_ok": true,
+    "command_ran": true
+  },
+  "metrics": {
+    "model_requests": 2,
+    "requested_tool_calls": 1,
+    "executed_tool_calls": 1,
+    "tool_calls_by_name": {
+      "bash": 1
+    },
+    "executed_by_name": {
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 69.5,
+    "model_duration_ms": 2072.8,
+    "ttft_ms": 1846.8,
+    "stop_reasons": {
+      "toolUse": 1,
+      "stop": 1
+    },
+    "input_tokens": 444,
+    "output_tokens": 136,
+    "cache_read_tokens": 10752,
+    "cache_write_tokens": 0,
+    "total_tokens": 11332,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 11196,
+    "cost_reported_usd": 0.00018046,
+    "cost_peak_cached_usd": 0.00036091,
+    "cost_peak_uncached_usd": 0.003522,
+    "bash_commands": [
+      "python3 scripts/aggregate.py"
+    ]
+  },
+  "config_spec": {
+    "description": "shellMinimizer.enabled=false (do not compress verbose shell output).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "shellMinimizer": {
+        "enabled": false
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/minimizer_off__bash_report__r1/workspace"
+}

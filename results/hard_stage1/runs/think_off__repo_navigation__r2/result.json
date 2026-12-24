@@ -1,0 +1,116 @@
+{
+  "run_id": "think_off__repo_navigation__r2",
+  "order": 79,
+  "config": "think_off",
+  "task": "repo_navigation",
+  "replicate": 2,
+  "started_at": "2026-12-18T19:08:47.370953+00:00",
+  "ended_at": "2026-12-18T19:09:00.817027+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 13.446,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Implemented and verified.\n\n**Changes**\n- `pkg/report.py`: `summarize()` now consumes any iterable exactly once into a local list using iteration only (no `len()` on the input), returns the exact required keys, handles empty iterables with all-zero `int` values, preserves input `min`/`max` values and numeric types, computes `mean`/`median` via `pkg.stats`, and normalizes integral results to `int` while leaving non-integral results as `float`.\n- `pkg/__init__.py`: imports and re-exports `summarize` so `pkg.summarize`, `from pkg import summarize`, and `pkg.report.summarize` all work; `__all__ = [\"mean\", \"median\", \"summarize\"]`. `pkg/stats.py` was untouched.\n\n**Verification**\n- `python3 -m unittest -q`: 2 tests, OK.\n- Edge-case script: generator/iterator single use, empty generator returning all-int zeros, integral `mean`/`median` as `int` and non-integral as `float`, negative and float inputs, exact dict keys, `NoLen` iterable (no `len()` call), single `__iter__` invocation, and `None` raising `TypeError` \u2014 all passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "hidden_direct_ok": true,
+    "hidden_package_ok": true,
+    "hidden_tests_detail": "all hidden summarize cases matched for both imports and pkg.__all__",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 7,
+    "requested_tool_calls": 12,
+    "executed_tool_calls": 12,
+    "tool_calls_by_name": {
+      "read": 7,
+      "bash": 3,
+      "edit": 2
+    },
+    "executed_by_name": {
+      "read": 7,
+      "bash": 3,
+      "edit": 2
+    },
+    "bash_calls": 3,
+    "edit_calls": 2,
+    "read_calls": 7,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 5,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 307.7,
+    "model_duration_ms": 12310.4,
+    "ttft_ms": 6638.9,
+    "stop_reasons": {
+      "toolUse": 6,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 5496,
+    "output_tokens": 2714,
+    "cache_read_tokens": 51968,
+    "cache_write_tokens": 0,
+    "total_tokens": 60178,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 57464,
+    "cost_reported_usd": 0.0026087,
+    "cost_peak_cached_usd": 0.00521741,
+    "cost_peak_uncached_usd": 0.020496,
+    "bash_commands": [
+      "ls -la; ls pkg | sort | head -80",
+      "python3 -m unittest -q && python3 - <<'PY'\nimport pkg\nfrom pkg.report import summarize\nfrom pkg import summarize as s2, mean, median\n\nassert pkg.summarize is s2 is summarize\nassert pkg.__all__ == [\"mean\", \"median\", \"summarize\"] and isinstance(pkg.__all__, list)\nassert mean([1, 2, 3]) == 2 and median",
+      "python3 -m unittest -q && python3 - <<'PY'\nimport pkg\nfrom pkg.report import summarize\nfrom pkg import summarize as s2, mean, median\n\nassert pkg.summarize is s2 is summarize\nassert pkg.__all__ == [\"mean\", \"median\", \"summarize\"] and isinstance(pkg.__all__, list)\nassert mean([1, 2, 3]) == 2 and median"
+    ],
+    "bash_command_chars": 4221,
+    "bash_command_lines": 111,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 1294,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 1
+  },
+  "config_spec": {
+    "description": "Thinking disabled (no reasoning content); provider default temperature.",
+    "thinking": "off",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/think_off__repo_navigation__r2/workspace"
+}

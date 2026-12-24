@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-beta-24.internal:8024/health",
+    "http://svc-beta-24.internal:8024/metrics"
+  ],
+  "owner": "team-0",
+  "retries": 4,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7024
+      }
+    ],
+    "port": 9024
+  },
+  "service": "svc-beta-24",
+  "timeout_ms": 500,
+  "schema_version": 2,
+  "port": 8024
+}

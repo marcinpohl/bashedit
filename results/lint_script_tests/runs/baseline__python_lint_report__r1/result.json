@@ -1,0 +1,116 @@
+{
+  "run_id": "baseline__python_lint_report__r1",
+  "order": 7,
+  "config": "baseline",
+  "task": "python_lint_report",
+  "replicate": 1,
+  "started_at": "2026-12-18T17:55:20.771464+00:00",
+  "ended_at": "2026-12-18T17:55:46.111006+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 25.339,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.py` with deduplication by id (sorted filename, then array order), totals by status, error code counts, and error duration sum.\n\nVerified after last edit:\n- `python3 -m unittest -q` \u2014 3 tests passed\n- `ruff check scripts/report.py` \u2014 all checks passed\n- `python3 scripts/report.py` \u2014 outputs valid JSON (`total: 30`, id 12 override with E99 reflected)",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.051s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "glob": 1,
+      "read": 1,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "glob": 1,
+      "read": 1,
+      "write": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 1,
+    "write_calls": 1,
+    "glob_calls": 1,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "high",
+        "configured": "auto",
+        "resolved": "high"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 281.6,
+    "model_duration_ms": 20309.6,
+    "ttft_ms": 18054.6,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 4062,
+    "output_tokens": 1013,
+    "cache_read_tokens": 34176,
+    "cache_write_tokens": 0,
+    "total_tokens": 39251,
+    "reasoning_tokens": 64,
+    "prompt_tokens_total": 38238,
+    "cost_reported_usd": 0.00131963,
+    "cost_peak_cached_usd": 0.00263926,
+    "cost_peak_uncached_usd": 0.012687,
+    "bash_commands": [
+      "ls -la; echo ---; ls -la scripts records 2>&1; echo ---; ls -la tests 2>&1 || true; cat pyproject.toml ruff.toml setup.cfg 2>/dev/null",
+      "for f in records/*.json; do echo \"== $f\"; cat \"$f\"; echo; done; which ruff; ruff --version",
+      "python3 -m unittest -q && ruff check scripts/report.py && python3 scripts/report.py"
+    ],
+    "bash_command_chars": 307,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 5402,
+    "lint_invocations": 3,
+    "lint_errors": 1,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_script_tests/runs/baseline__python_lint_report__r1/workspace"
+}

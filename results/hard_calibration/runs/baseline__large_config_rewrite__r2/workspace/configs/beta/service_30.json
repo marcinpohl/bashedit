@@ -1,0 +1,30 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-beta-30.internal:8030/health",
+    "http://svc-beta-30.internal:8030/metrics"
+  ],
+  "owner": "team-2",
+  "port": 8030,
+  "retries": 0,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7030
+      }
+    ],
+    "legacy_port": 9030
+  },
+  "schema_version": 2,
+  "service": "svc-beta-30",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-beta"
+  ],
+  "timeout_ms": 100
+}

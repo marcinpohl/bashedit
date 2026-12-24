@@ -1,0 +1,1 @@
+Tool preferences for this task: For searching file contents, run `ugrep` through the bash tool (for example `ugrep -rn 'pattern' .`); prefer `ugrep` over the grep/rg shell builtins and over broad recursive reads. Use the read tool after locating a file, the edit tool for targeted source edits, and bash for tests and commands. Keep the task verified and stop once it passes.

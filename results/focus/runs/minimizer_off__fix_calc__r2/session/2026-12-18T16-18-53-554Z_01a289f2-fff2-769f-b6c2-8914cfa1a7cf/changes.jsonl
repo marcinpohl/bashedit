@@ -1,0 +1,1 @@
+{"type":"change","at":1797610736997,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/focus/runs/minimizer_off__fix_calc__r2/workspace/calc.py","base":"5m-1t6gh3x38korg","edit":[[14,1,["    return sum(values) / len(values)"]]],"sum":"kxn6nmblibnk"}

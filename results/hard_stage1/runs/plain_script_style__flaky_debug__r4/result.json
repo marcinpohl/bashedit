@@ -1,0 +1,119 @@
+{
+  "run_id": "plain_script_style__flaky_debug__r4",
+  "order": 145,
+  "config": "plain_script_style",
+  "task": "flaky_debug",
+  "replicate": 4,
+  "started_at": "2026-12-18T19:24:34.270016+00:00",
+  "ended_at": "2026-12-18T19:24:47.879636+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 13.61,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the **last posted** occurrence of each `(account, id)` (previously kept the first). Pending entries are skipped entirely, so they cannot affect posted entries.\n- Sorting now implements the required `id` ordering: non-empty ASCII-digit ids sort first by integer value, ties broken lexicographically by raw id string; non-numeric ids sort lexicographically after numeric ones. Accounts sort ascending as strings.\n- Input list and dicts remain unmutated.\n\nVerification: `python3 -m unittest -q` passes all 3 tests; additional edge-case checks (numeric/non-numeric ordering, leading-zero tie-break, pending duplicate ignored, empty input) passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 2,
+    "tool_errors_by_name": {
+      "bash": 2
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 2
+    },
+    "bash_wall_ms": 415.5,
+    "model_duration_ms": 11537.1,
+    "ttft_ms": 7177.6,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3359,
+    "output_tokens": 1588,
+    "cache_read_tokens": 33536,
+    "cache_write_tokens": 0,
+    "total_tokens": 38483,
+    "reasoning_tokens": 200,
+    "prompt_tokens_total": 36895,
+    "cost_reported_usd": 0.00155726,
+    "cost_peak_cached_usd": 0.00311452,
+    "cost_peak_uncached_usd": 0.0129741,
+    "bash_commands": [
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/plain_script_style__flaky_debug__r4/workspace && cat app/ledger.py && echo '---' && cat app/test_ledger.py && echo '---' && python3 -m unittest -q",
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/plain_script_style__flaky_debug__r4/workspace && python3 -m unittest -q && python3 - <<'EOF'\nfrom app.ledger import reconcile\nentries = [\n {\"account\":\"b\",\"id\":\"10\",\"amount_cents\":1,\"status\":\"posted\"},\n {\"account\":\"b\",\"id\":\"2\",\"amount_cents\":2,\"status",
+      "cd /home/marcin/bashedit/results/hard_stage1/runs/plain_script_style__flaky_debug__r4/workspace && python3 - <<'EOF'\nfrom app.ledger import reconcile\nentries = [\n {\"account\":\"b\",\"id\":\"10\",\"amount_cents\":1,\"status\":\"posted\"},\n {\"account\":\"b\",\"id\":\"2\",\"amount_cents\":2,\"status\":\"posted\"},\n {\"account\":\""
+    ],
+    "bash_command_chars": 1896,
+    "bash_command_lines": 34,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 4202,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 2
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/plain_script_style__flaky_debug__r4/workspace"
+}

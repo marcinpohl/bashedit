@@ -1,0 +1,123 @@
+
+In scripts/summarize.sh line 15:
+  while IFS= read -r line || [[ -n "$line" ]]; do
+                                    ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+
+
+In scripts/summarize.sh line 16:
+    if [[ "$line" =~ ^[[:space:]]*$ ]]; then
+           ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    if [[ "${line}" =~ ^[[:space:]]*$ ]]; then
+
+
+In scripts/summarize.sh line 20:
+    read -r _timestamp level code _ <<<"$line"
+                                        ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    read -r _timestamp level code _ <<<"${line}"
+
+
+In scripts/summarize.sh line 21:
+    case "$level" in
+    ^-- SC2249 (info): Consider adding a default *) case, even if it just exits with error.
+          ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    case "${level}" in
+
+
+In scripts/summarize.sh line 25:
+    code_counts["$code"]=$(( ${code_counts["$code"]:-0} + 1 ))
+                 ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+                                            ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    code_counts["${code}"]=$(( ${code_counts["${code}"]:-0} + 1 ))
+
+
+In scripts/summarize.sh line 26:
+  done <"$f"
+         ^-- SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+  done <"${f}"
+
+
+In scripts/summarize.sh line 30:
+  mapfile -t sorted_codes < <(printf '%s\n' "${!code_counts[@]}" | LC_ALL=C sort)
+                                                                   ^-----------^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In scripts/summarize.sh line 32:
+    count=${code_counts["$code"]}
+                         ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+    count=${code_counts["${code}"]}
+
+
+In scripts/summarize.sh line 34:
+      top_count=$count
+                ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+      top_count=${count}
+
+
+In scripts/summarize.sh line 35:
+      top_code=$code
+               ^---^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+      top_code=${code}
+
+
+In scripts/summarize.sh line 40:
+printf 'total_lines=%d\n' "$total"
+                           ^----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+printf 'total_lines=%d\n' "${total}"
+
+
+In scripts/summarize.sh line 41:
+printf 'warnings=%d\n' "$warnings"
+                        ^-------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+printf 'warnings=%d\n' "${warnings}"
+
+
+In scripts/summarize.sh line 42:
+printf 'errors=%d\n' "$errors"
+                      ^-----^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+printf 'errors=%d\n' "${errors}"
+
+
+In scripts/summarize.sh line 43:
+printf 'top_code=%s\n' "$top_code"
+                        ^-------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+printf 'top_code=%s\n' "${top_code}"
+
+
+In scripts/summarize.sh line 44:
+printf 'top_count=%d\n' "$top_count"
+                         ^--------^ SC2250 (style): Prefer putting braces around variable references even when not strictly required.
+
+Did you mean:
+printf 'top_count=%d\n' "${top_count}"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2249 -- Consider adding a default *) case...
+  https://www.shellcheck.net/wiki/SC2312 -- Consider invoking this command se...
+  https://www.shellcheck.net/wiki/SC2250 -- Prefer putting braces around vari...

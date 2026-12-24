@@ -1,0 +1,120 @@
+{
+  "run_id": "tool_calls_style__large_config_rewrite__r3",
+  "order": 159,
+  "config": "tool_calls_style",
+  "task": "large_config_rewrite",
+  "replicate": 3,
+  "started_at": "2026-12-18T19:27:07.223463+00:00",
+  "ended_at": "2026-12-18T19:27:21.741727+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 14.518,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/migrate_configs.py` and ran it from the repository root, migrating all 40 `configs/**/*.json` files in place.\n\nVerification:\n- `python3 -m unittest -q` \u2014 2 tests passed.\n- Ran the migration script a second time and diffed the configs directory \u2014 no changes, confirming idempotency.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+    "migrated_configs_ok": true,
+    "migrated_configs_detail": "all 40 configs match expected migration",
+    "script_behaves_ok": true,
+    "script_behaves_detail": "script migrated a fresh fixture and was idempotent on rerun",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "read": 1,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "read": 1,
+      "write": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 1,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 488.4,
+    "model_duration_ms": 10646.7,
+    "ttft_ms": 7077.5,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 4305,
+    "output_tokens": 1305,
+    "cache_read_tokens": 35456,
+    "cache_write_tokens": 0,
+    "total_tokens": 41066,
+    "reasoning_tokens": 311,
+    "prompt_tokens_total": 39761,
+    "cost_reported_usd": 0.00153512,
+    "cost_peak_cached_usd": 0.00307024,
+    "cost_peak_uncached_usd": 0.0134943,
+    "bash_commands": [
+      "ls -la; find . -maxdepth 3 -type f | sort",
+      "cat configs/alpha/service_01.json; echo ---; grep -l 'legacy_port' configs -r | wc -l; grep -ro '\"enabled\":[^,}]*' configs | sort | uniq -c; grep -ro '\"schema_version\":[^,}]*' configs | sort | uniq -c; grep -ro '\"deprecated\":[^,}]*' configs | head",
+      "python3 scripts/migrate_configs.py && python3 -m unittest -q && cp -r configs /tmp/cfg_before && python3 scripts/migrate_configs.py && diff -r configs /tmp/cfg_before && rm -rf /tmp/cfg_before && cat configs/alpha/service_01.json"
+    ],
+    "bash_command_chars": 517,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 1,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 6289,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to use dedicated read/grep/edit tools instead of shell edits.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_stage1/runs/tool_calls_style__large_config_rewrite__r3/workspace"
+}

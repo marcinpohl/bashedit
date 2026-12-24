@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-19.internal:8019/health",
+    "http://svc-alpha-19.internal:8019/metrics"
+  ],
+  "owner": "team-3",
+  "retries": 4,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7019
+      }
+    ],
+    "legacy_port": 9019
+  },
+  "service": "svc-alpha-19",
+  "timeout_ms": 1000,
+  "port": 8019,
+  "schema_version": 2
+}

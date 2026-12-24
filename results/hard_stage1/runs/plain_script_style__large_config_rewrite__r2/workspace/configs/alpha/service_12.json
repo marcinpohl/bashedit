@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-alpha-12.internal:8012/health",
+    "http://svc-alpha-12.internal:8012/metrics"
+  ],
+  "owner": "team-0",
+  "port": 8012,
+  "retries": 2,
+  "routing": {
+    "enabled": false,
+    "fallback_endpoints": [
+      {
+        "enabled": false,
+        "port": 7012
+      }
+    ],
+    "port": 9012
+  },
+  "schema_version": 2,
+  "service": "svc-alpha-12",
+  "timeout_ms": 300
+}

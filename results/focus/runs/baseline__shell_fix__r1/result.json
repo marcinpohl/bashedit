@@ -1,0 +1,98 @@
+{
+  "run_id": "baseline__shell_fix__r1",
+  "order": 38,
+  "config": "baseline",
+  "task": "shell_fix",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:19:26.879440+00:00",
+  "ended_at": "2026-12-18T16:19:32.219200+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.34,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to include all files under `data/` (not just `*.log`). Verified with `bash scripts/check.sh` \u2192 `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 66.8,
+    "model_duration_ms": 3424.3,
+    "ttft_ms": 2850.9,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 1003,
+    "output_tokens": 303,
+    "cache_read_tokens": 22528,
+    "cache_write_tokens": 0,
+    "total_tokens": 23834,
+    "reasoning_tokens": 33,
+    "prompt_tokens_total": 23531,
+    "cost_reported_usd": 0.00039983,
+    "cost_peak_cached_usd": 0.00079967,
+    "cost_peak_uncached_usd": 0.0074229,
+    "bash_commands": [
+      "ls -R data scripts; bash scripts/check.sh",
+      "bash scripts/check.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/baseline__shell_fix__r1/workspace"
+}

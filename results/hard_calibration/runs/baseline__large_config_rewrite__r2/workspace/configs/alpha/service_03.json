@@ -1,0 +1,25 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-alpha-03.internal:8003/health",
+    "http://svc-alpha-03.internal:8003/metrics"
+  ],
+  "owner": "team-3",
+  "port": 8003,
+  "retries": 3,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7003
+      }
+    ],
+    "legacy_port": 9003
+  },
+  "schema_version": 2,
+  "service": "svc-alpha-03",
+  "timeout_ms": 400
+}

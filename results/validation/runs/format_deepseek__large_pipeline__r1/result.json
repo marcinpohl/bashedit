@@ -1,0 +1,79 @@
+{
+  "run_id": "format_deepseek__large_pipeline__r1",
+  "order": 13,
+  "config": "format_deepseek",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-18T15:55:44.924342+00:00",
+  "ended_at": "2026-12-18T15:55:47.305887+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 2.382,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "<\uff5c\uff5cDSML\uff5c\uff5c calls>\n<\uff5c\uff5cDSML\uff5c\uff5c invoke name=\"read\">\n<\uff5c\uff5cDSML\uff5c\uff5c parameter name=\"path\" string=\"true\">pipeline.py</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n<\uff5c\uff5cDSML\uff5c\uff5c invoke name=\"read\">\n<\uff5c\uff5cDSML\uff5c\uff5c parameter name=\"path\" string=\"true\">test_pipeline.py</\uff5c\uff5cDSML\uff5c\uff5c parameter>\n</\uff5c\uff5cDSML\uff5c\uff5c invoke>\n</\uff5c\uff5cDSML\uff5c\uff5c calls>",
+  "success": false,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": false,
+    "tests_output": "======================================================================\nFAIL: test_finalize_amount (test_pipeline.PipelineTest.test_finalize_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/marcin/bashedit/results/validation/runs/format_deepseek__large_pipeline__r1/workspace/test_pipeline.py\", line 12, in test_finalize_amount\n    self.assertEqual(finalize_record(record), {\"amount\": 12.34, \"status\": \"open\"})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'status': 'open', 'amount': 12} != {'amount': 12.34, 'status': 'open'}\n- {'amount': 12, 'status': 'open'}\n+ {'amount': 12.34, 'status': 'open'}\n?              +++\n\n\n======================================================================\nFAIL: test_finalize_cancel (test_pipeline.PipelineTest.test_finalize_cancel)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/marcin/bashedit/results/validation/runs/format_deepseek__large_pipeline__r1/workspace/test_pipeline.py\", line 16, in test_finalize_cancel\n    self.assertEqual(finalize_record(record), {\"amount\": 0.99, \"status\": \"cancelled\"})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'status': 'cancelled', 'amount': 0} != {'amount': 0.99, 'status': 'cancelled'}\n- {'amount': 0, 'status': 'cancelled'}\n+ {'amount': 0.99, 'status': 'cancelled'}\n?             +++\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n"
+  },
+  "metrics": {
+    "model_requests": 1,
+    "requested_tool_calls": 0,
+    "executed_tool_calls": 0,
+    "tool_calls_by_name": {},
+    "executed_by_name": {},
+    "bash_calls": 0,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 0,
+    "inband_tool_call_ids": 0,
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 0.0,
+    "model_duration_ms": 1162.0,
+    "ttft_ms": 1041.7,
+    "stop_reasons": {
+      "stop": 1
+    },
+    "input_tokens": 260,
+    "output_tokens": 69,
+    "cache_read_tokens": 7296,
+    "cache_write_tokens": 0,
+    "total_tokens": 7625,
+    "reasoning_tokens": 0,
+    "prompt_tokens_total": 7556,
+    "cost_reported_usd": 0.00010229,
+    "cost_peak_cached_usd": 0.00020458,
+    "cost_peak_uncached_usd": 0.0023496,
+    "bash_commands": []
+  },
+  "config_spec": {
+    "description": "tools.format=deepseek (owned in-band V3.1/DSML dialect instead of native tool calls).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "tools": {
+        "format": "deepseek"
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/validation/runs/format_deepseek__large_pipeline__r1/workspace"
+}

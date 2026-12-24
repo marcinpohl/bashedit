@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-beta-29.internal:8029/health",
+    "http://svc-beta-29.internal:8029/metrics"
+  ],
+  "owner": "team-1",
+  "port": 8029,
+  "retries": 4,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7029
+      }
+    ],
+    "legacy_port": 9029
+  },
+  "schema_version": 2,
+  "service": "svc-beta-29",
+  "timeout_ms": 1000
+}

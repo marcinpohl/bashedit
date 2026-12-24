@@ -1,0 +1,99 @@
+{
+  "run_id": "edit_hashline_strict__shell_fix__r2",
+  "order": 14,
+  "config": "edit_hashline_strict",
+  "task": "shell_fix",
+  "replicate": 2,
+  "started_at": "2026-12-18T15:59:35.998429+00:00",
+  "ended_at": "2026-12-18T15:59:41.968986+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.971,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to sum all files in `data/*` (previously only `data/*.log`, missing `c.txt`). Ran `bash scripts/check.sh` after the edit: `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "read": 3,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 3,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 3,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 65.6,
+    "model_duration_ms": 4467.7,
+    "ttft_ms": 3453.7,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 1053,
+    "output_tokens": 438,
+    "cache_read_tokens": 23680,
+    "cache_write_tokens": 0,
+    "total_tokens": 25171,
+    "reasoning_tokens": 96,
+    "prompt_tokens_total": 24733,
+    "cost_reported_usd": 0.00049179,
+    "cost_peak_cached_usd": 0.00098358,
+    "cost_peak_uncached_usd": 0.0079455,
+    "bash_commands": [
+      "bash scripts/check.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "edit.mode=hashline with DeepSeek fallback disabled (PI_STRICT_EDIT_MODE=1).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "edit": {
+        "mode": "hashline"
+      }
+    },
+    "env": {
+      "PI_STRICT_EDIT_MODE": "1"
+    },
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/edit_hashline_strict__shell_fix__r2/workspace"
+}

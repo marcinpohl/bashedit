@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-10.internal:8010/health",
+    "http://svc-alpha-10.internal:8010/metrics"
+  ],
+  "owner": "team-2",
+  "retries": 0,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7010
+      }
+    ],
+    "legacy_port": 9010
+  },
+  "service": "svc-alpha-10",
+  "tags": [
+    "legacy_port",
+    "deprecated",
+    "group-alpha"
+  ],
+  "timeout_ms": 100,
+  "port": 8010,
+  "schema_version": 2
+}

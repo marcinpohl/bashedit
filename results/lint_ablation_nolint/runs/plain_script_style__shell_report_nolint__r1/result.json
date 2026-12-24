@@ -1,0 +1,107 @@
+{
+  "run_id": "plain_script_style__shell_report_nolint__r1",
+  "order": 18,
+  "config": "plain_script_style",
+  "task": "shell_report_nolint",
+  "replicate": 1,
+  "started_at": "2026-12-18T18:15:06.398112+00:00",
+  "ended_at": "2026-12-18T18:15:13.854917+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.457,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.sh`. It globs `data/*.log` (handling spaces in filenames), skips whitespace-only lines via awk, counts totals/levels/codes, and resolves top-code ties by lexicographic order.\n\nRan `bash scripts/report.sh` (output matched expected five lines) and `python3 -m unittest -q` (2 tests passed).",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.007s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "write": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "write": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 150.5,
+    "model_duration_ms": 5729.7,
+    "ttft_ms": 3082.2,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1978,
+    "output_tokens": 893,
+    "cache_read_tokens": 24576,
+    "cache_write_tokens": 0,
+    "total_tokens": 27447,
+    "reasoning_tokens": 232,
+    "prompt_tokens_total": 26554,
+    "cost_reported_usd": 0.00090623,
+    "cost_peak_cached_usd": 0.00181246,
+    "cost_peak_uncached_usd": 0.0090378,
+    "bash_commands": [
+      "ls -la; ls -la scripts data 2>/dev/null; cat test_shell_report.py 2>/dev/null; cat data/*.log 2>/dev/null | head -50",
+      "bash scripts/report.sh && python3 -m unittest -q"
+    ],
+    "bash_command_chars": 164,
+    "bash_command_lines": 2,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 2037,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_ablation_nolint/runs/plain_script_style__shell_report_nolint__r1/workspace"
+}

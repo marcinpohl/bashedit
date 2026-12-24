@@ -1,0 +1,3 @@
+config,pairs,success_wins_vs_baseline,success_losses_vs_baseline,success_delta_pp,both_success_pairs,calls_delta_median_both_success,cost_delta_mean_all_usd,wall_delta_mean_all_sec
+lint_script_style,6,0,0,0.0,6,0.5,2.9719999999999936e-05,0.20583333333333367
+tool_calls_style,6,0,0,0.0,6,0.5,9.294166666666663e-05,0.20300000000000015

@@ -1,0 +1,9 @@
+config,task,n,successes,success_rate,tool_calls_median_success,model_requests_median_success,cost_peak_cached_mean_all,wall_sec_median_success
+baseline,md_links,3,3,1.0,5.0,6.0,0.006033653333333333,13.718
+baseline,psv_migrate,3,3,1.0,3.0,4.0,0.00219923,8.558
+python_script_style,md_links,3,3,1.0,3.0,4.0,0.00412474,11.384
+python_script_style,psv_migrate,3,3,1.0,2.0,3.0,0.002366496666666667,6.465
+shell_script_style,md_links,3,3,1.0,4.0,4.0,0.009825783333333334,16.8
+shell_script_style,psv_migrate,3,3,1.0,3.0,4.0,0.006596066666666667,16.452
+tool_calls_style,md_links,3,3,1.0,16.0,5.0,0.007154193333333334,13.356
+tool_calls_style,psv_migrate,3,3,1.0,6.0,5.0,0.007092433333333333,16.173

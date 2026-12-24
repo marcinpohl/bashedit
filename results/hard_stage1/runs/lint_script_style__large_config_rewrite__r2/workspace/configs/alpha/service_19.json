@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-19.internal:8019/health",
+    "http://svc-alpha-19.internal:8019/metrics"
+  ],
+  "owner": "team-3",
+  "retries": 4,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7019
+      }
+    ],
+    "port": 9019
+  },
+  "service": "svc-alpha-19",
+  "timeout_ms": 1000,
+  "port": 8019,
+  "schema_version": 2
+}

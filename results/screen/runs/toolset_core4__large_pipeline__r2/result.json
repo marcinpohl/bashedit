@@ -1,0 +1,92 @@
+{
+  "run_id": "toolset_core4__large_pipeline__r2",
+  "order": 77,
+  "config": "toolset_core4",
+  "task": "large_pipeline",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:06:28.924233+00:00",
+  "ended_at": "2026-12-18T16:06:36.428400+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.504,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed integer division in `finalize_record`: `amount_cents // 100` \u2192 `/ 100`, so cents convert to a float dollar amount instead of truncating. `python3 -m unittest -q`: 3 tests passed.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 4,
+      "edit": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 242.3,
+    "model_duration_ms": 5570.4,
+    "ttft_ms": 4443.3,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "input_tokens": 3234,
+    "output_tokens": 409,
+    "cache_read_tokens": 36480,
+    "cache_write_tokens": 0,
+    "total_tokens": 40123,
+    "reasoning_tokens": 65,
+    "prompt_tokens_total": 39714,
+    "cost_reported_usd": 0.00083994,
+    "cost_peak_cached_usd": 0.00167988,
+    "cost_peak_uncached_usd": 0.012405,
+    "bash_commands": [
+      "python3 -m unittest -q 2>&1 | tail -40; cat pipeline.py",
+      "wc -l pipeline.py; sed -n '40,200p' pipeline.py; cat test_pipeline.py",
+      "sed -n '360,454p' pipeline.py",
+      "python3 -m unittest -q 2>&1 | tail -5"
+    ]
+  },
+  "config_spec": {
+    "description": "Tools restricted to bash/edit/read/write (no glob/grep).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/toolset_core4__large_pipeline__r2/workspace"
+}

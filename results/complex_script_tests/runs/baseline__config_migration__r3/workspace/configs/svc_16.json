@@ -1,0 +1,11 @@
+{
+  "service": "svc_16",
+  "enabled": false,
+  "retries": 3,
+  "endpoints": [
+    "http://svc_16-a",
+    "http://svc_16-b"
+  ],
+  "port": 8016,
+  "schema_version": 2
+}

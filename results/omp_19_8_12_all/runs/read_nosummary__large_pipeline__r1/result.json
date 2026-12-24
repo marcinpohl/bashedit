@@ -1,0 +1,115 @@
+{
+  "run_id": "read_nosummary__large_pipeline__r1",
+  "order": 241,
+  "config": "read_nosummary",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-24T02:21:01.279037+00:00",
+  "ended_at": "2026-12-24T02:21:08.311050+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.032,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed integer floor division in `finalize_record`: `amount_cents // 100` truncated cents to whole units; changed to `/ 100` so it produces dollars.cents. All 3 tests pass with `python3 -m unittest -q`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 5,
+    "executed_tool_calls": 5,
+    "tool_calls_by_name": {
+      "bash": 2,
+      "read": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 2,
+      "read": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 142.5,
+    "model_duration_ms": 5730.2,
+    "ttft_ms": 4336.8,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 4162,
+    "output_tokens": 464,
+    "cache_read_tokens": 34304,
+    "cache_write_tokens": 0,
+    "total_tokens": 38930,
+    "reasoning_tokens": 125,
+    "prompt_tokens_total": 38466,
+    "cost_reported_usd": 0.00201122,
+    "cost_peak_cached_usd": 0.00201122,
+    "cost_peak_uncached_usd": 0.0120966,
+    "bash_commands": [
+      "ls -la && cat pipeline.py && cat test_pipeline.py",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 71,
+    "bash_command_lines": 2,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1972,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "read.summarize.enabled=false (verbatim reads instead of structural summaries).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "read": {
+        "summarize": {
+          "enabled": false
+        }
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/read_nosummary__large_pipeline__r1/workspace"
+}

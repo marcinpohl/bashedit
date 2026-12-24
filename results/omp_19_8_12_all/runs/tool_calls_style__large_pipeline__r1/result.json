@@ -1,0 +1,109 @@
+{
+  "run_id": "tool_calls_style__large_pipeline__r1",
+  "order": 37,
+  "config": "tool_calls_style",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-24T01:57:18.018675+00:00",
+  "ended_at": "2026-12-24T01:57:24.880779+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.862,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `finalize_record` in pipeline.py: it used floor division (`// 100`) on `amount_cents`, truncating cents, instead of true division (`/ 100`) to produce dollars.\n\nVerification: `python3 -m unittest -q` \u2192 3 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "read": 4,
+      "bash": 2,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 4,
+      "bash": 2,
+      "edit": 1
+    },
+    "bash_calls": 2,
+    "edit_calls": 1,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 206.4,
+    "model_duration_ms": 5503.4,
+    "ttft_ms": 4802.3,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3291,
+    "output_tokens": 398,
+    "cache_read_tokens": 40576,
+    "cache_write_tokens": 0,
+    "total_tokens": 44265,
+    "reasoning_tokens": 11,
+    "prompt_tokens_total": 43867,
+    "cost_reported_usd": 0.00170836,
+    "cost_peak_cached_usd": 0.00170836,
+    "cost_peak_uncached_usd": 0.0136377,
+    "bash_commands": [
+      "python3 -m unittest -q 2>&1 | tail -30",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 60,
+    "bash_command_lines": 2,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1754,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 2,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to use dedicated read/grep/edit tools instead of shell edits.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/tool_calls_style__large_pipeline__r1/workspace"
+}

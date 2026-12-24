@@ -1,0 +1,41 @@
+"""Ledger reconciliation helpers."""
+
+from __future__ import annotations
+
+
+def reconcile(entries):
+    """Return posted ledger entries, deduplicated and sorted.
+
+    Arguments:
+        entries: a list of dicts. Each dict has ``account`` (str), ``id``
+            (str), ``amount_cents`` (int), and ``status`` (``"posted"`` or
+            ``"pending"``).
+
+    Returns:
+        A new list of the posted entries (entries whose ``status`` is
+        ``"posted"``; pending entries are ignored). Duplicate keys
+        ``(account, id)`` are deduplicated by keeping the last posted
+        occurrence in input order (including its amount and other fields).
+        The result is sorted by ``account`` in ordinary ascending string
+        order, then by ``id`` using this exact rule: numeric ids (non-empty
+        strings made only of ASCII digits) sort before non-numeric ids;
+        numeric ids compare by their integer value, with equal integer values
+        broken by lexicographic order of the raw id string; non-numeric ids
+        compare lexicographically.
+
+        The input list and its dicts must not be mutated.
+    """
+    by_key = {}
+    for entry in entries:
+        if entry["status"] != "posted":
+            continue
+        by_key[(entry["account"], entry["id"])] = entry
+
+    def sort_key(entry):
+        account = entry["account"]
+        entry_id = entry["id"]
+        if entry_id and all("0" <= ch <= "9" for ch in entry_id):
+            return (account, (0, int(entry_id), entry_id))
+        return (account, (1, entry_id))
+
+    return sorted(by_key.values(), key=sort_key)

@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "service": "svc_24",
+  "port": 8024,
+  "enabled": false,
+  "retries": 2,
+  "endpoints": [
+    "http://svc_24-a",
+    "http://svc_24-b"
+  ]
+}

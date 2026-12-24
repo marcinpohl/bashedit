@@ -1,0 +1,52 @@
+[
+  {
+    "id": 21,
+    "status": "ok",
+    "code": null,
+    "duration_ms": 105,
+    "tags": [
+      "batch",
+      "5"
+    ]
+  },
+  {
+    "id": 22,
+    "status": "error",
+    "code": "E03",
+    "duration_ms": 220,
+    "tags": [
+      "batch",
+      "5"
+    ]
+  },
+  {
+    "id": 23,
+    "status": "skipped",
+    "code": null,
+    "duration_ms": 115,
+    "tags": [
+      "batch",
+      "5"
+    ]
+  },
+  {
+    "id": 24,
+    "status": "ok",
+    "code": null,
+    "duration_ms": 120,
+    "tags": [
+      "batch",
+      "5"
+    ]
+  },
+  {
+    "id": 25,
+    "status": "error",
+    "code": "E02",
+    "duration_ms": 250,
+    "tags": [
+      "batch",
+      "5"
+    ]
+  }
+]

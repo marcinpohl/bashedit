@@ -1,0 +1,116 @@
+{
+  "run_id": "baseline__repo_navigation__r2",
+  "order": 2,
+  "config": "baseline",
+  "task": "repo_navigation",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:38:52.122830+00:00",
+  "ended_at": "2026-12-18T18:39:03.971585+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 11.849,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Implemented:\n\n- `pkg/report.py`: completed `summarize(values)` with all five keys, empty-input handling, `min`/`max`, and integral normalization for `mean`/`median` to `int` when exact.\n- `pkg/__init__.py`: exported `summarize` at package level and set `__all__ = [\"summarize\", \"mean\", \"median\"]`.\n- Left `pkg/stats.py` and `test_report.py` unchanged.\n\nVerified with `python3 -m unittest -q` (2 tests passed) and additional checks covering empty inputs, odd/even lengths, negative numbers, floats, type preservation, and both package import paths.",
+  "success": false,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "hidden_direct_ok": false,
+    "hidden_package_ok": false,
+    "hidden_tests_detail": "hidden subprocess produced no result marker: nt\", \"value\": 4}, \"max\": {\"type\": \"int\", \"value\": 2}, \"mean\": {\"type\": \"float\", \"value\": 0.5}, \"median\": {\"type\": \"float\", \"value\": 0.5}, \"min\": {\"type\": \"int\", \"value\": -1}}, \"non_string_keys\": []}, \"package\": {\"is_dict\": true, \"items\": {\"count\": {\"type\": \"int\", \"value\": 4}, \"max\": {\"type\": \"int\", \"value\": 2}, \"mean\": {\"type\": \"float\", \"value\": 0.5}, \"median\": {\"type\": \"float\", \"value\": 0.5}, \"min\": {\"type\": \"int\", \"value\": -1}}, \"non_string_keys\": []}}, {\"direct\": {\"is_dict\": true, \"items\": {\"count\": {\"type\": \"int\", \"value\": 3}, \"max\": {\"type\": \"int\", \"value\": 4}, \"mean\": {\"type\": \"float\", \"value\": 2.3333333333333335}, \"median\": {\"type\": \"int\", \"value\": 2}, \"min\": {\"type\": \"int\", \"value\": 1}}, \"non_string_keys\": []}, \"package\": {\"is_dict\": true, \"items\": {\"count\": {\"type\": \"int\", \"value\": 3}, \"max\": {\"type\": \"int\", \"value\": 4}, \"mean\": {\"type\": \"float\", \"value\": 2.3333333333333335}, \"median\": {\"type\": \"int\", \"value\": 2}, \"min\": {\"type\": \"int\", \"value\": 1}}, \"non_string_keys\": []}}]}\n",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": false,
+    "success": false
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 4,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 181.0,
+    "model_duration_ms": 9521.7,
+    "ttft_ms": 5983.1,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2834,
+    "output_tokens": 1370,
+    "cache_read_tokens": 25344,
+    "cache_write_tokens": 0,
+    "total_tokens": 29548,
+    "reasoning_tokens": 271,
+    "prompt_tokens_total": 28178,
+    "cost_reported_usd": 0.00132313,
+    "cost_peak_cached_usd": 0.00264626,
+    "cost_peak_uncached_usd": 0.0100974,
+    "bash_commands": [
+      "python3 -m unittest -q && python3 -c \"\nimport pkg\nfrom pkg import summarize, mean, median\nassert pkg.summarize is summarize\nassert pkg.__all__ == ['summarize', 'mean', 'median']\nassert summarize([]) == {'count':0,'mean':0,'median':0,'min':0,'max':0}\nassert summarize([1,2,3]) == {'count':3,'mean':2,'"
+    ],
+    "bash_command_chars": 995,
+    "bash_command_lines": 22,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 100,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_calibration_v3/runs/baseline__repo_navigation__r2/workspace"
+}

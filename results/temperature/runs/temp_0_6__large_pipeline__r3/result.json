@@ -1,0 +1,99 @@
+{
+  "run_id": "temp_0_6__large_pipeline__r3",
+  "order": 33,
+  "config": "temp_0_6",
+  "task": "large_pipeline",
+  "replicate": 3,
+  "started_at": "2026-12-18T16:34:59.689100+00:00",
+  "ended_at": "2026-12-18T16:35:11.548187+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 11.859,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed integer floor division in `finalize_record` (`// 100` \u2192 `/ 100`). `python3 -m unittest -q` now passes all 3 tests.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 7,
+    "requested_tool_calls": 9,
+    "executed_tool_calls": 9,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "read": 5,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "read": 5,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 5,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 2,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 205.5,
+    "model_duration_ms": 10343.3,
+    "ttft_ms": 8986.0,
+    "stop_reasons": {
+      "toolUse": 6,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3645,
+    "output_tokens": 625,
+    "cache_read_tokens": 50688,
+    "cache_write_tokens": 0,
+    "total_tokens": 54958,
+    "reasoning_tokens": 134,
+    "prompt_tokens_total": 54333,
+    "cost_reported_usd": 0.00107381,
+    "cost_peak_cached_usd": 0.00214763,
+    "cost_peak_uncached_usd": 0.0170499,
+    "bash_commands": [
+      "ls -la && python3 -m unittest -q 2>&1 | head -50",
+      "grep -n \"def finalize_record\" pipeline.py; wc -l pipeline.py",
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "Sampling temperature=0.6 with the default auto thinking mode.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "temperature": 0.6
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/temperature/runs/temp_0_6__large_pipeline__r3/workspace"
+}

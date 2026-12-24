@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-04.internal:8004/health",
+    "http://svc-alpha-04.internal:8004/metrics"
+  ],
+  "owner": "team-0",
+  "retries": 4,
+  "routing": {
+    "deprecated": true,
+    "enabled": "no",
+    "fallback_endpoints": [
+      {
+        "deprecated": false,
+        "enabled": "no",
+        "legacy_port": 7004
+      }
+    ],
+    "legacy_port": 9004
+  },
+  "service": "svc-alpha-04",
+  "timeout_ms": 500,
+  "port": 8004,
+  "schema_version": 2
+}

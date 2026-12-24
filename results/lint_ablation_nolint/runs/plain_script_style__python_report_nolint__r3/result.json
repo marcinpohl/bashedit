@@ -1,0 +1,105 @@
+{
+  "run_id": "plain_script_style__python_report_nolint__r3",
+  "order": 13,
+  "config": "plain_script_style",
+  "task": "python_report_nolint",
+  "replicate": 3,
+  "started_at": "2026-12-18T18:14:27.891231+00:00",
+  "ended_at": "2026-12-18T18:14:32.735447+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 4.844,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `scripts/report.py` and verified it:\n- `python3 scripts/report.py` produced `{\"total\": 30, \"ok\": 9, \"error\": 11, \"skipped\": 10, \"errors_by_code\": {\"E01\": 3, \"E02\": 3, \"E03\": 2, \"E04\": 2, \"E99\": 1}, \"error_duration_ms\": 2449}`\n- `python3 -m unittest -q` ran 2 tests: OK.\n\nTest files and `records/` were not modified.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.033s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 193.8,
+    "model_duration_ms": 3385.8,
+    "ttft_ms": 2140.7,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3422,
+    "output_tokens": 685,
+    "cache_read_tokens": 19072,
+    "cache_write_tokens": 0,
+    "total_tokens": 23179,
+    "reasoning_tokens": 6,
+    "prompt_tokens_total": 22494,
+    "cost_reported_usd": 0.00098152,
+    "cost_peak_cached_usd": 0.00196303,
+    "cost_peak_uncached_usd": 0.0075702,
+    "bash_commands": [
+      "ls -la; ls -la scripts test_reports.py records 2>&1; cat test_reports.py 2>&1; ls records/*.json 2>&1 | head; for f in records/*.json; do echo \"== $f\"; head -c 1000 \"$f\"; echo; done",
+      "mkdir -p scripts && cat > scripts/report.py <<'EOF'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\n\ndef main():\n    events = {}\n    for path in sorted(Path(\"records\").glob(\"*.json\")):\n        for event in json.loads(path.read_text()):\n            events[event[\"id\"]] = event\n  "
+    ],
+    "bash_command_chars": 1192,
+    "bash_command_lines": 37,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 6853,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Prompt the model to write script files and run them without linting or formatting.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/lint_ablation_nolint/runs/plain_script_style__python_report_nolint__r3/workspace"
+}

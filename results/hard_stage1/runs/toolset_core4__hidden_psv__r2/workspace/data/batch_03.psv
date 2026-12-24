@@ -1,0 +1,6 @@
+﻿# third batch
+id | name | note | amount | tags
+
+"#india" | "  Padded Name  " | "  padded note  " | 12.34 | a, b
+juliet | "  Juliet  " | "" | $0.25 | 
+kilo | Kilo | "# hash note" | 7.00 | c, c

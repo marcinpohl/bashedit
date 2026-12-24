@@ -1,0 +1,61 @@
+FURB188 [*] Prefer `str.removeprefix()` over conditionally replacing with slice.
+  --> scripts/migrate.py:19:5
+   |
+17 |       """Read a PSV file and return quote-aware logical records."""
+18 |       text = path.read_bytes().decode("utf-8")
+19 | /     if text.startswith("\ufeff"):
+20 | |         text = text[1:]
+   | |_______________________^
+21 |       text = text.replace("\r\n", "\n").replace("\r", "\n")
+   |
+help: Use removeprefix instead of assignment conditional upon startswith.
+   |
+18 |     text = path.read_bytes().decode("utf-8")
+   -     if text.startswith("\ufeff"):
+   -         text = text[1:]
+19 +     text = text.removeprefix("\ufeff")
+20 |     text = text.replace("\r\n", "\n").replace("\r", "\n")
+   |
+
+FURB188 [*] Prefer `str.removeprefix()` over conditionally replacing with slice.
+  --> scripts/migrate.py:87:5
+   |
+85 |           raise ValueError(f"invalid amount: {value!r}")
+86 |       sign = -1 if value.startswith("-") else 1
+87 | /     if value.startswith("-"):
+88 | |         value = value[1:]
+   | |_________________________^
+89 |       if value.startswith("$"):
+90 |           value = value[1:]
+   |
+help: Use removeprefix instead of assignment conditional upon startswith.
+   |
+86 |     sign = -1 if value.startswith("-") else 1
+   -     if value.startswith("-"):
+   -         value = value[1:]
+87 +     value = value.removeprefix("-")
+88 |     if value.startswith("$"):
+   |
+
+FURB188 [*] Prefer `str.removeprefix()` over conditionally replacing with slice.
+  --> scripts/migrate.py:89:5
+   |
+87 |       if value.startswith("-"):
+88 |           value = value[1:]
+89 | /     if value.startswith("$"):
+90 | |         value = value[1:]
+   | |_________________________^
+91 |       if "." in value:
+92 |           whole, frac = value.split(".", 1)
+   |
+help: Use removeprefix instead of assignment conditional upon startswith.
+   |
+88 |         value = value[1:]
+   -     if value.startswith("$"):
+   -         value = value[1:]
+89 +     value = value.removeprefix("$")
+90 |     if "." in value:
+   |
+
+Found 3 errors.
+[*] 3 fixable with `--fix`.

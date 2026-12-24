@@ -1,0 +1,102 @@
+{
+  "run_id": "shell_script_style__psv_migrate__r3",
+  "order": 17,
+  "config": "shell_script_style",
+  "task": "psv_migrate",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:44:08.113408+00:00",
+  "ended_at": "2026-12-18T17:44:18.974958+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.861,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Ran the migration script in a single bash heredoc, which parsed all 10 `data/batch_*.psv` files and generated `out/records.jsonl` with 60 sorted, deduplicated records. Verified with `python3 -m unittest -q`: both tests pass (`OK`), and `test_psv_migrate.py` was not modified.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 3,
+    "executed_tool_calls": 3,
+    "tool_calls_by_name": {
+      "bash": 3
+    },
+    "executed_by_name": {
+      "bash": 3
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 171.2,
+    "model_duration_ms": 9398.8,
+    "ttft_ms": 3290.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 5187,
+    "output_tokens": 2250,
+    "cache_read_tokens": 27264,
+    "cache_write_tokens": 0,
+    "total_tokens": 34701,
+    "reasoning_tokens": 834,
+    "prompt_tokens_total": 32451,
+    "cost_reported_usd": 0.00220984,
+    "cost_peak_cached_usd": 0.00441968,
+    "cost_peak_uncached_usd": 0.0124353,
+    "bash_commands": [
+      "ls -la; ls -la data; cat test_psv_migrate.py",
+      "for f in data/*.psv; do echo \"=== $f\"; cat -A \"$f\"; done",
+      "bash -s <<'SH'\nset -euo pipefail\nmkdir -p out\nperl -MJSON::PP -e '\nuse strict; use warnings;\nmy @files = sort glob(\"data/*.psv\");\nmy %by_id;\nsub parse_line {\n    my ($line) = @_;\n    my @fields;\n    my $len = length($line);\n    my $i = 0;\n    while (1) {\n        while ($i < $len && substr($line, $i,"
+    ],
+    "bash_command_chars": 2914,
+    "bash_command_lines": 100,
+    "bash_compound_calls": 3,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 8056
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a shell script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/debug_script_tests/runs/shell_script_style__psv_migrate__r3/workspace"
+}

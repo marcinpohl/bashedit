@@ -1,0 +1,4 @@
+2026-01-01T00:08:00 ERROR E42 "final failure"
+2026-01-01T00:09:00 WARN W17 "disk still high"
+2026-01-01T00:10:00 ERROR E09 "disk read error"
+2026-01-01T00:11:00 INFO A11 "health check"

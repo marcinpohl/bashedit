@@ -1,0 +1,4 @@
+2026-01-01T00:05:00 WARN W17 "retry scheduled"
+2026-01-01T00:06:00 ERROR E42 "request failed again"
+
+2026-01-01T00:07:00 INFO E42 "recovered after retry"

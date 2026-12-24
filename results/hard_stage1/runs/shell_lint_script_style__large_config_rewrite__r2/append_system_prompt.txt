@@ -1,0 +1,1 @@
+For any shell script you create or repair, write it to the repository path, lint it with `shellcheck -x -o all <path>`, fix every finding, then execute it with `bash <path>` and run the relevant test command. Keep the shell script file in place and do not edit test files.

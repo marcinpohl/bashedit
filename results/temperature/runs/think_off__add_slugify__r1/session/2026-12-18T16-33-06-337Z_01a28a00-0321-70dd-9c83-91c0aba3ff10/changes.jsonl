@@ -1,0 +1,1 @@
+{"type":"change","at":1797611589811,"agent":"Main","tool":"edit","path":"/home/marcin/bashedit/results/temperature/runs/think_off__add_slugify__r1/workspace/textutil.py","base":"2m-3284rzk03fa9g","edit":[[8,0,["","def slugify(text):","    return re.sub(r\"[^a-z0-9]+\", \"-\", text.lower()).strip(\"-\")",""]]],"sum":"up2qg9b8y1a"}

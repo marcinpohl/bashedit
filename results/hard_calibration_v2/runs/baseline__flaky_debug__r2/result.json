@@ -1,0 +1,121 @@
+{
+  "run_id": "baseline__flaky_debug__r2",
+  "order": 10,
+  "config": "baseline",
+  "task": "flaky_debug",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:36:58.739269+00:00",
+  "ended_at": "2026-12-18T18:37:10.628516+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 11.889,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `app/ledger.py`:\n\n- Deduplication now keeps the **last** posted occurrence per `(account, id)`; pending entries are ignored and never override posted entries.\n- Sorting now uses the specified rule: numeric ASCII-digit ids before non-numeric ids, numeric ids by integer value then raw string, non-numeric ids lexicographically.\n\nVerification after the final edit:\n- `python3 -m unittest -q` \u2192 3 tests passed.\n- Edge-case script passed for last-posted deduplication, numeric/non-numeric ordering, equal integers (`\"01\"` vs `\"1\"`), Unicode non-ASCII digits, empty input, and input immutability.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "visible_tests_ok": true,
+    "visible_tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "hidden_tests_ok": true,
+    "hidden_tests_detail": "all hidden reconcile cases matched",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": [],
+    "behavior_ok": true,
+    "success": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 2,
+    "tool_errors_by_name": {
+      "bash": 2
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 2
+    },
+    "bash_wall_ms": 390.9,
+    "model_duration_ms": 10075.2,
+    "ttft_ms": 5043.4,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3338,
+    "output_tokens": 1781,
+    "cache_read_tokens": 33536,
+    "cache_write_tokens": 0,
+    "total_tokens": 38655,
+    "reasoning_tokens": 478,
+    "prompt_tokens_total": 36874,
+    "cost_reported_usd": 0.00166991,
+    "cost_peak_cached_usd": 0.00333982,
+    "cost_peak_uncached_usd": 0.0131994,
+    "bash_commands": [
+      "python3 -m unittest -q",
+      "python3 -m unittest -q && python3 - <<'PY'\nfrom app.ledger import reconcile\nE=lambda a,i,n,s=\"posted\": {\"account\":a,\"id\":i,\"amount_cents\":n,\"status\":s}\n# pending duplicate after posted should not override; keep last posted\nentries=[E(\"a\",\"1\",1),E(\"a\",\"1\",2,\"pending\"),E(\"a\",\"1\",3)]\nr=reconcile(entrie",
+      "python3 -m unittest -q && python3 - <<'PY'\nfrom app.ledger import reconcile\nE=lambda a,i,n,s=\"posted\": {\"account\":a,\"id\":i,\"amount_cents\":n,\"status\":s}\nentries=[E(\"a\",\"1\",1),E(\"a\",\"1\",2,\"pending\"),E(\"a\",\"1\",3)]\nassert reconcile(entries)==[E(\"a\",\"1\",3)]\nentries=[E(\"a\",\"10\",10),E(\"a\",\"2\",2),E(\"a\",\"b\","
+    ],
+    "bash_command_chars": 1313,
+    "bash_command_lines": 28,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 2,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 2,
+    "bash_output_chars": 1040,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 3,
+    "test_errors": 2
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_calibration_v2/runs/baseline__flaky_debug__r2/workspace"
+}

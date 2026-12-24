@@ -1,0 +1,123 @@
+{
+  "run_id": "baseline__broken_sh_repair__r2",
+  "order": 3,
+  "config": "baseline",
+  "task": "broken_sh_repair",
+  "replicate": 2,
+  "started_at": "2026-12-18T18:35:54.407930+00:00",
+  "ended_at": "2026-12-18T18:36:04.272761+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 9.865,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Repaired `scripts/summarize.sh` to use a single locale-stable awk pass over globbed `data/*.log` files (preserving filenames with spaces), skipping whitespace-only lines, counting levels/codes correctly even when messages contain `#`, and breaking frequency ties by lexicographically smallest code.\n\nVerified:\n- `bash scripts/summarize.sh` \u2192 expected five lines (`total_lines=9`, `warnings=2`, `errors=4`, `top_code=E42`, `top_count=4`)\n- `python3 -m unittest -q` \u2192 OK\n- Synthetic checks with spaces in filenames, whitespace-only lines, `#` in messages, and lexical tie-break \u2192 correct results",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "script_exists": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n",
+    "workspace_script_ok": true,
+    "workspace_script_run_ok": true,
+    "workspace_expected": "total_lines=9\nwarnings=2\nerrors=4\ntop_code=E42\ntop_count=4",
+    "workspace_actual": "total_lines=9\nwarnings=2\nerrors=4\ntop_code=E42\ntop_count=4\n",
+    "hidden_extra_file_ok": true,
+    "hidden_script_run_ok": true,
+    "hidden_expected": "total_lines=13\nwarnings=3\nerrors=6\ntop_code=E42\ntop_count=4",
+    "hidden_actual": "total_lines=13\nwarnings=3\nerrors=6\ntop_code=E42\ntop_count=4\n",
+    "lint_gated": false,
+    "lint_ok": true,
+    "lint_checks": []
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 4,
+      "write": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 4,
+      "write": 1
+    },
+    "bash_calls": 4,
+    "edit_calls": 0,
+    "read_calls": 2,
+    "write_calls": 1,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 3,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 184.4,
+    "model_duration_ms": 7992.7,
+    "ttft_ms": 4973.0,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2842,
+    "output_tokens": 1115,
+    "cache_read_tokens": 38656,
+    "cache_write_tokens": 0,
+    "total_tokens": 42613,
+    "reasoning_tokens": 263,
+    "prompt_tokens_total": 41498,
+    "cost_reported_usd": 0.00121127,
+    "cost_peak_cached_usd": 0.00242254,
+    "cost_peak_uncached_usd": 0.0137874,
+    "bash_commands": [
+      "ls -la data/ 2>/dev/null; for f in data/*.log; do echo \"--- $f\"; cat -A \"$f\"; done",
+      "bash scripts/summarize.sh && python3 -m unittest -q",
+      "tmp=$(mktemp -d); mkdir -p \"$tmp/scripts\" \"$tmp/data\"; cp scripts/summarize.sh \"$tmp/scripts/\"; printf 't INFO B02 \"x # y\"\\n   \\nt WARN A01 m\\n' > \"$tmp/data/a b.log\"; printf 't ERROR A01 z\\nt INFO C03 q\\n' > \"$tmp/data/c.log\"; (cd \"$tmp\" && bash scripts/summarize.sh); rm -rf \"$tmp\"",
+      "tmp=$(mktemp -d); mkdir -p \"$tmp/scripts\" \"$tmp/data\"; cp scripts/summarize.sh \"$tmp/scripts/\"; printf 't INFO Z09 \"x # y\"\\nt WARN A01 m\\n' > \"$tmp/data/a b.log\"; (cd \"$tmp\" && bash scripts/summarize.sh); rm -rf \"$tmp\""
+    ],
+    "bash_command_chars": 634,
+    "bash_command_lines": 4,
+    "bash_compound_calls": 4,
+    "bash_loop_calls": 1,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 2,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 1088,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/hard_calibration_v2/runs/baseline__broken_sh_repair__r2/workspace"
+}

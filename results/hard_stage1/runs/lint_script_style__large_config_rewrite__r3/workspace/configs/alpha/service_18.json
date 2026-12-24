@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "endpoints": [
+    "http://svc-alpha-18.internal:8018/health",
+    "http://svc-alpha-18.internal:8018/metrics"
+  ],
+  "owner": "team-2",
+  "retries": 3,
+  "routing": {
+    "enabled": true,
+    "fallback_endpoints": [
+      {
+        "enabled": true,
+        "port": 7018
+      }
+    ],
+    "port": 9018
+  },
+  "service": "svc-alpha-18",
+  "timeout_ms": 900,
+  "port": 8018,
+  "schema_version": 2
+}

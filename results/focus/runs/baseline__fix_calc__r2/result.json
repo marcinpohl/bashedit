@@ -1,0 +1,93 @@
+{
+  "run_id": "baseline__fix_calc__r2",
+  "order": 71,
+  "config": "baseline",
+  "task": "fix_calc",
+  "replicate": 2,
+  "started_at": "2026-12-18T16:24:29.311608+00:00",
+  "ended_at": "2026-12-18T16:24:34.501249+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.19,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `average()` in `calc.py` to divide by `len(values)` instead of `len(values) - 1`. Verified with `python3 -m unittest -q` \u2014 all 5 tests pass.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 4,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 114.2,
+    "model_duration_ms": 3713.9,
+    "ttft_ms": 3460.0,
+    "stop_reasons": {
+      "toolUse": 3,
+      "stop": 1
+    },
+    "input_tokens": 945,
+    "output_tokens": 232,
+    "cache_read_tokens": 22272,
+    "cache_write_tokens": 0,
+    "total_tokens": 23449,
+    "reasoning_tokens": 3,
+    "prompt_tokens_total": 23217,
+    "cost_reported_usd": 0.00034777,
+    "cost_peak_cached_usd": 0.00069553,
+    "cost_peak_uncached_usd": 0.0072435,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/focus/runs/baseline__fix_calc__r2/workspace"
+}

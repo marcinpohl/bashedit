@@ -1,0 +1,2 @@
+config,pairs,success_wins_vs_baseline,success_losses_vs_baseline,success_delta_pp,both_success_pairs,calls_delta_median_both_success,cost_delta_mean_all_usd,wall_delta_mean_all_sec
+script_batch,9,0,0,0.0,9,-2,-0.0005804511111111113,-3.075444444444445

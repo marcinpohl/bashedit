@@ -1,0 +1,101 @@
+{
+  "run_id": "minimizer_off__rename_total__r2",
+  "order": 4,
+  "config": "minimizer_off",
+  "task": "rename_total",
+  "replicate": 2,
+  "started_at": "2026-12-18T15:58:31.893730+00:00",
+  "ended_at": "2026-12-18T15:58:38.097181+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.203,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` in `inventory.py`, `report.py`, `service.py`, and `test_inventory.py`.\n\nVerification: `python3 -m unittest -q` \u2192 Ran 2 tests, OK.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_original_files": true
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 7,
+    "executed_tool_calls": 7,
+    "tool_calls_by_name": {
+      "grep": 1,
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "grep": 1,
+      "read": 4,
+      "edit": 1,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 1,
+    "read_calls": 4,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 1,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 4,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 111.3,
+    "model_duration_ms": 4726.0,
+    "ttft_ms": 3288.1,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 1769,
+    "output_tokens": 674,
+    "cache_read_tokens": 28928,
+    "cache_write_tokens": 0,
+    "total_tokens": 31371,
+    "reasoning_tokens": 49,
+    "prompt_tokens_total": 30697,
+    "cost_reported_usd": 0.00075653,
+    "cost_peak_cached_usd": 0.00151307,
+    "cost_peak_uncached_usd": 0.0100179,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ]
+  },
+  "config_spec": {
+    "description": "shellMinimizer.enabled=false (do not compress verbose shell output).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "shellMinimizer": {
+        "enabled": false
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/minimizer_off__rename_total__r2/workspace"
+}

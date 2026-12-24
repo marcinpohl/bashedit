@@ -1,0 +1,10 @@
+# source batch 08
+id | name | note | amount | tags
+
+81 | "Name | 81" | "note | pipe 81" | $1,200.50 | beta, alpha, alpha
+82 | Service 82 | "says ""ok"" 82" | $85 | "a, b"
+83 | Service 83 | ticket #83 | $0.99 | 
+84 | Service 84 |  | $1,005.07 | beta, alpha, alpha
+85 | Service 85 |   spaced note 85   | $1,200.50 | "a, b"
+86 | Service 86 | "one, two 86" | $85 | 
+

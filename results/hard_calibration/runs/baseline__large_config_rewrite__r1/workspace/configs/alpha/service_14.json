@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "endpoints": [
+    "http://svc-alpha-14.internal:8014/health",
+    "http://svc-alpha-14.internal:8014/metrics"
+  ],
+  "owner": "team-2",
+  "retries": 4,
+  "routing": {
+    "deprecated": false,
+    "enabled": "yes",
+    "fallback_endpoints": [
+      {
+        "deprecated": true,
+        "enabled": "yes",
+        "legacy_port": 7014
+      }
+    ],
+    "legacy_port": 9014
+  },
+  "service": "svc-alpha-14",
+  "timeout_ms": 500,
+  "port": 8014,
+  "schema_version": 2
+}

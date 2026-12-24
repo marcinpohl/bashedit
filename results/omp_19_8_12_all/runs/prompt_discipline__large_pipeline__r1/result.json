@@ -1,0 +1,110 @@
+{
+  "run_id": "prompt_discipline__large_pipeline__r1",
+  "order": 119,
+  "config": "prompt_discipline",
+  "task": "large_pipeline",
+  "replicate": 1,
+  "started_at": "2026-12-24T02:07:16.957903+00:00",
+  "ended_at": "2026-12-24T02:07:27.172199+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 10.214,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed the bug in `finalize_record`: cents were converted to dollars using floor division (`// 100`) instead of true division (`/ 100`), which truncated fractional amounts (e.g. `1234` \u2192 `12` instead of `12.34`).\n\nVerified with `python3 -m unittest -q`: all 3 tests pass.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 6,
+    "executed_tool_calls": 6,
+    "tool_calls_by_name": {
+      "read": 2,
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "read": 2,
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 2,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 1,
+    "max_batch": 2,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 145.0,
+    "model_duration_ms": 8572.6,
+    "ttft_ms": 6475.7,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3209,
+    "output_tokens": 766,
+    "cache_read_tokens": 41856,
+    "cache_write_tokens": 0,
+    "total_tokens": 45831,
+    "reasoning_tokens": 120,
+    "prompt_tokens_total": 45065,
+    "cost_reported_usd": 0.00213304,
+    "cost_peak_cached_usd": 0.00213304,
+    "cost_peak_uncached_usd": 0.0144387,
+    "bash_commands": [
+      "wc -l pipeline.py; grep -n \"def \\|return\\|total\\|clean\" pipeline.py | head -30; sed -n '1,15p' pipeline.py; sed -n '300,360p' pipeline.py",
+      "sed -n '395,454p' pipeline.py",
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 188,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 1,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 3714,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 1,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "Append a tool-use discipline playbook to the system prompt.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/prompt_discipline__large_pipeline__r1/workspace"
+}

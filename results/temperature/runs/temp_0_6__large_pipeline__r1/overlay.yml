@@ -1,0 +1,99 @@
+modelRoles:
+  default: "deepseek/deepseek-flash"
+defaultThinkingLevel: "auto"
+tools:
+  format: "auto"
+  approvalMode: "yolo"
+  intentTracing: false
+  textToolCalls: true
+  commands: true
+  commandDocs: "catalog"
+edit:
+  mode: "sloppy"
+  enforceSeenLines: true
+  fuzzyMatch: true
+  autoRepair:
+    enabled: false
+  blackbox:
+    enabled: false
+  recoverInlineEdits: true
+read:
+  summarize:
+    enabled: true
+  defaultLimit: 300
+readLineNumbers: false
+bashInterceptor:
+  enabled: false
+shellMinimizer:
+  enabled: true
+compaction:
+  enabled: false
+  asyncEnabled: false
+  idleEnabled: false
+async:
+  printWake: false
+retry:
+  modelFallback: false
+  fallbackChains: {}
+providers:
+  cacheWarming: "off"
+  autoThinkingMaxEffort: "xhigh"
+memory:
+  backend: "off"
+memories:
+  enabled: false
+mnemopi:
+  autoRecall: false
+  autoRetain: false
+hindsight:
+  autoRecall: false
+  autoRetain: false
+autolearn:
+  enabled: false
+advisor:
+  enabled: false
+prewalk:
+  enabled: false
+  auto: "off"
+goal:
+  enabled: false
+plan:
+  defaultOnStartup: false
+recap:
+  enabled: false
+todo:
+  enabled: true
+  reminders: true
+  midRunNudges: "capped"
+dev:
+  autoqa: false
+lsp:
+  enabled: false
+  diagnosticsOnWrite: false
+  diagnosticsOnEdit: false
+security:
+  enabled: false
+find:
+  enabled: "off"
+browser:
+  enabled: false
+computer:
+  enabled: false
+web_search:
+  enabled: false
+generate_image:
+  enabled: false
+eval:
+  js: false
+  py: false
+astEdit:
+  enabled: false
+astGrep:
+  enabled: false
+checkpoint:
+  enabled: false
+debug:
+  enabled: false
+skills:
+  enabled: false
+temperature: 0.6

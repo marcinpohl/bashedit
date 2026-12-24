@@ -1,0 +1,97 @@
+{
+  "run_id": "baseline__shell_fix__r1",
+  "order": 57,
+  "config": "baseline",
+  "task": "shell_fix",
+  "replicate": 1,
+  "started_at": "2026-12-18T16:04:19.531760+00:00",
+  "ended_at": "2026-12-18T16:04:25.801577+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 6.27,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to include all files under `data/` (previously only `*.log`, omitting `data/c.txt`) and skip non-regular entries. `bash scripts/check.sh` now passes: `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "edit": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 1,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 1,
+    "tool_errors_by_name": {
+      "bash": 1
+    },
+    "tool_error_kinds": {
+      "bash:exit_1": 1
+    },
+    "bash_wall_ms": 79.9,
+    "model_duration_ms": 4805.4,
+    "ttft_ms": 3248.6,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "input_tokens": 1438,
+    "output_tokens": 526,
+    "cache_read_tokens": 29440,
+    "cache_write_tokens": 0,
+    "total_tokens": 31404,
+    "reasoning_tokens": 125,
+    "prompt_tokens_total": 30878,
+    "cost_reported_usd": 0.00061962,
+    "cost_peak_cached_usd": 0.00123924,
+    "cost_peak_uncached_usd": 0.0098946,
+    "bash_commands": [
+      "cd /home/marcin/bashedit/results/screen/runs/baseline__shell_fix__r1/workspace && ls -la && cat scripts/check.sh && echo \"---SUMMARIZE---\" && cat scripts/summarize.sh && echo \"---DATA---\" && ls -la data/ && head -50 data/*",
+      "cd /home/marcin/bashedit/results/screen/runs/baseline__shell_fix__r1/workspace && bash scripts/check.sh",
+      "cd /home/marcin/bashedit/results/screen/runs/baseline__shell_fix__r1/workspace && bash scripts/check.sh && cat scripts/summarize.sh"
+    ]
+  },
+  "config_spec": {
+    "description": "OMP defaults after isolation; native tool format, sloppy edits, auto thinking.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/screen/runs/baseline__shell_fix__r1/workspace"
+}

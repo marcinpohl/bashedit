@@ -1,0 +1,112 @@
+{
+  "run_id": "edit_apply_patch__shell_fix__r1",
+  "order": 207,
+  "config": "edit_apply_patch",
+  "task": "shell_fix",
+  "replicate": 1,
+  "started_at": "2026-12-24T02:17:12.738500+00:00",
+  "ended_at": "2026-12-24T02:17:20.059670+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 7.321,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Fixed `scripts/summarize.sh` to sum all files in `data/*`, not only `*.log`.\n\nVerification: `bash scripts/check.sh` \u2192 `PASS: TOTAL_BYTES=22`.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "check_ok": true,
+    "check_output": "PASS: TOTAL_BYTES=22\n"
+  },
+  "metrics": {
+    "model_requests": 5,
+    "requested_tool_calls": 4,
+    "executed_tool_calls": 4,
+    "tool_calls_by_name": {
+      "bash": 3,
+      "apply_patch": 1
+    },
+    "executed_by_name": {
+      "bash": 3,
+      "apply_patch": 1
+    },
+    "bash_calls": 3,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 80.7,
+    "model_duration_ms": 6009.6,
+    "ttft_ms": 4453.7,
+    "stop_reasons": {
+      "toolUse": 4,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 1529,
+    "output_tokens": 626,
+    "cache_read_tokens": 31104,
+    "cache_write_tokens": 0,
+    "total_tokens": 33259,
+    "reasoning_tokens": 101,
+    "prompt_tokens_total": 32633,
+    "cost_reported_usd": 0.00139652,
+    "cost_peak_cached_usd": 0.00139652,
+    "cost_peak_uncached_usd": 0.0105411,
+    "bash_commands": [
+      "cat scripts/check.sh; echo ---; cat scripts/summarize.sh; echo ---; ls -la data",
+      "bash scripts/check.sh; echo \"exit=$?\"; wc -c data/*",
+      "bash scripts/check.sh"
+    ],
+    "bash_command_chars": 151,
+    "bash_command_lines": 3,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 768,
+    "lint_invocations": 0,
+    "lint_errors": 0,
+    "test_invocations": 0,
+    "test_errors": 0
+  },
+  "config_spec": {
+    "description": "edit.mode=apply_patch (*** Begin Patch envelope).",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {
+      "edit": {
+        "mode": "apply_patch"
+      }
+    },
+    "env": {},
+    "append_system_prompt": false
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/omp_19_8_12_all/runs/edit_apply_patch__shell_fix__r1/workspace"
+}

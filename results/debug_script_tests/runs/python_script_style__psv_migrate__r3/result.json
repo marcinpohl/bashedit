@@ -1,0 +1,101 @@
+{
+  "run_id": "python_script_style__psv_migrate__r3",
+  "order": 20,
+  "config": "python_script_style",
+  "task": "psv_migrate",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:44:38.245471+00:00",
+  "ended_at": "2026-12-18T17:44:43.385950+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 5.14,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Created `out/records.jsonl` with sorted, deduplicated records; `python3 -m unittest -q` passes (2 tests OK). No script files left in the repo.",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  "metrics": {
+    "model_requests": 3,
+    "requested_tool_calls": 2,
+    "executed_tool_calls": 2,
+    "tool_calls_by_name": {
+      "bash": 2
+    },
+    "executed_by_name": {
+      "bash": 2
+    },
+    "bash_calls": 2,
+    "edit_calls": 0,
+    "read_calls": 0,
+    "write_calls": 0,
+    "glob_calls": 0,
+    "grep_calls": 0,
+    "todo_calls": 0,
+    "parallel_batches": 0,
+    "max_batch": 1,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 176.6,
+    "model_duration_ms": 3693.8,
+    "ttft_ms": 2201.4,
+    "stop_reasons": {
+      "toolUse": 2,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 3651,
+    "output_tokens": 726,
+    "cache_read_tokens": 19200,
+    "cache_write_tokens": 0,
+    "total_tokens": 23577,
+    "reasoning_tokens": 18,
+    "prompt_tokens_total": 22851,
+    "cost_reported_usd": 0.00104085,
+    "cost_peak_cached_usd": 0.0020817,
+    "cost_peak_uncached_usd": 0.0077265,
+    "bash_commands": [
+      "find . -maxdepth 3 -type f | sort; echo ---; cat test_psv_migrate.py 2>/dev/null; echo ---; for f in data/*.psv; do echo \"== $f\"; cat \"$f\"; done",
+      "python3 - <<'PY'\nimport csv, json, subprocess\nfrom decimal import Decimal\nfrom pathlib import Path\n\nby_id = {}\nfor path in sorted(Path(\"data\").glob(\"*.psv\")):\n    for line in path.read_text().splitlines():\n        text = line.strip()\n        if not text or text.startswith(\"#\"):\n            continue\n"
+    ],
+    "bash_command_chars": 1498,
+    "bash_command_lines": 36,
+    "bash_compound_calls": 2,
+    "bash_loop_calls": 2,
+    "bash_heredoc_calls": 1,
+    "bash_temp_script_calls": 0,
+    "bash_temp_script_rm_calls": 0,
+    "bash_inline_python_calls": 1,
+    "bash_output_chars": 6805
+  },
+  "config_spec": {
+    "description": "Prompt the model to solve with a Python script run in one bash call.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/debug_script_tests/runs/python_script_style__psv_migrate__r3/workspace"
+}

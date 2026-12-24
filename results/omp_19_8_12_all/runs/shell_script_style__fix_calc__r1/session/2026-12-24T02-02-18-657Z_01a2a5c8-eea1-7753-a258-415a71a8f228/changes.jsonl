@@ -1,0 +1,1 @@
+{"type":"change","at":1798077749745,"agent":"Main","tool":"bash","path":"/home/marcin/bashedit/results/omp_19_8_12_all/runs/shell_script_style__fix_calc__r1/workspace/calc.py","base":"5m-1t6gh3x38korg","edit":[[14,1,["    return sum(values) / (len(values))"]]],"sum":"3cqrahi86zk7r"}

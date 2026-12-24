@@ -1,0 +1,108 @@
+{
+  "run_id": "tool_calls_style__hard_multifile__r3",
+  "order": 19,
+  "config": "tool_calls_style",
+  "task": "hard_multifile",
+  "replicate": 3,
+  "started_at": "2026-12-18T17:05:00.683292+00:00",
+  "ended_at": "2026-12-18T17:05:13.828605+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_sec": 13.145,
+  "bad_json_lines": 0,
+  "stderr_tail": "",
+  "final_text": "Renamed `compute_total` to `calculate_total` across source, callers, tests, and docs. No remaining occurrences.\n\nVerification:\n- `python3 -m unittest -q`: 2 tests passed, OK\n- grep for `compute_total`: no matches found",
+  "success": true,
+  "checks": {
+    "protected_unchanged": true,
+    "tests_ok": true,
+    "tests_output": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "old_name_absent": true,
+    "new_name_in_required_files": true
+  },
+  "metrics": {
+    "model_requests": 6,
+    "requested_tool_calls": 17,
+    "executed_tool_calls": 17,
+    "tool_calls_by_name": {
+      "grep": 2,
+      "glob": 1,
+      "read": 7,
+      "edit": 6,
+      "bash": 1
+    },
+    "executed_by_name": {
+      "grep": 2,
+      "glob": 1,
+      "read": 7,
+      "edit": 6,
+      "bash": 1
+    },
+    "bash_calls": 1,
+    "edit_calls": 6,
+    "read_calls": 7,
+    "write_calls": 0,
+    "glob_calls": 1,
+    "grep_calls": 2,
+    "todo_calls": 0,
+    "parallel_batches": 3,
+    "max_batch": 7,
+    "inband_tool_call_ids": 0,
+    "thinking_levels": [
+      {
+        "level": "low",
+        "configured": "auto",
+        "resolved": "low"
+      }
+    ],
+    "tool_errors_total": 0,
+    "tool_errors_by_name": {},
+    "tool_error_kinds": {},
+    "bash_wall_ms": 120.6,
+    "model_duration_ms": 11432.1,
+    "ttft_ms": 8995.5,
+    "stop_reasons": {
+      "toolUse": 5,
+      "stop": 1
+    },
+    "aborted_requests": 0,
+    "provider_error_messages": [],
+    "input_tokens": 2848,
+    "output_tokens": 1304,
+    "cache_read_tokens": 37632,
+    "cache_write_tokens": 0,
+    "total_tokens": 41784,
+    "reasoning_tokens": 101,
+    "prompt_tokens_total": 40480,
+    "cost_reported_usd": 0.0013225,
+    "cost_peak_cached_usd": 0.00264499,
+    "cost_peak_uncached_usd": 0.0137088,
+    "bash_commands": [
+      "python3 -m unittest -q"
+    ],
+    "bash_command_chars": 22,
+    "bash_command_lines": 1,
+    "bash_compound_calls": 0,
+    "bash_loop_calls": 0,
+    "bash_heredoc_calls": 0,
+    "bash_inline_python_calls": 0,
+    "bash_output_chars": 97
+  },
+  "config_spec": {
+    "description": "Prompt the model to use dedicated read/grep/edit tools instead of shell edits.",
+    "thinking": "auto",
+    "tools": [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep"
+    ],
+    "settings_overrides": {},
+    "env": {},
+    "append_system_prompt": true
+  },
+  "model": "deepseek/deepseek-flash",
+  "workspace": "/home/marcin/bashedit/results/script_styles/runs/tool_calls_style__hard_multifile__r3/workspace"
+}
