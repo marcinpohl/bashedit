@@ -1,0 +1,34 @@
+modelRoles:
+  default: deepseek/deepseek-flash
+
+defaultThinkingLevel: auto
+
+tools:
+  format: auto
+  intentTracing: false
+  textToolCalls: true
+
+edit:
+  mode: sloppy
+  enforceSeenLines: true
+  fuzzyMatch: true
+  recoverInlineEdits: true
+  autoRepair:
+    enabled: false
+
+read:
+  summarize:
+    enabled: true
+  defaultLimit: 300
+
+readLineNumbers: false
+
+bashInterceptor:
+  enabled: false
+
+shellMinimizer:
+  enabled: true
+
+providers:
+  cacheWarming: off
+  autoThinkingMaxEffort: xhigh
